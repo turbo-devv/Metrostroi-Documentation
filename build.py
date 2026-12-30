@@ -55,6 +55,8 @@ def read_examples():
         m = json.loads((d / "meta.json").read_text("utf8"))
         m = {"id": d.name.split("-", 1)[1], **m}
         m["files"] = [{"name": f["name"], "kind": f["kind"], "text": (d / f["path"]).read_text("utf8")} for f in m["files"]]
+        if (ROOT / "images" / f'{m["id"]}.jpg').exists():
+            m["image"] = f'{URL}images/{m["id"]}.jpg'
         out.append(m)
     return out
 
@@ -108,7 +110,8 @@ def page(sections, examples, version, updated):
         files = "".join(
             f'<details><summary>{html.escape(f["name"])} <small>{f["kind"]}</small></summary><div class="code"><button class="copy" type="button">' + COPY + '</button><pre><code>'
             + paint(f["text"], "css" if f["kind"] == "css" else "html" if f["kind"] in ("html", "js") else "lua") + "</code></pre></div></details>" for f in e["files"])
-        ex.append(f'<article id="example-{e["id"]}"><h3>{both(html.escape(e["name"]["ru"]), html.escape(e["name"]["en"]))}</h3><p>{both(html.escape(e["about"]["ru"]), html.escape(e["about"]["en"]))}</p>{files}</article>')
+        picture = f'<img src="images/{e["id"]}.jpg" alt="{html.escape(e["name"]["en"])}" loading="lazy">' if e.get("image") else ""
+        ex.append(f'<article id="example-{e["id"]}"><h3>{both(html.escape(e["name"]["ru"]), html.escape(e["name"]["en"]))}</h3><p>{both(html.escape(e["about"]["ru"]), html.escape(e["about"]["en"]))}</p>{picture}{files}</article>')
     t = (ROOT / "template.html").read_text("utf8")
     for k, v in {"NAV": "\n".join(nav), "BODY": "\n".join(body), "EXAMPLES": "\n".join(ex), "VERSION": version, "UPDATED": updated, "URL": URL, "COPY": COPY}.items():
         t = t.replace("{{" + k + "}}", v)
