@@ -1,0 +1,43 @@
+{
+ "format": 1,
+ "version": "5206ecaab9d7",
+ "updated": "2026-12-30",
+ "id": "the-network",
+ "number": 17,
+ "title": {
+  "ru": "Сеть",
+  "en": "The network"
+ },
+ "blocks": {
+  "ru": [
+   {
+    "type": "code",
+    "text": "-- server\nnet.send(player, \"name\", 1, \"text\", { a = 5 }, train)\nnet.sendAll(\"name\", 1)\nnet.on(\"name\", function(player, ...) end)\nnet.handle(\"price\", function(player, what) return 100 end)   -- answers request\nlocal answer = net.request(player, \"ready?\")                 -- asks a client, 10 s\nstate.set(\"score\", 5)                                        -- all clients see it, newcomers too\n\n-- client\nnet.send(\"name\", 1)\nnet.on(\"name\", function(...) end)\nlocal price = net.request(\"price\", \"lamp\")\nprint(state.get(\"score\"))\nstate.changed:connect(function(name, value) end)",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "Передаются числа, строки, true/false, таблицы, Vector3, CFrame, Color3, поезда, игроки, станции, сигналы, стрелки. Функции не передаются."
+   },
+   {
+    "type": "text",
+    "text": "Не верьте клиенту: он может прислать что угодно. Проверяйте тип и право, player:can(\"...\"), на сервере."
+   }
+  ],
+  "en": [
+   {
+    "type": "code",
+    "text": "-- server\nnet.send(player, \"name\", 1, \"text\", { a = 5 }, train)\nnet.sendAll(\"name\", 1)\nnet.on(\"name\", function(player, ...) end)\nnet.handle(\"price\", function(player, what) return 100 end)   -- answers request\nlocal answer = net.request(player, \"ready?\")                 -- asks a client, 10 s\nstate.set(\"score\", 5)                                        -- all clients see it, newcomers too\n\n-- client\nnet.send(\"name\", 1)\nnet.on(\"name\", function(...) end)\nlocal price = net.request(\"price\", \"lamp\")\nprint(state.get(\"score\"))\nstate.changed:connect(function(name, value) end)",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "Numbers, strings, true/false, tables, Vector3, CFrame, Color3, trains, players, stations, signals and switches can be sent. Functions cannot."
+   },
+   {
+    "type": "text",
+    "text": "Do not trust a client: it can send anything. Check the type and the right, player:can(\"...\"), on the server."
+   }
+  ]
+ }
+}

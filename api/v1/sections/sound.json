@@ -1,0 +1,35 @@
+{
+ "format": 1,
+ "version": "5206ecaab9d7",
+ "updated": "2026-12-30",
+ "id": "sound",
+ "number": 21,
+ "title": {
+  "ru": "Звук",
+  "en": "Sound"
+ },
+ "blocks": {
+  "ru": [
+   {
+    "type": "text",
+    "text": "Звуки только из игры. sound.list(\"часть имени\") покажет имена."
+   },
+   {
+    "type": "code",
+    "text": "print(table.concat(sound.list(\"door\"), \"\\n\"))\nsound.play(sound.list(\"door\")[1], 1)              -- to all; on a client to him alone\nsound.play(sound.list(\"door\")[1], 1, player)      -- server: to one player",
+    "language": "lua"
+   }
+  ],
+  "en": [
+   {
+    "type": "text",
+    "text": "Only sounds of the game. sound.list(\"part of a name\") tells the names."
+   },
+   {
+    "type": "code",
+    "text": "print(table.concat(sound.list(\"door\"), \"\\n\"))\nsound.play(sound.list(\"door\")[1], 1)              -- to all; on a client to him alone\nsound.play(sound.list(\"door\")[1], 1, player)      -- server: to one player",
+    "language": "lua"
+   }
+  ]
+ }
+}

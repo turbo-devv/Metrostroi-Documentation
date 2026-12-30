@@ -1,0 +1,259 @@
+{
+ "format": 1,
+ "version": "5206ecaab9d7",
+ "updated": "2026-12-30",
+ "name": "Metrostroi Documentation",
+ "url": "https://turbo-devv.github.io/Metrostroi-Documentation/",
+ "languages": [
+  "ru",
+  "en"
+ ],
+ "endpoints": {
+  "docs": "https://turbo-devv.github.io/Metrostroi-Documentation/api/v1/docs.json",
+  "examples": "https://turbo-devv.github.io/Metrostroi-Documentation/api/v1/examples.json",
+  "section": "https://turbo-devv.github.io/Metrostroi-Documentation/api/v1/sections/{id}.json",
+  "example": "https://turbo-devv.github.io/Metrostroi-Documentation/api/v1/examples/{id}.json"
+ },
+ "sections": [
+  {
+   "id": "the-start",
+   "title": {
+    "ru": "Начало",
+    "en": "The start"
+   },
+   "url": "https://turbo-devv.github.io/Metrostroi-Documentation/api/v1/sections/the-start.json",
+   "page": "https://turbo-devv.github.io/Metrostroi-Documentation/#the-start"
+  },
+  {
+   "id": "the-language",
+   "title": {
+    "ru": "Язык",
+    "en": "The language"
+   },
+   "url": "https://turbo-devv.github.io/Metrostroi-Documentation/api/v1/sections/the-language.json",
+   "page": "https://turbo-devv.github.io/Metrostroi-Documentation/#the-language"
+  },
+  {
+   "id": "unlike-gmod",
+   "title": {
+    "ru": "Отличия от GMod",
+    "en": "Unlike GMod"
+   },
+   "url": "https://turbo-devv.github.io/Metrostroi-Documentation/api/v1/sections/unlike-gmod.json",
+   "page": "https://turbo-devv.github.io/Metrostroi-Documentation/#unlike-gmod"
+  },
+  {
+   "id": "hooks-and-timers",
+   "title": {
+    "ru": "Хуки и таймеры",
+    "en": "Hooks and timers"
+   },
+   "url": "https://turbo-devv.github.io/Metrostroi-Documentation/api/v1/sections/hooks-and-timers.json",
+   "page": "https://turbo-devv.github.io/Metrostroi-Documentation/#hooks-and-timers"
+  },
+  {
+   "id": "trains",
+   "title": {
+    "ru": "Поезда",
+    "en": "Trains"
+   },
+   "url": "https://turbo-devv.github.io/Metrostroi-Documentation/api/v1/sections/trains.json",
+   "page": "https://turbo-devv.github.io/Metrostroi-Documentation/#trains"
+  },
+  {
+   "id": "signals-switches",
+   "title": {
+    "ru": "Сигналы, стрелки",
+    "en": "Signals, switches"
+   },
+   "url": "https://turbo-devv.github.io/Metrostroi-Documentation/api/v1/sections/signals-switches.json",
+   "page": "https://turbo-devv.github.io/Metrostroi-Documentation/#signals-switches"
+  },
+  {
+   "id": "stations-weather",
+   "title": {
+    "ru": "Станции, погода",
+    "en": "Stations, weather"
+   },
+   "url": "https://turbo-devv.github.io/Metrostroi-Documentation/api/v1/sections/stations-weather.json",
+   "page": "https://turbo-devv.github.io/Metrostroi-Documentation/#stations-weather"
+  },
+  {
+   "id": "players",
+   "title": {
+    "ru": "Игроки",
+    "en": "Players"
+   },
+   "url": "https://turbo-devv.github.io/Metrostroi-Documentation/api/v1/sections/players.json",
+   "page": "https://turbo-devv.github.io/Metrostroi-Documentation/#players"
+  },
+  {
+   "id": "things-in-hands",
+   "title": {
+    "ru": "Предметы в руках",
+    "en": "Things in hands"
+   },
+   "url": "https://turbo-devv.github.io/Metrostroi-Documentation/api/v1/sections/things-in-hands.json",
+   "page": "https://turbo-devv.github.io/Metrostroi-Documentation/#things-in-hands"
+  },
+  {
+   "id": "things-in-the-world",
+   "title": {
+    "ru": "Предметы в мире",
+    "en": "Things in the world"
+   },
+   "url": "https://turbo-devv.github.io/Metrostroi-Documentation/api/v1/sections/things-in-the-world.json",
+   "page": "https://turbo-devv.github.io/Metrostroi-Documentation/#things-in-the-world"
+  },
+  {
+   "id": "windows",
+   "title": {
+    "ru": "Окна",
+    "en": "Windows"
+   },
+   "url": "https://turbo-devv.github.io/Metrostroi-Documentation/api/v1/sections/windows.json",
+   "page": "https://turbo-devv.github.io/Metrostroi-Documentation/#windows"
+  },
+  {
+   "id": "html-css-javascript",
+   "title": {
+    "ru": "HTML, CSS, JavaScript",
+    "en": "HTML, CSS, JavaScript"
+   },
+   "url": "https://turbo-devv.github.io/Metrostroi-Documentation/api/v1/sections/html-css-javascript.json",
+   "page": "https://turbo-devv.github.io/Metrostroi-Documentation/#html-css-javascript"
+  },
+  {
+   "id": "game-interface",
+   "title": {
+    "ru": "Интерфейс игры",
+    "en": "The interface of the game"
+   },
+   "url": "https://turbo-devv.github.io/Metrostroi-Documentation/api/v1/sections/game-interface.json",
+   "page": "https://turbo-devv.github.io/Metrostroi-Documentation/#game-interface"
+  },
+  {
+   "id": "loading-screen",
+   "title": {
+    "ru": "Экран загрузки",
+    "en": "The loading screen"
+   },
+   "url": "https://turbo-devv.github.io/Metrostroi-Documentation/api/v1/sections/loading-screen.json",
+   "page": "https://turbo-devv.github.io/Metrostroi-Documentation/#loading-screen"
+  },
+  {
+   "id": "fonts",
+   "title": {
+    "ru": "Шрифты",
+    "en": "Fonts"
+   },
+   "url": "https://turbo-devv.github.io/Metrostroi-Documentation/api/v1/sections/fonts.json",
+   "page": "https://turbo-devv.github.io/Metrostroi-Documentation/#fonts"
+  },
+  {
+   "id": "hud-and-input",
+   "title": {
+    "ru": "HUD и ввод",
+    "en": "HUD and input"
+   },
+   "url": "https://turbo-devv.github.io/Metrostroi-Documentation/api/v1/sections/hud-and-input.json",
+   "page": "https://turbo-devv.github.io/Metrostroi-Documentation/#hud-and-input"
+  },
+  {
+   "id": "the-network",
+   "title": {
+    "ru": "Сеть",
+    "en": "The network"
+   },
+   "url": "https://turbo-devv.github.io/Metrostroi-Documentation/api/v1/sections/the-network.json",
+   "page": "https://turbo-devv.github.io/Metrostroi-Documentation/#the-network"
+  },
+  {
+   "id": "what-is-kept",
+   "title": {
+    "ru": "Память",
+    "en": "What is kept"
+   },
+   "url": "https://turbo-devv.github.io/Metrostroi-Documentation/api/v1/sections/what-is-kept.json",
+   "page": "https://turbo-devv.github.io/Metrostroi-Documentation/#what-is-kept"
+  },
+  {
+   "id": "commands-settings",
+   "title": {
+    "ru": "Команды, настройки",
+    "en": "Commands, settings"
+   },
+   "url": "https://turbo-devv.github.io/Metrostroi-Documentation/api/v1/sections/commands-settings.json",
+   "page": "https://turbo-devv.github.io/Metrostroi-Documentation/#commands-settings"
+  },
+  {
+   "id": "the-internet",
+   "title": {
+    "ru": "Интернет",
+    "en": "The internet"
+   },
+   "url": "https://turbo-devv.github.io/Metrostroi-Documentation/api/v1/sections/the-internet.json",
+   "page": "https://turbo-devv.github.io/Metrostroi-Documentation/#the-internet"
+  },
+  {
+   "id": "sound",
+   "title": {
+    "ru": "Звук",
+    "en": "Sound"
+   },
+   "url": "https://turbo-devv.github.io/Metrostroi-Documentation/api/v1/sections/sound.json",
+   "page": "https://turbo-devv.github.io/Metrostroi-Documentation/#sound"
+  },
+  {
+   "id": "limits",
+   "title": {
+    "ru": "Пределы",
+    "en": "Limits"
+   },
+   "url": "https://turbo-devv.github.io/Metrostroi-Documentation/api/v1/sections/limits.json",
+   "page": "https://turbo-devv.github.io/Metrostroi-Documentation/#limits"
+  }
+ ],
+ "examples": [
+  {
+   "id": "dispatcher-panel",
+   "name": {
+    "ru": "Пульт диспетчера",
+    "en": "Dispatcher panel"
+   },
+   "url": "https://turbo-devv.github.io/Metrostroi-Documentation/api/v1/examples/dispatcher-panel.json"
+  },
+  {
+   "id": "shift-by-the-timetable",
+   "name": {
+    "ru": "Смена по графику",
+    "en": "Shift by the timetable"
+   },
+   "url": "https://turbo-devv.github.io/Metrostroi-Documentation/api/v1/examples/shift-by-the-timetable.json"
+  },
+  {
+   "id": "automatic-announcements",
+   "name": {
+    "ru": "Автоматические объявления",
+    "en": "Automatic announcements"
+   },
+   "url": "https://turbo-devv.github.io/Metrostroi-Documentation/api/v1/examples/automatic-announcements.json"
+  },
+  {
+   "id": "board-in-html",
+   "name": {
+    "ru": "Табло на HTML",
+    "en": "Board in HTML"
+   },
+   "url": "https://turbo-devv.github.io/Metrostroi-Documentation/api/v1/examples/board-in-html.json"
+  },
+  {
+   "id": "own-interface",
+   "name": {
+    "ru": "Свой интерфейс игры",
+    "en": "Own interface of the game"
+   },
+   "url": "https://turbo-devv.github.io/Metrostroi-Documentation/api/v1/examples/own-interface.json"
+  }
+ ]
+}

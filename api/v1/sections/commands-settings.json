@@ -1,0 +1,35 @@
+{
+ "format": 1,
+ "version": "5206ecaab9d7",
+ "updated": "2026-12-30",
+ "id": "commands-settings",
+ "number": 19,
+ "title": {
+  "ru": "Команды, настройки",
+  "en": "Commands, settings"
+ },
+ "blocks": {
+  "ru": [
+   {
+    "type": "code",
+    "text": "concommand.Add(\"restart_round\", function(player, args)   -- the console F6 and !restart_round in the chat\n    if player.isOwner then print(\"restart\", args[1]) end\nend, \"restarts the round\")\n\nlocal speed = cvar.create(\"max_speed\", 60, \"km/h, the fastest\")\nprint(speed.value)\nspeed.changed:connect(function(v) print(\"now\", v) end)",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "Настройка сохраняется. Посмотреть её может каждый: !max_speed, поменять те, у кого есть право на скрипты: !max_speed 80. Имена команд латинскими буквами. chat.announce(текст) пишет всем."
+   }
+  ],
+  "en": [
+   {
+    "type": "code",
+    "text": "concommand.Add(\"restart_round\", function(player, args)   -- the console F6 and !restart_round in the chat\n    if player.isOwner then print(\"restart\", args[1]) end\nend, \"restarts the round\")\n\nlocal speed = cvar.create(\"max_speed\", 60, \"km/h, the fastest\")\nprint(speed.value)\nspeed.changed:connect(function(v) print(\"now\", v) end)",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "A setting is kept. Anybody can see it: !max_speed, those with the right to scripts change it: !max_speed 80. Names of commands in Latin letters. chat.announce(text) writes to all."
+   }
+  ]
+ }
+}

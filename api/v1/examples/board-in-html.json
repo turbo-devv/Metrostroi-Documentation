@@ -1,0 +1,46 @@
+{
+ "format": 1,
+ "version": "5206ecaab9d7",
+ "updated": "2026-12-30",
+ "id": "board-in-html",
+ "name": {
+  "ru": "Табло на HTML",
+  "en": "Board in HTML"
+ },
+ "about": {
+  "ru": "Страница на HTML, CSS и JavaScript: таблица поездов с поиском, график скорости на canvas, запись машинисту. Кнопка «Табло» справа. Записи шлют те, у кого есть право на чужие поезда.",
+  "en": "A page of HTML, CSS and JavaScript: a table of trains with a search, a chart of speed on a canvas, a message to the driver. The button Board on the right. Messages are sent by those who have the right to the trains of others."
+ },
+ "files": [
+  {
+   "name": "server",
+   "kind": "server",
+   "text": "-- Сервер: раз в секунду рассказывает страницам о поездах\ntask.spawn(function()\n    while true do\n        local list = {}\n        for _, t in trains.list() do\n            table.insert(list, {\n                id = t.id, name = t.name, speed = math.floor(t.speed + 0.5),\n                station = t.station and t.station.name or \"\",\n                people = t.passengers or 0,\n            })\n        end\n        net.sendAll(\"trains\", list)\n        task.wait(1)\n    end\nend)\n\nnet.handle(\"say\", function(player, id, text)\n    if not player:can(\"tmove\") then\n        return \"no right\"\n    end\n    for _, t in trains.list() do\n        if t.id == id and type(text) == \"string\" and #text <= 200 then\n            t:say(text)\n            return \"ok\"\n        end\n    end\n    return \"no such train\"\nend)\n"
+  },
+  {
+   "name": "client",
+   "kind": "client",
+   "text": "-- Клиент: открывает страницу и ставит кнопку\nlocal ru = screen.language == \"ru\"\nlocal page = gui.html({\n    file = \"board.html\",\n    title = ru and \"Табло поездов\" or \"Trains\",\n    size = Vector2.new(560, 420),\n    expose = { ru = ru },\n})\npage:close()\ngui.screen():button({ text = ru and \"Табло\" or \"Board\", size = { 96, 28 }, position = UDim2.new(1, -4, 0.5, 48), anchor = Vector2.new(1, 0), clicked = function()\n    page:toggle()\nend })\n"
+  },
+  {
+   "name": "board.html",
+   "kind": "html",
+   "text": "<!doctype html>\n<html>\n<head>\n  <link rel=\"stylesheet\" href=\"board.css\">\n</head>\n<body>\n  <header>\n    <b id=\"count\"></b>\n    <input id=\"find\" placeholder=\"Поиск / Search\">\n  </header>\n  <main>\n    <table>\n      <thead><tr><th>№</th><th id=\"h1\"></th><th id=\"h2\"></th><th id=\"h3\"></th></tr></thead>\n      <tbody id=\"rows\"></tbody>\n    </table>\n    <section id=\"more\" hidden>\n      <h3 id=\"who\"></h3>\n      <canvas id=\"chart\" width=\"240\" height=\"90\"></canvas>\n      <form id=\"form\">\n        <input name=\"text\" maxlength=\"200\" required>\n        <button>OK</button>\n      </form>\n      <p id=\"note\"></p>\n    </section>\n  </main>\n  <script type=\"module\" src=\"board.js\"></script>\n</body>\n</html>\n"
+  },
+  {
+   "name": "board.css",
+   "kind": "css",
+   "text": ":root { --line: #1b2a35; --light: #c6c5c9; }\nbody { margin: 0; padding: 8px; box-sizing: border-box; min-height: 100vh; }\nheader { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }\nmain { display: flex; gap: 10px; align-items: flex-start; }\ntable { flex: 1; border-collapse: collapse; }\nth, td { border: 1px solid var(--line); padding: 4px 6px; text-align: left; }\ntbody tr { cursor: pointer; transition: background .2s; }\ntbody tr:hover, tbody tr.on { background: var(--light); }\nsection { width: 242px; }\nh3 { margin: 0 0 6px; }\ncanvas { border: 1px solid var(--line); }\nform { display: flex; gap: 6px; margin-top: 6px; }\nform input { flex: 1; min-width: 0; }\n@media (max-width: 480px) {\n  main { flex-direction: column; align-items: stretch; }\n  section { width: auto; }\n}\n"
+  },
+  {
+   "name": "board.js",
+   "kind": "js",
+   "text": "import { words } from './words.js';\n\nconst $ = id => document.getElementById(id);\nconst w = words[ru ? 'ru' : 'en'];\nconst history = new Map();          // номер поезда -> последние скорости\nlet trains = [], chosen = null;\n\n[$('h1').textContent, $('h2').textContent, $('h3').textContent] = [w.train, w.speed, w.place];\n\nfunction draw() {\n  const q = $('find').value.toLowerCase();\n  const list = trains.filter(t => `${t.id} ${t.name} ${t.station}`.toLowerCase().includes(q));\n  $('count').textContent = `${w.trains}: ${list.length}`;\n  $('rows').replaceChildren(...list.map(t => {\n    const tr = document.createElement('tr');\n    tr.classList.toggle('on', t.id === chosen);\n    for (const v of [t.id, t.name, t.speed, t.station || w.way]) {\n      const td = document.createElement('td');\n      td.textContent = v;\n      tr.append(td);\n    }\n    tr.onclick = () => { chosen = t.id; draw(); };\n    return tr;\n  }));\n  const t = trains.find(t => t.id === chosen);\n  $('more').hidden = !t;\n  if (t) {\n    $('who').textContent = t.name;\n    chart(history.get(t.id) ?? []);\n  }\n}\n\nfunction chart(l) {\n  const c = $('chart').getContext('2d');\n  c.clearRect(0, 0, 240, 90);\n  c.strokeStyle = '#2b5d8a';\n  c.lineWidth = 2;\n  c.beginPath();\n  l.forEach((v, i) => c.lineTo(i * 4, 85 - v));\n  c.stroke();\n}\n\nnet.on('trains', list => {\n  trains = list ?? [];\n  for (const t of trains) {\n    const l = history.get(t.id) ?? [];\n    l.push(t.speed);\n    history.set(t.id, l.slice(-60));\n  }\n  draw();\n});\n$('find').addEventListener('input', draw);\n$('form').addEventListener('submit', async e => {\n  e.preventDefault();\n  const text = new FormData(e.target).get('text');\n  const r = await net.request('say', chosen, text);\n  $('note').textContent = r === 'ok' ? w.sent : w.no;\n  if (r === 'ok') e.target.reset();\n});\ndraw();\n"
+  },
+  {
+   "name": "words.js",
+   "kind": "js",
+   "text": "export const words = {\n  ru: { trains: 'Поездов', train: 'Поезд', speed: 'км/ч', place: 'Станция', way: 'в пути', sent: 'Отправлено', no: 'Не отправлено' },\n  en: { trains: 'Trains', train: 'Train', speed: 'km/h', place: 'Station', way: 'on the way', sent: 'Sent', no: 'Not sent' },\n};\n"
+  }
+ ]
+}

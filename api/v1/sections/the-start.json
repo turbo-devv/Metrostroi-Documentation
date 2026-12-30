@@ -1,0 +1,51 @@
+{
+ "format": 1,
+ "version": "5206ecaab9d7",
+ "updated": "2026-12-30",
+ "id": "the-start",
+ "number": 1,
+ "title": {
+  "ru": "Начало",
+  "en": "The start"
+ },
+ "blocks": {
+  "ru": [
+   {
+    "type": "text",
+    "text": "Проект состоит из файлов. Файл «сервер» работает один на весь сервер, файл «клиент» у каждого игрока отдельно, «модуль» подключается через require(\"имя\"). Кнопка «Запустить» сохраняет и запускает проект, «Автозапуск» запускает его вместе с сервером. Ошибки видны в консоли, нажатие на строку ведёт к месту в коде."
+   },
+   {
+    "type": "code",
+    "text": "-- server\nchat.command(\"hello\", function(player, args)\n    player:tell(\"Hello, \" .. player.name)\nend, \"says hello\")\n\nhook.Add(\"TrainArrived\", \"my\", function(train, station)\n    print(train.name, station.name)\nend)\n\n-- client\nlocal win = gui.window({ title = \"Test\", size = { 260, 120 } })\nwin:button({ text = \"OK\", position = { 10, 10 }, clicked = function()\n    net.send(\"pressed\", 5)\nend })",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "Сервер получит нажатие так: net.on(\"pressed\", function(player, n) ... end). Первым значением всегда идёт игрок."
+   },
+   {
+    "type": "text",
+    "text": "После остановки всё, что сделал скрипт, исчезает: окна, предметы, его поезда, изменённые стрелки, сигналы, погода."
+   }
+  ],
+  "en": [
+   {
+    "type": "text",
+    "text": "A project is made of files. A \"server\" file runs once for the whole server, a \"client\" file for every player, a \"module\" is taken with require(\"name\"). Run saves and starts the project, Autostart starts it together with the server. Errors are in the console, a press on the line leads to the place in the code."
+   },
+   {
+    "type": "code",
+    "text": "-- server\nchat.command(\"hello\", function(player, args)\n    player:tell(\"Hello, \" .. player.name)\nend, \"says hello\")\n\nhook.Add(\"TrainArrived\", \"my\", function(train, station)\n    print(train.name, station.name)\nend)\n\n-- client\nlocal win = gui.window({ title = \"Test\", size = { 260, 120 } })\nwin:button({ text = \"OK\", position = { 10, 10 }, clicked = function()\n    net.send(\"pressed\", 5)\nend })",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "The server gets it so: net.on(\"pressed\", function(player, n) ... end). The first value is always the player."
+   },
+   {
+    "type": "text",
+    "text": "After a stop all the script has made is gone: windows, things, its trains, the switches, signals and weather it changed."
+   }
+  ]
+ }
+}

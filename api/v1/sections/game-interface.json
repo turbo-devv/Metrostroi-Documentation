@@ -1,0 +1,113 @@
+{
+ "format": 1,
+ "version": "5206ecaab9d7",
+ "updated": "2026-12-30",
+ "id": "game-interface",
+ "number": 13,
+ "title": {
+  "ru": "Интерфейс игры",
+  "en": "The interface of the game"
+ },
+ "blocks": {
+  "ru": [
+   {
+    "type": "text",
+    "text": "Клиентский скрипт может спрятать любую часть обычного интерфейса игры, поставить на её место свою или перекрасить. Игра при этом работает как раньше. Когда скрипт остановлен или игрок нажал «Скрыть окна скриптов», всё возвращается само."
+   },
+   {
+    "type": "code",
+    "text": "-- client\ninterface.hide(\"hud\")                    -- одна часть\ninterface.hide({ \"hud\", \"buttons\" })     -- несколько\ninterface.hide(\"all\")                    -- весь интерфейс\ninterface.show(\"hud\")                    -- вернуть\nprint(interface.hidden(\"hud\"))\nfor _, name in interface.parts() do print(name) end",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "Части: hud (текст в углу: FPS, скорость, станция), buttons (ряд кнопок по клавише Q и стрелка), tools (инструменты слева сверху), spawn (окно нового состава, F1), settings (F2), teleport (F3), console, admin, controls, keys, access, skins, server, schedule, dispatcher, telemetry, notices (объявления и голосования), tips (подсказки у дверей и кнопок), mobile (кнопки телефона), maps (выбор карты), dance, chat, players."
+   },
+   {
+    "type": "text",
+    "text": "Замена. Если часть открывается клавишей или кнопкой, вместо неё откроется и закроется ваше окно:"
+   },
+   {
+    "type": "code",
+    "text": "-- client: своя панель по клавише Q\nlocal bar = gui.html({ file = \"bar.html\", layer = true })\nbar:close()\ninterface.replace(\"buttons\", bar)     -- окно gui.window, страница gui.html или элемент\n\ninterface.opened:connect(function(name)\n    print(\"игрок хотел открыть:\", name)\nend)",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "Открыть и закрыть обычные окна из своей панели, перейти на другую карту:"
+   },
+   {
+    "type": "code",
+    "text": "interface.open(\"settings\")\ninterface.close(\"settings\")\nfor _, m in interface.maps() do print(m.id, m.title, m.players, m.here) end\ninterface.join(\"mpl\")                 -- не чаще раза в 10 секунд",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "Перекрасить, не меняя устройства:"
+   },
+   {
+    "type": "code",
+    "text": "interface.style(\"settings\", {\n    back = Color3.fromRGB(30, 32, 36), button = Color3.fromRGB(60, 64, 70),\n    text = Color3.fromRGB(240, 240, 240), border = Color3.fromRGB(20, 20, 20),\n    font = Enum.Font.Oswald, corner = 6, transparency = 0.1,\n})\ninterface.style(\"settings\", nil)      -- как было",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "Из JavaScript то же самое: lua.interface.hide(\"hud\")."
+   },
+   {
+    "type": "text",
+    "text": "Спрятать нельзя: надпись «Скрипты сервера» с кнопкой возврата обычного интерфейса, редактор скриптов у тех, кому он разрешён, и окна самого Roblox. На телефоне не прячьте mobile, если не сделали свои кнопки: без них нельзя ходить."
+   }
+  ],
+  "en": [
+   {
+    "type": "text",
+    "text": "A client script can hide any part of the usual interface of the game, put its own in that place or repaint it. The game goes on working as before. When the script is stopped or the player presses \"Hide the windows of the scripts\", everything comes back by itself."
+   },
+   {
+    "type": "code",
+    "text": "-- client\ninterface.hide(\"hud\")                    -- one part\ninterface.hide({ \"hud\", \"buttons\" })     -- several\ninterface.hide(\"all\")                    -- the whole interface\ninterface.show(\"hud\")                    -- back again\nprint(interface.hidden(\"hud\"))\nfor _, name in interface.parts() do print(name) end",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "The parts: hud (the text in the corner: FPS, speed, station), buttons (the row of buttons of the key Q and its arrow), tools (the tools at the top left), spawn (the window of a new train, F1), settings (F2), teleport (F3), console, admin, controls, keys, access, skins, server, schedule, dispatcher, telemetry, notices (announcements and votes), tips (hints at doors and buttons), mobile (the buttons of a phone), maps (the choice of a map), dance, chat, players."
+   },
+   {
+    "type": "text",
+    "text": "Replacing. If a part is opened by a key or a button, your window opens and closes in its place:"
+   },
+   {
+    "type": "code",
+    "text": "-- client: an own panel on the key Q\nlocal bar = gui.html({ file = \"bar.html\", layer = true })\nbar:close()\ninterface.replace(\"buttons\", bar)     -- a gui.window, a page of gui.html or an element\n\ninterface.opened:connect(function(name)\n    print(\"the player wanted to open:\", name)\nend)",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "Open and close the usual windows from your own panel, go to another map:"
+   },
+   {
+    "type": "code",
+    "text": "interface.open(\"settings\")\ninterface.close(\"settings\")\nfor _, m in interface.maps() do print(m.id, m.title, m.players, m.here) end\ninterface.join(\"mpl\")                 -- at most once in 10 seconds",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "Repaint without changing how it is built:"
+   },
+   {
+    "type": "code",
+    "text": "interface.style(\"settings\", {\n    back = Color3.fromRGB(30, 32, 36), button = Color3.fromRGB(60, 64, 70),\n    text = Color3.fromRGB(240, 240, 240), border = Color3.fromRGB(20, 20, 20),\n    font = Enum.Font.Oswald, corner = 6, transparency = 0.1,\n})\ninterface.style(\"settings\", nil)      -- as it was",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "The same from JavaScript: lua.interface.hide(\"hud\")."
+   },
+   {
+    "type": "text",
+    "text": "What cannot be hidden: the note \"Server scripts\" with its button that brings the usual interface back, the editor of the scripts for those who may use it, and the windows of Roblox itself. On a phone do not hide mobile unless you made buttons of your own: nobody can walk without them."
+   }
+  ]
+ }
+}

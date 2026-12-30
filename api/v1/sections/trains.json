@@ -1,0 +1,75 @@
+{
+ "format": 1,
+ "version": "5206ecaab9d7",
+ "updated": "2026-12-30",
+ "id": "trains",
+ "number": 5,
+ "title": {
+  "ru": "Поезда",
+  "en": "Trains"
+ },
+ "blocks": {
+  "ru": [
+   {
+    "type": "text",
+    "text": "trains.list(), trains.get(номер), trains.types(). Поставить (сервер, до 12 на проект):"
+   },
+   {
+    "type": "code",
+    "text": "local t, why = trains.spawn({ type = \"81-717\", cars = 4, station = 1, platform = 1, autopilot = false })\nif not t then print(why) end   -- \"taken\", \"too long\", \"no track here\"",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "Вместо station можно position (Vector3 у рельсов) и facing. owner = игрок отдаёт поезд ему. cold = true ставит обесточенный."
+   },
+   {
+    "type": "text",
+    "text": "Читать: id, type, name, exists, owner, driver, speed (км/ч), position, cframe, cars, cab, derailed, doorsLeft, doorsRight, doorsOpen, passengers, station, platform, direction, signal, signalDistance (м), signalRed, limit, controller, reverser, brake, route, sign, autopilot, traffic, timetable."
+   },
+   {
+    "type": "text",
+    "text": "Менять (сервер): route, sign, keep (не убирать без хозяина), autopilot (есть у 81-760 и других поездов, на которых ездит трафик; у 81-717 нет, там будет ошибка)."
+   },
+   {
+    "type": "text",
+    "text": "Действия (сервер): t:start() включает всё на пульте, t:stop(), t:push(км/ч), t:control(орган, значение): controller, reverser, brake, battery, horn, vigilance, resetRelay; t:press(кнопка, с), t:openDoors(\"left\"), t:closeDoors(), t:go() отправить автопилот, t:announce(\"arrival\"), t:say(текст), t:riders(), t:derail(), t:rerail(), t:makeTimetable(до станции), t:nextStation() даёт станцию и метры до неё по рельсам, t:distanceTo(станция или точка) метры по прямой, t:remove(). Многие возвращают true или false и причину."
+   },
+   {
+    "type": "text",
+    "text": "События: trains.added, removed, arrived, departed, doorsOpened, doorsClosed, signalPassed, driverChanged, derailed, started, stopped. У каждого :connect(функция)."
+   }
+  ],
+  "en": [
+   {
+    "type": "text",
+    "text": "trains.list(), trains.get(id), trains.types(). To place one (server, up to 12 for a project):"
+   },
+   {
+    "type": "code",
+    "text": "local t, why = trains.spawn({ type = \"81-717\", cars = 4, station = 1, platform = 1, autopilot = false })\nif not t then print(why) end   -- \"taken\", \"too long\", \"no track here\"",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "Instead of station: position (a Vector3 near rails) and facing. owner = player gives it to him. cold = true places it without power."
+   },
+   {
+    "type": "text",
+    "text": "To read: id, type, name, exists, owner, driver, speed (km/h), position, cframe, cars, cab, derailed, doorsLeft, doorsRight, doorsOpen, passengers, station, platform, direction, signal, signalDistance (m), signalRed, limit, controller, reverser, brake, route, sign, autopilot, traffic, timetable."
+   },
+   {
+    "type": "text",
+    "text": "To set (server): route, sign, keep (stays without its owner), autopilot (the 81-760 and the other trains of the traffic have it; the 81-717 has none and gives an error)."
+   },
+   {
+    "type": "text",
+    "text": "Actions (server): t:start() switches the desk on, t:stop(), t:push(km/h), t:control(what, value): controller, reverser, brake, battery, horn, vigilance, resetRelay; t:press(button, s), t:openDoors(\"left\"), t:closeDoors(), t:go() sends the autopilot off, t:announce(\"arrival\"), t:say(text), t:riders(), t:derail(), t:rerail(), t:makeTimetable(to station), t:nextStation() gives the station and the metres to it along the rails, t:distanceTo(station or point) the metres in a straight line, t:remove(). Many give true or false and the reason."
+   },
+   {
+    "type": "text",
+    "text": "Events: trains.added, removed, arrived, departed, doorsOpened, doorsClosed, signalPassed, driverChanged, derailed, started, stopped. Each has :connect(function)."
+   }
+  ]
+ }
+}

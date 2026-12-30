@@ -1,0 +1,35 @@
+{
+ "format": 1,
+ "version": "5206ecaab9d7",
+ "updated": "2026-12-30",
+ "id": "stations-weather",
+ "number": 7,
+ "title": {
+  "ru": "Станции, погода",
+  "en": "Stations, weather"
+ },
+ "blocks": {
+  "ru": [
+   {
+    "type": "text",
+    "text": "stations.list(), stations.line() по порядку линии, stations.get(номер или имя), stations.nearest(место). Станция: id, name, nameEn, position, platforms, waiting (людей ждёт), trains."
+   },
+   {
+    "type": "code",
+    "text": "clock.hour = 22.5            -- clock.moving = true: goes on by itself\nweather.kind = \"rain\"        -- weather.kinds: all of them; weather.auto = true\npower.rail = false           -- power.stations, power.tunnels: lights\npassengers.density = 150     -- percent; passengers.rush\ntimetable.interval = 120     -- seconds between trains",
+    "language": "lua"
+   }
+  ],
+  "en": [
+   {
+    "type": "text",
+    "text": "stations.list(), stations.line() in the order of the line, stations.get(id or name), stations.nearest(place). A station: id, name, nameEn, position, platforms, waiting (people), trains."
+   },
+   {
+    "type": "code",
+    "text": "clock.hour = 22.5            -- clock.moving = true: goes on by itself\nweather.kind = \"rain\"        -- weather.kinds: all of them; weather.auto = true\npower.rail = false           -- power.stations, power.tunnels: lights\npassengers.density = 150     -- percent; passengers.rush\ntimetable.interval = 120     -- seconds between trains",
+    "language": "lua"
+   }
+  ]
+ }
+}

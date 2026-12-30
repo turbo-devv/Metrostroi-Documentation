@@ -1,0 +1,12 @@
+<style>
+  body { margin: 0; background: #14181d; color: #e8eaed; font-family: Montserrat; }
+  .line { position: absolute; left: 10%; right: 10%; bottom: 80px; height: 6px; background: #2b323b; }
+  #done { width: 0; height: 100%; background: #c8102e; transition: width .3s; }
+  h1 { position: absolute; left: 10%; bottom: 100px; font-weight: 800; }
+</style>
+<h1 id="name"></h1>
+<div class="line"><div id="done"></div></div>
+<script>
+  document.getElementById('name').textContent = map;      // название карты
+  page.on('progress', p => document.getElementById('done').style.width = p + '%');
+</script>

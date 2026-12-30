@@ -1,0 +1,16 @@
+# Поезда
+
+trains.list(), trains.get(номер), trains.types(). Поставить (сервер, до 12 на проект):
+
+    local t, why = trains.spawn({ type = "81-717", cars = 4, station = 1, platform = 1, autopilot = false })
+    if not t then print(why) end   -- "taken", "too long", "no track here"
+
+Вместо station можно position (Vector3 у рельсов) и facing. owner = игрок отдаёт поезд ему. cold = true ставит обесточенный.
+
+Читать: id, type, name, exists, owner, driver, speed (км/ч), position, cframe, cars, cab, derailed, doorsLeft, doorsRight, doorsOpen, passengers, station, platform, direction, signal, signalDistance (м), signalRed, limit, controller, reverser, brake, route, sign, autopilot, traffic, timetable.
+
+Менять (сервер): route, sign, keep (не убирать без хозяина), autopilot (есть у 81-760 и других поездов, на которых ездит трафик; у 81-717 нет, там будет ошибка).
+
+Действия (сервер): t:start() включает всё на пульте, t:stop(), t:push(км/ч), t:control(орган, значение): controller, reverser, brake, battery, horn, vigilance, resetRelay; t:press(кнопка, с), t:openDoors("left"), t:closeDoors(), t:go() отправить автопилот, t:announce("arrival"), t:say(текст), t:riders(), t:derail(), t:rerail(), t:makeTimetable(до станции), t:nextStation() даёт станцию и метры до неё по рельсам, t:distanceTo(станция или точка) метры по прямой, t:remove(). Многие возвращают true или false и причину.
+
+События: trains.added, removed, arrived, departed, doorsOpened, doorsClosed, signalPassed, driverChanged, derailed, started, stopped. У каждого :connect(функция).

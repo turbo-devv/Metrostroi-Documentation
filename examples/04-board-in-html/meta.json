@@ -1,0 +1,42 @@
+{
+  "name": {
+    "ru": "Табло на HTML",
+    "en": "Board in HTML"
+  },
+  "about": {
+    "ru": "Страница на HTML, CSS и JavaScript: таблица поездов с поиском, график скорости на canvas, запись машинисту. Кнопка «Табло» справа. Записи шлют те, у кого есть право на чужие поезда.",
+    "en": "A page of HTML, CSS and JavaScript: a table of trains with a search, a chart of speed on a canvas, a message to the driver. The button Board on the right. Messages are sent by those who have the right to the trains of others."
+  },
+  "files": [
+    {
+      "name": "server",
+      "kind": "server",
+      "path": "server.lua"
+    },
+    {
+      "name": "client",
+      "kind": "client",
+      "path": "client.lua"
+    },
+    {
+      "name": "board.html",
+      "kind": "html",
+      "path": "board.html"
+    },
+    {
+      "name": "board.css",
+      "kind": "css",
+      "path": "board.css"
+    },
+    {
+      "name": "board.js",
+      "kind": "js",
+      "path": "board.js"
+    },
+    {
+      "name": "words.js",
+      "kind": "js",
+      "path": "words.js"
+    }
+  ]
+}

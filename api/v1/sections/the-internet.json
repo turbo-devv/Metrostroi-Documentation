@@ -1,0 +1,59 @@
+{
+ "format": 1,
+ "version": "5206ecaab9d7",
+ "updated": "2026-12-30",
+ "id": "the-internet",
+ "number": 20,
+ "title": {
+  "ru": "Интернет",
+  "en": "The internet"
+ },
+ "blocks": {
+  "ru": [
+   {
+    "type": "text",
+    "text": "Только на сервере и только сайты, которые разрешил владелец сервера: проект, кнопка «Интернет». Проект покажет там адреса, найденные в коде."
+   },
+   {
+    "type": "code",
+    "text": "local ok, r = pcall(http.request, {\n    url = \"https://api.site.com/scores\", method = \"POST\",\n    headers = { Authorization = \"Bearer abc\" }, body = { points = 5 },   -- a table goes as JSON\n})\nif ok and r.ok then\n    print(r.status, json.decode(r.body))\nend\nlocal page = http.get(\"https://api.site.com/list?\" .. http.query({ page = 1 }))\nprint(page.status, #page.body)\n\nhttp.Fetch(\"https://api.site.com/a\", function(body, size, headers, code)   -- as in GMod\n    print(code, size)\nend, function(why) print(\"failed\", why) end)",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "Ещё: http.post(адрес, тело), http.Post(адрес, поля, успех, ошибка), HTTP(таблица), http.encode(строка), http.allowed(адрес)."
+   },
+   {
+    "type": "text",
+    "text": "Пределы: 30 запросов в минуту на проект, 120 на сервер, 4 сразу, отправить до 100000 знаков, получить до 500000, ждать 15 с. IP-адреса, другие порты, локальные имена и сайты Roblox закрыты. Код из интернета запускать нельзя: у проекта с интернетом выключен loadstring."
+   },
+   {
+    "type": "text",
+    "text": "Не отправляйте на сайты личные сведения игроков и их переписку. Ключи пишите в серверный файл: игрокам он не передаётся, но его видят все, у кого есть право на скрипты. Проверяйте то, что пришло: сайт может прислать что угодно."
+   }
+  ],
+  "en": [
+   {
+    "type": "text",
+    "text": "On the server only and only the sites the owner of the server allowed: the project, the button Internet. It shows the addresses found in the code."
+   },
+   {
+    "type": "code",
+    "text": "local ok, r = pcall(http.request, {\n    url = \"https://api.site.com/scores\", method = \"POST\",\n    headers = { Authorization = \"Bearer abc\" }, body = { points = 5 },   -- a table goes as JSON\n})\nif ok and r.ok then\n    print(r.status, json.decode(r.body))\nend\nlocal page = http.get(\"https://api.site.com/list?\" .. http.query({ page = 1 }))\nprint(page.status, #page.body)\n\nhttp.Fetch(\"https://api.site.com/a\", function(body, size, headers, code)   -- as in GMod\n    print(code, size)\nend, function(why) print(\"failed\", why) end)",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "Also: http.post(address, body), http.Post(address, fields, success, failure), HTTP(table), http.encode(string), http.allowed(address)."
+   },
+   {
+    "type": "text",
+    "text": "Limits: 30 requests a minute for a project, 120 for the server, 4 at once, 100000 characters to send, 500000 to get, 15 s to wait. IP addresses, other ports, local names and sites of Roblox are closed. Code from the internet must not run: a project with the internet has no loadstring."
+   },
+   {
+    "type": "text",
+    "text": "Do not send personal data of the players or their chat to sites. Keys belong in a server file: players do not get it, but all who have the right to scripts see it. Check what comes: a site can send anything."
+   }
+  ]
+ }
+}

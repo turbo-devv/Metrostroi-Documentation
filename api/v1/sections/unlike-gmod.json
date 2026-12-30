@@ -1,0 +1,41 @@
+{
+ "format": 1,
+ "version": "5206ecaab9d7",
+ "updated": "2026-12-30",
+ "id": "unlike-gmod",
+ "number": 3,
+ "title": {
+  "ru": "Отличия от GMod",
+  "en": "Unlike GMod"
+ },
+ "blocks": {
+  "ru": [
+   {
+    "type": "text",
+    "text": "Похоже на Garry's Mod: hook, timer, net, ents.Register (как SENT), items.register (как SWEP), draw и HUDPaint, concommand, cvar, http.Fetch, Vector, Color, CurTime, IsValid, PrintTable. Код аддонов без переделки не пойдёт: имена объектов здесь свои."
+   },
+   {
+    "type": "text",
+    "text": "Нет и не будет: загрузки своих моделей и звуков (картинки по номеру уже существующей в Roblox, звуки из игры), файлов на диске и SQL (вместо них data), покупок за деньги, рисования по точкам."
+   },
+   {
+    "type": "text",
+    "text": "Слова, которые увидят другие, проходят фильтр Roblox под именем автора. Слова из кода проверяются при запуске; новые слова, например набранные игроком, могут появиться через несколько секунд или до минуты, до этого их не видно."
+   }
+  ],
+  "en": [
+   {
+    "type": "text",
+    "text": "Like Garry's Mod: hook, timer, net, ents.Register (as SENT), items.register (as SWEP), draw and HUDPaint, concommand, cvar, http.Fetch, Vector, Color, CurTime, IsValid, PrintTable. Code of addons does not run as it is: the objects have names of their own."
+   },
+   {
+    "type": "text",
+    "text": "There is not: loading models and sounds of your own (pictures by the number of one that is in Roblox already, sounds of the game), files on a disk and SQL (data instead), purchases for money, drawing by pixels."
+   },
+   {
+    "type": "text",
+    "text": "Words other people see go through the filter of Roblox under the name of their author. The words of the code are checked at the start; new ones, like those a player typed, may take some seconds or up to a minute."
+   }
+  ]
+ }
+}

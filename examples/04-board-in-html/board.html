@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head>
+  <link rel="stylesheet" href="board.css">
+</head>
+<body>
+  <header>
+    <b id="count"></b>
+    <input id="find" placeholder="Поиск / Search">
+  </header>
+  <main>
+    <table>
+      <thead><tr><th>№</th><th id="h1"></th><th id="h2"></th><th id="h3"></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <section id="more" hidden>
+      <h3 id="who"></h3>
+      <canvas id="chart" width="240" height="90"></canvas>
+      <form id="form">
+        <input name="text" maxlength="200" required>
+        <button>OK</button>
+      </form>
+      <p id="note"></p>
+    </section>
+  </main>
+  <script type="module" src="board.js"></script>
+</body>
+</html>

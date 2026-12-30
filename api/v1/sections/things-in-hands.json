@@ -1,0 +1,43 @@
+{
+ "format": 1,
+ "version": "5206ecaab9d7",
+ "updated": "2026-12-30",
+ "id": "things-in-hands",
+ "number": 9,
+ "title": {
+  "ru": "Предметы в руках",
+  "en": "Things in hands"
+ },
+ "blocks": {
+  "ru": [
+   {
+    "type": "text",
+    "text": "Как оружие в GMod: предмет описывают один раз, потом выдают. У игрока внизу появляется кнопка, щелчок по миру вызывает used."
+   },
+   {
+    "type": "code",
+    "text": "items.register({\n    id = \"lamp\", name = \"Lamp\", delay = 0.5,\n    look = { size = Vector3.new(0.3, 0.3, 1), color = Color3.new(1, 1, 0), light = 20 },\n    used = function(player, pos, normal, other)   -- left button or a tap\n        world.part({ position = pos, size = 1, light = 10 })\n        if other then other:tell(\"hello from \" .. player.name) end\n    end,\n    used2 = function(player, pos) end,            -- right button\n    taken = function(player) end, put = function(player) end,\n})\nplayers.joined:connect(function(p) p:give(\"lamp\") end)",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "Место щелчка присылает клиент игрока: для важных вещей проверяйте расстояние и препятствия сами, например через world.ray."
+   }
+  ],
+  "en": [
+   {
+    "type": "text",
+    "text": "As a weapon in GMod: a thing is described once and then given. The player gets a button below, a click into the world calls used."
+   },
+   {
+    "type": "code",
+    "text": "items.register({\n    id = \"lamp\", name = \"Lamp\", delay = 0.5,\n    look = { size = Vector3.new(0.3, 0.3, 1), color = Color3.new(1, 1, 0), light = 20 },\n    used = function(player, pos, normal, other)   -- left button or a tap\n        world.part({ position = pos, size = 1, light = 10 })\n        if other then other:tell(\"hello from \" .. player.name) end\n    end,\n    used2 = function(player, pos) end,            -- right button\n    taken = function(player) end, put = function(player) end,\n})\nplayers.joined:connect(function(p) p:give(\"lamp\") end)",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "The place of the click comes from the client of the player: for what matters check the distance and the walls yourself, with world.ray for instance."
+   }
+  ]
+ }
+}

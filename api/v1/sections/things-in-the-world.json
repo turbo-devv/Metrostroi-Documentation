@@ -1,0 +1,87 @@
+{
+ "format": 1,
+ "version": "5206ecaab9d7",
+ "updated": "2026-12-30",
+ "id": "things-in-the-world",
+ "number": 10,
+ "title": {
+  "ru": "Предметы в мире",
+  "en": "Things in the world"
+ },
+ "blocks": {
+  "ru": [
+   {
+    "type": "text",
+    "text": "На сервере их видят все, на клиенте только этот игрок. До 1500 на сервере, до 500 на клиенте."
+   },
+   {
+    "type": "code",
+    "text": "local b = world.part({ position = pos, size = Vector3.new(4, 1, 4), color = Color3.new(1, 0, 0),\n    material = \"Metal\", prompt = \"Press\" })\nb.used:connect(function(player) b:move(b.position + Vector3.new(0, 5, 0), 2) end)\nb.clicked:connect(function(player) b:destroy() end)\nlocal l = world.label({ position = pos, text = \"Hello\", distance = 100 })\nlocal s = world.sound({ position = pos, sound = sound.list(\"horn\")[1], loop = false })\ns:play()",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "Деталь: size, color, material, alpha, shape (block, ball, cylinder, wedge), collide, shadow, light, lightColor, lightPower, text, textColor, textSize, face, image, prompt, promptDistance, visible, position, rotation, cframe. Чтобы ехала с поездом: train = номер, car = вагон, cframe внутри вагона. С игроком: player = номер, bone = \"hand\", \"left\", \"head\" или \"back\"."
+   },
+   {
+    "type": "text",
+    "text": "world.model({ position = ... }) собирает детали: m:add(деталь), m.cframe двигает все. world.ray(откуда, куда) даёт место, нормаль, расстояние. world.track(место) даёт ближайшие рельсы."
+   },
+   {
+    "type": "text",
+    "text": "Зоны (сервер):"
+   },
+   {
+    "type": "code",
+    "text": "local z = world.zone({ position = pos, size = Vector3.new(20, 10, 20) })\nz.entered:connect(function(player) player:tell(\"in\") end)\nz.left:connect(function(player) end)\nz.trainEntered:connect(function(train) print(train) end)   -- and trainLeft",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "Свои сущности с жизнью, как SENT:"
+   },
+   {
+    "type": "code",
+    "text": "ents.Register(\"ball\", {\n    Look = { shape = \"ball\", size = 3, prompt = \"Kick\" },\n    Initialize = function(self) self.kicks = 0 end,\n    Use = function(self, player)\n        self.kicks = self.kicks + 1\n        self.part:move(self.part.position + Vector3.new(0, 0, 10), 1)\n    end,\n    Think = function(self) self:NextThink(1) end,\n    OnRemove = function(self) end,\n})\nlocal e = ents.Create(\"ball\", { position = pos })\nprint(#ents.FindByClass(\"ball\"), IsValid(e))\ne:Remove()",
+    "language": "lua"
+   }
+  ],
+  "en": [
+   {
+    "type": "text",
+    "text": "Made on the server all see them, on the client only this player. Up to 1500 on the server, 500 on a client."
+   },
+   {
+    "type": "code",
+    "text": "local b = world.part({ position = pos, size = Vector3.new(4, 1, 4), color = Color3.new(1, 0, 0),\n    material = \"Metal\", prompt = \"Press\" })\nb.used:connect(function(player) b:move(b.position + Vector3.new(0, 5, 0), 2) end)\nb.clicked:connect(function(player) b:destroy() end)\nlocal l = world.label({ position = pos, text = \"Hello\", distance = 100 })\nlocal s = world.sound({ position = pos, sound = sound.list(\"horn\")[1], loop = false })\ns:play()",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "A part: size, color, material, alpha, shape (block, ball, cylinder, wedge), collide, shadow, light, lightColor, lightPower, text, textColor, textSize, face, image, prompt, promptDistance, visible, position, rotation, cframe. To ride with a train: train = id, car = number, cframe inside the car. With a player: player = id, bone = \"hand\", \"left\", \"head\" or \"back\"."
+   },
+   {
+    "type": "text",
+    "text": "world.model({ position = ... }) keeps parts together: m:add(part), m.cframe moves all. world.ray(from, by) gives the place, the normal, the distance. world.track(place) gives the nearest rails."
+   },
+   {
+    "type": "text",
+    "text": "Zones (server):"
+   },
+   {
+    "type": "code",
+    "text": "local z = world.zone({ position = pos, size = Vector3.new(20, 10, 20) })\nz.entered:connect(function(player) player:tell(\"in\") end)\nz.left:connect(function(player) end)\nz.trainEntered:connect(function(train) print(train) end)   -- and trainLeft",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "Entities with a life of their own, as SENT:"
+   },
+   {
+    "type": "code",
+    "text": "ents.Register(\"ball\", {\n    Look = { shape = \"ball\", size = 3, prompt = \"Kick\" },\n    Initialize = function(self) self.kicks = 0 end,\n    Use = function(self, player)\n        self.kicks = self.kicks + 1\n        self.part:move(self.part.position + Vector3.new(0, 0, 10), 1)\n    end,\n    Think = function(self) self:NextThink(1) end,\n    OnRemove = function(self) end,\n})\nlocal e = ents.Create(\"ball\", { position = pos })\nprint(#ents.FindByClass(\"ball\"), IsValid(e))\ne:Remove()",
+    "language": "lua"
+   }
+  ]
+ }
+}

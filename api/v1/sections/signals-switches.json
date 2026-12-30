@@ -1,0 +1,43 @@
+{
+ "format": 1,
+ "version": "5206ecaab9d7",
+ "updated": "2026-12-30",
+ "id": "signals-switches",
+ "number": 6,
+ "title": {
+  "ru": "Сигналы, стрелки",
+  "en": "Signals, switches"
+ },
+ "blocks": {
+  "ru": [
+   {
+    "type": "text",
+    "text": "У каждого игрока свои стрелки и сигналы. Без игрока последним значением скрипт меняет их всем, с игроком только ему."
+   },
+   {
+    "type": "code",
+    "text": "local s = signals.get(\"NK12\")\nif s then\n    local ok, why = s:open()        -- s:open(route), s:open(nil, player)\n    s:close()\n    s:reset()                       -- as the game wants it\n    s.changed:connect(function(red) print(s.name, red) end)\nend\nlocal q = switches.get(\"1\")\nif q then q:set(true) end           -- true: diverging. false in reply: occupied",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "Сигнал: name, position, red, code, routes, s:isRed(игрок). Стрелка: name, position, diverging, occupied, changed. Ещё: signals.list(), signals.near(место), signals.openRoute(имя), signals.closeRoute(имя), switches.list()."
+   }
+  ],
+  "en": [
+   {
+    "type": "text",
+    "text": "Every player has switches and signals of his own. Without a player as the last value a script changes them for all, with one only for him."
+   },
+   {
+    "type": "code",
+    "text": "local s = signals.get(\"NK12\")\nif s then\n    local ok, why = s:open()        -- s:open(route), s:open(nil, player)\n    s:close()\n    s:reset()                       -- as the game wants it\n    s.changed:connect(function(red) print(s.name, red) end)\nend\nlocal q = switches.get(\"1\")\nif q then q:set(true) end           -- true: diverging. false in reply: occupied",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "A signal: name, position, red, code, routes, s:isRed(player). A switch: name, position, diverging, occupied, changed. Also: signals.list(), signals.near(place), signals.openRoute(name), signals.closeRoute(name), switches.list()."
+   }
+  ]
+ }
+}

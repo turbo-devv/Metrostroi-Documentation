@@ -1,0 +1,87 @@
+{
+ "format": 1,
+ "version": "5206ecaab9d7",
+ "updated": "2026-12-30",
+ "id": "fonts",
+ "number": 15,
+ "title": {
+  "ru": "Шрифты",
+  "en": "Fonts"
+ },
+ "blocks": {
+  "ru": [
+   {
+    "type": "text",
+    "text": "В CSS и в окнах Lua работают все шрифты Roblox по имени, любая жирность от 100 до 900 и курсив:"
+   },
+   {
+    "type": "code",
+    "text": "h1 { font-family: Oswald, sans-serif; font-weight: 700; }\n.code { font-family: \"Roboto Mono\"; font-style: italic; }\np { font: italic 600 18px/1.4 Montserrat; }",
+    "language": "css"
+   },
+   {
+    "type": "text",
+    "text": "Имена: Arimo, Arial, SourceSans, BuilderSans, Gotham, Montserrat, Roboto, RobotoCondensed, RobotoMono, Ubuntu, Oswald, Nunito, TitilliumWeb, JosefinSans, Jura, Merriweather, Garamond, Bodoni, Antique, Fantasy, Code, Highway, SciFi, Michroma, Sarpanch, Arcade, Cartoon, Bangers, LuckiestGuy, FredokaOne, DenkOne, AmaticSC, PatrickHand, IndieFlower, Kalam, PermanentMarker, SpecialElite, Creepster, Fondamento, GrenzeGotisch. Пробелы и большие буквы не важны: \"Roboto Mono\" и robotomono одно и то же. Работают и общие имена: sans-serif, serif, monospace, cursive, fantasy, system-ui, а Helvetica, Georgia, Consolas и подобные заменяются похожими."
+   },
+   {
+    "type": "text",
+    "text": "Шрифт из магазина Roblox (Creator Store) по номеру:"
+   },
+   {
+    "type": "code",
+    "text": "@font-face { font-family: \"Мой\"; src: url(rbxassetid://12187365364); }\nh1 { font-family: \"Мой\"; }",
+    "language": "css"
+   },
+   {
+    "type": "text",
+    "text": "В Lua:"
+   },
+   {
+    "type": "code",
+    "text": "win:text({ text = \"Выхино\", font = \"Oswald\", weight = 700, italic = true, textSize = 24 })\nwin:text({ text = \"12:40\", font = \"rbxassetid://12187365364\" })\nfor _, name in gui.fonts() do print(name) end",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "Файлы .ttf и .woff с сайтов подключить нельзя: Roblox показывает только свои шрифты. Не во всех есть русские буквы, тогда их рисует запасной шрифт. Русские буквы точно есть в SourceSans, Montserrat, Roboto, RobotoCondensed, RobotoMono, Oswald, Merriweather."
+   }
+  ],
+  "en": [
+   {
+    "type": "text",
+    "text": "In CSS and in the windows of Lua every font of Roblox works by its name, in any weight from 100 to 900 and in italic:"
+   },
+   {
+    "type": "code",
+    "text": "h1 { font-family: Oswald, sans-serif; font-weight: 700; }\n.code { font-family: \"Roboto Mono\"; font-style: italic; }\np { font: italic 600 18px/1.4 Montserrat; }",
+    "language": "css"
+   },
+   {
+    "type": "text",
+    "text": "The names: Arimo, Arial, SourceSans, BuilderSans, Gotham, Montserrat, Roboto, RobotoCondensed, RobotoMono, Ubuntu, Oswald, Nunito, TitilliumWeb, JosefinSans, Jura, Merriweather, Garamond, Bodoni, Antique, Fantasy, Code, Highway, SciFi, Michroma, Sarpanch, Arcade, Cartoon, Bangers, LuckiestGuy, FredokaOne, DenkOne, AmaticSC, PatrickHand, IndieFlower, Kalam, PermanentMarker, SpecialElite, Creepster, Fondamento, GrenzeGotisch. Spaces and capitals do not matter: \"Roboto Mono\" and robotomono are the same. The common names work too: sans-serif, serif, monospace, cursive, fantasy, system-ui, and Helvetica, Georgia, Consolas and the like are replaced by similar ones."
+   },
+   {
+    "type": "text",
+    "text": "A font of the Roblox Creator Store by its number:"
+   },
+   {
+    "type": "code",
+    "text": "@font-face { font-family: \"Mine\"; src: url(rbxassetid://12187365364); }\nh1 { font-family: \"Mine\"; }",
+    "language": "css"
+   },
+   {
+    "type": "text",
+    "text": "In Lua:"
+   },
+   {
+    "type": "code",
+    "text": "win:text({ text = \"Vykhino\", font = \"Oswald\", weight = 700, italic = true, textSize = 24 })\nwin:text({ text = \"12:40\", font = \"rbxassetid://12187365364\" })\nfor _, name in gui.fonts() do print(name) end",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "Files .ttf and .woff from sites cannot be used: Roblox shows only its own fonts. Not all of them have Russian letters, a spare font draws those then. SourceSans, Montserrat, Roboto, RobotoCondensed, RobotoMono, Oswald and Merriweather do have them."
+   }
+  ]
+ }
+}

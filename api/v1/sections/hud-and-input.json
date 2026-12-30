@@ -1,0 +1,51 @@
+{
+ "format": 1,
+ "version": "5206ecaab9d7",
+ "updated": "2026-12-30",
+ "id": "hud-and-input",
+ "number": 16,
+ "title": {
+  "ru": "HUD и ввод",
+  "en": "HUD and input"
+ },
+ "blocks": {
+  "ru": [
+   {
+    "type": "text",
+    "text": "draw рисует заново каждый кадр внутри HUDPaint:"
+   },
+   {
+    "type": "code",
+    "text": "hook.Add(\"HUDPaint\", \"speed\", function()\n    local t = player.train\n    if not t then return end\n    local w = screen.size.X\n    draw.rect(w / 2 - 60, 60, 120, 30, Color3.new(0, 0, 0), 0.4)\n    draw.text(math.floor(t.speed) .. \" km/h\", w / 2, 65, { size = 20, align = \"center\" })\nend)",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "draw.rect(x, y, ширина, высота, цвет, прозрачность, скругление), draw.circle(x, y, r, цвет), draw.line(x1, y1, x2, y2, цвет, толщина), draw.text(текст, x, y, { size, color, align, bold, outline }), draw.image(номер, x, y, w, h), draw.textSize(текст, размер). До 400 фигур каждого вида."
+   },
+   {
+    "type": "text",
+    "text": "Место мира на экране: screen:point(Vector3) даёт точку и видно ли её; screen:pick(Vector2) наоборот. Клавиши: input:bind(\"K\", функция), input:isDown(\"W\"), input.began, input.ended, input.mouse, input.touch, input.typing. Камера: screen.camera (только читать)."
+   }
+  ],
+  "en": [
+   {
+    "type": "text",
+    "text": "draw makes the picture anew every frame inside HUDPaint:"
+   },
+   {
+    "type": "code",
+    "text": "hook.Add(\"HUDPaint\", \"speed\", function()\n    local t = player.train\n    if not t then return end\n    local w = screen.size.X\n    draw.rect(w / 2 - 60, 60, 120, 30, Color3.new(0, 0, 0), 0.4)\n    draw.text(math.floor(t.speed) .. \" km/h\", w / 2, 65, { size = 20, align = \"center\" })\nend)",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "draw.rect(x, y, width, height, colour, transparency, corner), draw.circle(x, y, r, colour), draw.line(x1, y1, x2, y2, colour, width), draw.text(text, x, y, { size, color, align, bold, outline }), draw.image(number, x, y, w, h), draw.textSize(text, size). Up to 400 shapes of each kind."
+   },
+   {
+    "type": "text",
+    "text": "A place of the world on the screen: screen:point(Vector3) gives the point and whether it is seen; screen:pick(Vector2) the other way. Keys: input:bind(\"K\", function), input:isDown(\"W\"), input.began, input.ended, input.mouse, input.touch, input.typing. The camera: screen.camera (to read only)."
+   }
+  ]
+ }
+}

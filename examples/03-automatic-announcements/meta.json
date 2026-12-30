@@ -1,0 +1,22 @@
+{
+  "name": {
+    "ru": "Автоматические объявления",
+    "en": "Automatic announcements"
+  },
+  "about": {
+    "ru": "Информатор сам объявляет станции в поездах, над платформами висит табло со временем до прихода поезда, раз в несколько минут звучит напоминание. Владелец меняет текст и промежуток в окне, настройки сохраняются.",
+    "en": "The informer calls the stations in the trains by itself, boards over the platforms show the time until a train comes, every few minutes there is a reminder. The owner changes the text and the interval in a window, the settings are kept."
+  },
+  "files": [
+    {
+      "name": "server",
+      "kind": "server",
+      "path": "server.lua"
+    },
+    {
+      "name": "client",
+      "kind": "client",
+      "path": "client.lua"
+    }
+  ]
+}

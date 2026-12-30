@@ -1,0 +1,32 @@
+{
+  "name": {
+    "ru": "Смена по графику",
+    "en": "Shift by the timetable"
+  },
+  "about": {
+    "ru": "Игра на очки: машинист выходит на смену и ведёт поезд от станции к станции за отведённое время. Опоздание и красный сигнал снимают очки, рекорды хранятся на сервере. Команда !shift и кнопка на экране.",
+    "en": "A game for points: a driver goes on shift and takes the train from station to station in the given time. Being late and a red signal cost points, the records are kept on the server. The command !shift and a button on the screen."
+  },
+  "files": [
+    {
+      "name": "server",
+      "kind": "server",
+      "path": "server.lua"
+    },
+    {
+      "name": "rules",
+      "kind": "module",
+      "path": "rules.lua"
+    },
+    {
+      "name": "shift",
+      "kind": "module",
+      "path": "shift.lua"
+    },
+    {
+      "name": "client",
+      "kind": "client",
+      "path": "client.lua"
+    }
+  ]
+}

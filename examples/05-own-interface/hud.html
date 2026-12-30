@@ -1,0 +1,31 @@
+<style>
+  body { margin: 0; font-family: Montserrat; color: #f0f0f0; }
+  #bar { position: absolute; left: 50%; bottom: 52px; transform: translate(-50%, 0);
+         display: flex; align-items: center; gap: 14px; padding: 6px 16px;
+         background: rgba(20, 22, 26, .8); border-radius: 6px; }
+  #speed { font-size: 34px; font-weight: 800; min-width: 60px; text-align: right; }
+  small { color: #b8bcc2; }
+  #doors { color: #ffb74d; font-weight: 600; }
+  button { background: #3a3f46; color: #f0f0f0; border: 0; border-radius: 4px; padding: 8px 12px; }
+</style>
+<div id="bar">
+  <span id="train" hidden><span id="speed">0</span> <small id="unit"></small></span>
+  <span id="name"></span>
+  <span id="doors" hidden></span>
+  <b id="time"></b>
+  <button id="menu"></button>
+</div>
+<script>
+  const $ = id => document.getElementById(id);
+  $('unit').textContent = ru ? 'км/ч' : 'km/h';
+  $('doors').textContent = ru ? 'Двери открыты' : 'Doors open';
+  $('menu').textContent = ru ? 'Меню' : 'Menu';
+  $('menu').addEventListener('click', () => page.send('menu'));
+  page.on('state', s => {
+    $('train').hidden = !s.inTrain;
+    $('doors').hidden = !s.doors;
+    $('speed').textContent = s.speed;
+    $('name').textContent = s.name;
+    $('time').textContent = s.time;
+  });
+</script>

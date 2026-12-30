@@ -1,0 +1,59 @@
+{
+ "format": 1,
+ "version": "5206ecaab9d7",
+ "updated": "2026-12-30",
+ "id": "windows",
+ "number": 11,
+ "title": {
+  "ru": "Окна",
+  "en": "Windows"
+ },
+ "blocks": {
+  "ru": [
+   {
+    "type": "text",
+    "text": "Только на клиенте. gui.window делает окно с заголовком, его можно двигать, крестик работает всегда. gui.screen() даёт весь экран для своих надписей."
+   },
+   {
+    "type": "code",
+    "text": "local win = gui.window({ title = \"Shop\", size = { 300, 220 }, visible = false })\nwin.padding = 8\nwin.layout = \"list\"                      -- row, wrap, grid, none\nlocal name = win:input({ placeholder = \"Name\" })\nlocal list = win:scroll({ size = UDim2.new(1, 0, 1, -80) })\nlist.layout = \"list\"\nlist:text({ text = \"line\", bold = true })\nwin:button({ text = \"Send\", clicked = function() net.send(\"name\", name.value) end })\ninput:bind(\"K\", function() win:toggle() end)",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "Элементы: frame, text, button, image, imageButton, input, scroll. Свойства: size, position, anchor, visible, color, alpha, border, borderColor, corner, padding, layout, gap, cell, order, z, rotation, clip, autosize, aspect, name, text, textColor, textSize, textScaled, font, bold, align, valign, wrap, image (номер), imageColor, imageAlpha, fit, placeholder, value, multiline, maxLength, enabled."
+   },
+   {
+    "type": "text",
+    "text": "События: clicked, pressed, released, moved, entered, left, changed, submitted, focused, unfocused, closed. Методы: e:set(таблица), e:tween({ position = ... }, 0.3, \"back\"), e:find(имя), e:clear(), e:destroy(), e:focus(); у окна open, close, toggle."
+   },
+   {
+    "type": "text",
+    "text": "Телефон: screen.phone, screen.size. Размеры берите от screen.size, кнопки не ниже 36."
+   }
+  ],
+  "en": [
+   {
+    "type": "text",
+    "text": "On the client only. gui.window makes a window with a title, it can be moved, the X always works. gui.screen() is the whole screen for things of your own."
+   },
+   {
+    "type": "code",
+    "text": "local win = gui.window({ title = \"Shop\", size = { 300, 220 }, visible = false })\nwin.padding = 8\nwin.layout = \"list\"                      -- row, wrap, grid, none\nlocal name = win:input({ placeholder = \"Name\" })\nlocal list = win:scroll({ size = UDim2.new(1, 0, 1, -80) })\nlist.layout = \"list\"\nlist:text({ text = \"line\", bold = true })\nwin:button({ text = \"Send\", clicked = function() net.send(\"name\", name.value) end })\ninput:bind(\"K\", function() win:toggle() end)",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "Elements: frame, text, button, image, imageButton, input, scroll. Properties: size, position, anchor, visible, color, alpha, border, borderColor, corner, padding, layout, gap, cell, order, z, rotation, clip, autosize, aspect, name, text, textColor, textSize, textScaled, font, bold, align, valign, wrap, image (a number), imageColor, imageAlpha, fit, placeholder, value, multiline, maxLength, enabled."
+   },
+   {
+    "type": "text",
+    "text": "Events: clicked, pressed, released, moved, entered, left, changed, submitted, focused, unfocused, closed. Methods: e:set(table), e:tween({ position = ... }, 0.3, \"back\"), e:find(name), e:clear(), e:destroy(), e:focus(); a window has open, close, toggle."
+   },
+   {
+    "type": "text",
+    "text": "A phone: screen.phone, screen.size. Take sizes from screen.size, buttons no lower than 36."
+   }
+  ]
+ }
+}

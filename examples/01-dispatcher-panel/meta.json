@@ -1,0 +1,22 @@
+{
+  "name": {
+    "ru": "Пульт диспетчера",
+    "en": "Dispatcher panel"
+  },
+  "about": {
+    "ru": "Своё окно со всеми поездами: скорость, станция, сигнал впереди. Кнопки: остановить, открыть двери, сигнал, запись машинисту; ниже новый поезд, напряжение, погода. Клавиша K. Управляют те, у кого есть право на чужие поезда.",
+    "en": "A window of its own with all trains: speed, station, the signal ahead. Buttons: stop, doors, signal, a message to the driver; below a new train, voltage, weather. The key K. Those who have the right to the trains of others control it."
+  },
+  "files": [
+    {
+      "name": "server",
+      "kind": "server",
+      "path": "server.lua"
+    },
+    {
+      "name": "client",
+      "kind": "client",
+      "path": "client.lua"
+    }
+  ]
+}

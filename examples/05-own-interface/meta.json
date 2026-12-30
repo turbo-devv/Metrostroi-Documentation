@@ -1,0 +1,32 @@
+{
+  "name": {
+    "ru": "Свой интерфейс игры",
+    "en": "Own interface of the game"
+  },
+  "about": {
+    "ru": "Вместо обычного интерфейса: скорость и время внизу, своё меню по клавише Q, свой экран загрузки (виден, когда проекту включён автозапуск). Остановите проект, и всё вернётся.",
+    "en": "In place of the usual interface: speed and time at the bottom, a menu of its own on the key Q, a loading screen of its own (seen when the project has autostart on). Stop the project and everything comes back."
+  },
+  "files": [
+    {
+      "name": "client",
+      "kind": "client",
+      "path": "client.lua"
+    },
+    {
+      "name": "hud.html",
+      "kind": "html",
+      "path": "hud.html"
+    },
+    {
+      "name": "menu.html",
+      "kind": "html",
+      "path": "menu.html"
+    },
+    {
+      "name": "loading.html",
+      "kind": "html",
+      "path": "loading.html"
+    }
+  ]
+}

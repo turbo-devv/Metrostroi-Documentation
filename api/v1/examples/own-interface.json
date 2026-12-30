@@ -1,0 +1,36 @@
+{
+ "format": 1,
+ "version": "5206ecaab9d7",
+ "updated": "2026-12-30",
+ "id": "own-interface",
+ "name": {
+  "ru": "Свой интерфейс игры",
+  "en": "Own interface of the game"
+ },
+ "about": {
+  "ru": "Вместо обычного интерфейса: скорость и время внизу, своё меню по клавише Q, свой экран загрузки (виден, когда проекту включён автозапуск). Остановите проект, и всё вернётся.",
+  "en": "In place of the usual interface: speed and time at the bottom, a menu of its own on the key Q, a loading screen of its own (seen when the project has autostart on). Stop the project and everything comes back."
+ },
+ "files": [
+  {
+   "name": "client",
+   "kind": "client",
+   "text": "-- Свой интерфейс вместо обычного: скорость внизу, меню по клавише Q. Клиент\nlocal ru = screen.language == \"ru\"\nlocal hud = gui.html({ file = \"hud.html\", layer = true, expose = { ru = ru } })\nlocal menu = gui.html({ file = \"menu.html\", layer = true, expose = { ru = ru } })\nmenu:close()\n\ninterface.hide({ \"hud\", \"tools\" })\ninterface.replace(\"buttons\", menu) -- клавиша Q открывает нашу панель\n\nlocal OPEN = { spawn = true, settings = true, teleport = true, maps = true }\nmenu.message:connect(function(what)\n    menu:close()\n    if OPEN[what] then\n        interface.open(what)\n    end\nend)\nhud.message:connect(function()\n    menu:toggle()\nend)\n\nwhile true do\n    local t = player.train\n    hud:send(\"state\", {\n        inTrain = t ~= nil,\n        speed = t and math.floor(t.speed + 0.5) or 0,\n        name = t and t.name or \"\",\n        doors = t ~= nil and t.doorsOpen,\n        time = string.format(\"%02d:%02d\", math.floor(clock.hour), math.floor(clock.hour % 1 * 60)),\n    })\n    task.wait(0.25)\nend\n"
+  },
+  {
+   "name": "hud.html",
+   "kind": "html",
+   "text": "<style>\n  body { margin: 0; font-family: Montserrat; color: #f0f0f0; }\n  #bar { position: absolute; left: 50%; bottom: 52px; transform: translate(-50%, 0);\n         display: flex; align-items: center; gap: 14px; padding: 6px 16px;\n         background: rgba(20, 22, 26, .8); border-radius: 6px; }\n  #speed { font-size: 34px; font-weight: 800; min-width: 60px; text-align: right; }\n  small { color: #b8bcc2; }\n  #doors { color: #ffb74d; font-weight: 600; }\n  button { background: #3a3f46; color: #f0f0f0; border: 0; border-radius: 4px; padding: 8px 12px; }\n</style>\n<div id=\"bar\">\n  <span id=\"train\" hidden><span id=\"speed\">0</span> <small id=\"unit\"></small></span>\n  <span id=\"name\"></span>\n  <span id=\"doors\" hidden></span>\n  <b id=\"time\"></b>\n  <button id=\"menu\"></button>\n</div>\n<script>\n  const $ = id => document.getElementById(id);\n  $('unit').textContent = ru ? 'км/ч' : 'km/h';\n  $('doors').textContent = ru ? 'Двери открыты' : 'Doors open';\n  $('menu').textContent = ru ? 'Меню' : 'Menu';\n  $('menu').addEventListener('click', () => page.send('menu'));\n  page.on('state', s => {\n    $('train').hidden = !s.inTrain;\n    $('doors').hidden = !s.doors;\n    $('speed').textContent = s.speed;\n    $('name').textContent = s.name;\n    $('time').textContent = s.time;\n  });\n</script>\n"
+  },
+  {
+   "name": "menu.html",
+   "kind": "html",
+   "text": "<style>\n  body { margin: 0; font-family: Montserrat; color: #f0f0f0; }\n  nav { position: absolute; left: 0; top: 0; bottom: 0; width: 240px; padding: 70px 16px 16px;\n        box-sizing: border-box; background: rgba(20, 22, 26, .92); }\n  h2 { margin: 0 0 14px; font-weight: 800; }\n  button { display: block; width: 100%; margin-bottom: 8px; padding: 12px; text-align: left;\n           background: #2c3138; color: #f0f0f0; border: 0; border-radius: 4px; font-size: 16px; }\n  button:hover { background: #c8102e; }\n</style>\n<nav><h2 id=\"title\"></h2></nav>\n<script>\n  const items = ru\n    ? { spawn: 'Новый состав', teleport: 'Телепорт', settings: 'Настройки', maps: 'Карты', close: 'Закрыть' }\n    : { spawn: 'New train', teleport: 'Teleport', settings: 'Settings', maps: 'Maps', close: 'Close' };\n  document.getElementById('title').textContent = ru ? 'Меню' : 'Menu';\n  for (const [id, text] of Object.entries(items)) {\n    const b = document.createElement('button');\n    b.textContent = text;\n    b.addEventListener('click', () => page.send(id));\n    document.querySelector('nav').append(b);\n  }\n</script>\n"
+  },
+  {
+   "name": "loading.html",
+   "kind": "html",
+   "text": "<style>\n  body { margin: 0; background: #14181d; color: #e8eaed; font-family: Montserrat; }\n  .line { position: absolute; left: 10%; right: 10%; bottom: 80px; height: 6px; background: #2b323b; }\n  #done { width: 0; height: 100%; background: #c8102e; transition: width .3s; }\n  h1 { position: absolute; left: 10%; bottom: 100px; font-weight: 800; }\n</style>\n<h1 id=\"name\"></h1>\n<div class=\"line\"><div id=\"done\"></div></div>\n<script>\n  document.getElementById('name').textContent = map;      // название карты\n  page.on('progress', p => document.getElementById('done').style.width = p + '%');\n</script>\n"
+  }
+ ]
+}

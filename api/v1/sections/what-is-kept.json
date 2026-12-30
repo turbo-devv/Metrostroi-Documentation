@@ -1,0 +1,43 @@
+{
+ "format": 1,
+ "version": "5206ecaab9d7",
+ "updated": "2026-12-30",
+ "id": "what-is-kept",
+ "number": 18,
+ "title": {
+  "ru": "Память",
+  "en": "What is kept"
+ },
+ "blocks": {
+  "ru": [
+   {
+    "type": "text",
+    "text": "data хранит значения между запусками и перезапусками сервера, у каждого проекта своё, до 200000 знаков. Только на сервере."
+   },
+   {
+    "type": "code",
+    "text": "data.set(\"money\", { [tostring(player.id)] = 50 })\nlocal money = data.get(\"money\", {})                 -- the second: if there is nothing\ndata.update(\"visits\", function(n) return (n or 0) + 1 end)\ndata.remove(\"money\")\nprint(table.concat(data.keys(), \", \"))",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "Запись в хранилище идёт раз в 20 секунд и при закрытии сервера."
+   }
+  ],
+  "en": [
+   {
+    "type": "text",
+    "text": "data keeps values between the starts of the script and of the server, every project has its own, up to 200000 characters. On the server only."
+   },
+   {
+    "type": "code",
+    "text": "data.set(\"money\", { [tostring(player.id)] = 50 })\nlocal money = data.get(\"money\", {})                 -- the second: if there is nothing\ndata.update(\"visits\", function(n) return (n or 0) + 1 end)\ndata.remove(\"money\")\nprint(table.concat(data.keys(), \", \"))",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "It is written to the store every 20 seconds and when the server closes."
+   }
+  ]
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "format": 1,
+ "version": "5206ecaab9d7",
+ "updated": "2026-12-30",
+ "id": "hooks-and-timers",
+ "number": 4,
+ "title": {
+  "ru": "Хуки и таймеры",
+  "en": "Hooks and timers"
+ },
+ "blocks": {
+  "ru": [
+   {
+    "type": "text",
+    "text": "hook.Add(событие, имя, функция), hook.Remove(событие, имя), hook.Run(событие, ...). Свои события называйте как хотите."
+   },
+   {
+    "type": "text",
+    "text": "Сервер: Think(с), ShutDown, PlayerInitialSpawn(игрок), PlayerDisconnected, PlayerSpawn, PlayerDeath, PlayerSay(игрок, текст), TrainAdded(поезд), TrainRemoved, TrainArrived(поезд, станция, сторона), TrainDeparted(поезд, станция), TrainDoorsOpened(поезд, сторона), TrainDoorsClosed, TrainSignalPassed(поезд, сигнал, красный), TrainDriverChanged(поезд, новый, прежний), TrainDerailed, TrainStarted, TrainStopped."
+   },
+   {
+    "type": "text",
+    "text": "Клиент: Think(с), HUDPaint(с), KeyPress(клавиша, место), KeyRelease, StateChanged(имя, значение), ScreenResized."
+   },
+   {
+    "type": "text",
+    "text": "Запрещающие хуки: верните false, и действие не произойдёт. CanSpawnTrain(игрок, тип, вагонов), CanDrive(игрок, поезд), CanSwitch(игрок, стрелка, на отклонение). Отвечать надо сразу, без ожиданий."
+   },
+   {
+    "type": "code",
+    "text": "hook.Add(\"CanSpawnTrain\", \"rules\", function(player, kind, cars)\n    if cars > 5 and not player.isOwner then\n        player:tell(\"5 cars at most\")\n        return false\n    end\nend)",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "Чтобы игрок не мог писать в чат: player.muted = true."
+   },
+   {
+    "type": "code",
+    "text": "timer.Create(\"check\", 5, 0, function() print(#trains.list()) end)  -- 0: always\ntimer.Simple(2, function() print(\"later\") end)\ntimer.Adjust(\"check\", 10)\ntimer.Pause(\"check\")  timer.UnPause(\"check\")  timer.Remove(\"check\")",
+    "language": "lua"
+   }
+  ],
+  "en": [
+   {
+    "type": "text",
+    "text": "hook.Add(event, name, function), hook.Remove(event, name), hook.Run(event, ...). Name your own events as you like."
+   },
+   {
+    "type": "text",
+    "text": "Server: Think(s), ShutDown, PlayerInitialSpawn(player), PlayerDisconnected, PlayerSpawn, PlayerDeath, PlayerSay(player, text), TrainAdded(train), TrainRemoved, TrainArrived(train, station, side), TrainDeparted(train, station), TrainDoorsOpened(train, side), TrainDoorsClosed, TrainSignalPassed(train, signal, red), TrainDriverChanged(train, new, old), TrainDerailed, TrainStarted, TrainStopped."
+   },
+   {
+    "type": "text",
+    "text": "Client: Think(s), HUDPaint(s), KeyPress(key, place), KeyRelease, StateChanged(name, value), ScreenResized."
+   },
+   {
+    "type": "text",
+    "text": "Hooks that forbid: return false and it does not happen. CanSpawnTrain(player, type, cars), CanDrive(player, train), CanSwitch(player, switch, diverging). They must answer at once, without waiting."
+   },
+   {
+    "type": "code",
+    "text": "hook.Add(\"CanSpawnTrain\", \"rules\", function(player, kind, cars)\n    if cars > 5 and not player.isOwner then\n        player:tell(\"5 cars at most\")\n        return false\n    end\nend)",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "To keep a player from the chat: player.muted = true."
+   },
+   {
+    "type": "code",
+    "text": "timer.Create(\"check\", 5, 0, function() print(#trains.list()) end)  -- 0: always\ntimer.Simple(2, function() print(\"later\") end)\ntimer.Adjust(\"check\", 10)\ntimer.Pause(\"check\")  timer.UnPause(\"check\")  timer.Remove(\"check\")",
+    "language": "lua"
+   }
+  ]
+ }
+}
