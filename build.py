@@ -71,6 +71,9 @@ TOKEN = {
 }
 
 
+COPY = '<svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>'
+
+
 def paint(code, lang):
     out, at = [], 0
     for m in re.finditer(TOKEN[lang], code, re.S if lang != "lua" else 0):
@@ -84,7 +87,7 @@ def render(bs):
     out = []
     for b in bs:
         if b["type"] == "code":
-            out.append(f'<div class="code"><button class="copy" type="button"></button><pre><code>{paint(b["text"], b["language"])}</code></pre></div>')
+            out.append(f'<div class="code"><button class="copy" type="button">{COPY}</button><pre><code>{paint(b["text"], b["language"])}</code></pre></div>')
         else:
             out.append("<p>" + html.escape(b["text"], False).replace("\n", "<br>") + "</p>")
     return "\n".join(out)
@@ -99,15 +102,15 @@ def page(sections, examples, version, updated):
     for s in sections:
         nav.append(f'<li><a href="#{s["id"]}">{both(html.escape(s["title"]["ru"]), html.escape(s["title"]["en"]))}</a></li>')
         inner = "".join(f'<div lang="{l}"><h2><a href="#{s["id"]}">{html.escape(s["title"][l])}</a></h2>{render(blocks(s[l]))}</div>' for l in LANGS)
-        body.append(f'<section id="{s["id"]}">{inner}</section>')
+        body.append(f'<section id="{s["id"]}" class="card">{inner}</section>')
     ex = []
     for e in examples:
         files = "".join(
-            f'<details><summary>{html.escape(f["name"])} <small>{f["kind"]}</small></summary><div class="code"><button class="copy" type="button"></button><pre><code>'
+            f'<details><summary>{html.escape(f["name"])} <small>{f["kind"]}</small></summary><div class="code"><button class="copy" type="button">' + COPY + '</button><pre><code>'
             + paint(f["text"], "css" if f["kind"] == "css" else "html" if f["kind"] in ("html", "js") else "lua") + "</code></pre></div></details>" for f in e["files"])
         ex.append(f'<article id="example-{e["id"]}"><h3>{both(html.escape(e["name"]["ru"]), html.escape(e["name"]["en"]))}</h3><p>{both(html.escape(e["about"]["ru"]), html.escape(e["about"]["en"]))}</p>{files}</article>')
     t = (ROOT / "template.html").read_text("utf8")
-    for k, v in {"NAV": "\n".join(nav), "BODY": "\n".join(body), "EXAMPLES": "\n".join(ex), "VERSION": version, "UPDATED": updated, "URL": URL}.items():
+    for k, v in {"NAV": "\n".join(nav), "BODY": "\n".join(body), "EXAMPLES": "\n".join(ex), "VERSION": version, "UPDATED": updated, "URL": URL, "COPY": COPY}.items():
         t = t.replace("{{" + k + "}}", v)
     (ROOT / "index.html").write_text(t, "utf8")
 

@@ -6,59 +6,80 @@
 <title>Metrostroi Documentation</title>
 <meta name="description" content="Документация скриптов Metrostroi в Roblox: Lua, HTML, CSS, JavaScript. JSON API.">
 <link rel="alternate" type="application/json" href="api/v1/index.json">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono&display=swap">
+<meta name="theme-color" content="#b71c1c">
 <style>
-:root { --bg: #fff; --text: #1d2126; --dim: #626a73; --line: #d9dde2; --code: #f3f5f7; --accent: #c8102e; --c: #737c86; --s: #1d6f42; --k: #1f4fa3; --n: #9a4a00; color-scheme: light dark; }
-@media (prefers-color-scheme: dark) { :root { --bg: #14171b; --text: #e4e7ea; --dim: #98a1ab; --line: #2d333a; --code: #1c2126; --accent: #ff5a6e; --c: #828c97; --s: #7fc99a; --k: #8db4f5; --n: #e5a366; } }
+:root { --primary: #d32f2f; --on: #fff; --bg: #f5f5f5; --card: #fff; --high: rgba(0,0,0,.87); --mid: rgba(0,0,0,.6); --line: rgba(0,0,0,.12); --hover: rgba(0,0,0,.04); --pick: rgba(211,47,47,.12); --accent: #c62828; --code: #fafafa; --c: #757575; --s: #2e7d32; --k: #1565c0; --n: #bf360c;
+  --e1: 0 2px 1px -1px rgba(0,0,0,.2), 0 1px 1px rgba(0,0,0,.14), 0 1px 3px rgba(0,0,0,.12);
+  --e4: 0 2px 4px -1px rgba(0,0,0,.2), 0 4px 5px rgba(0,0,0,.14), 0 1px 10px rgba(0,0,0,.12);
+  --e16: 0 8px 10px -5px rgba(0,0,0,.2), 0 16px 24px 2px rgba(0,0,0,.14), 0 6px 30px 5px rgba(0,0,0,.12); color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root { --primary: #272727; --bg: #121212; --card: #1e1e1e; --high: rgba(255,255,255,.87); --mid: rgba(255,255,255,.6); --line: rgba(255,255,255,.12); --hover: rgba(255,255,255,.04); --pick: rgba(239,154,154,.16); --accent: #ef9a9a; --code: #181818; --c: #9e9e9e; --s: #a5d6a7; --k: #90caf9; --n: #ffcc80; color-scheme: dark; } }
 * { box-sizing: border-box; }
-html { scroll-padding-top: 72px; }
-body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, "Segoe UI", Roboto, sans-serif; }
+html { scroll-padding-top: 80px; }
+body { margin: 0; background: var(--bg); color: var(--high); font: 400 16px/1.5 Roboto, system-ui, sans-serif; letter-spacing: .01em; }
 html[data-lang=ru] [lang=en]:not(html), html[data-lang=en] [lang=ru]:not(html) { display: none; }
-header { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 24px; background: var(--bg); border-bottom: 1px solid var(--line); }
-header b { font-size: 17px; white-space: nowrap; }
-#find { flex: 1; min-width: 0; max-width: 360px; margin-left: auto; padding: 7px 10px; font: inherit; font-size: 15px; color: inherit; background: var(--code); border: 1px solid var(--line); border-radius: 4px; }
-header button { padding: 7px 12px; font: inherit; font-size: 15px; color: inherit; background: none; border: 1px solid var(--line); border-radius: 4px; cursor: pointer; }
-.wrap { display: grid; grid-template-columns: 250px minmax(0, 760px); gap: 48px; max-width: 1108px; margin: 0 auto; padding: 0 24px; }
-nav { position: sticky; top: 56px; align-self: start; max-height: calc(100vh - 56px); overflow: auto; padding: 24px 0; }
-/* the list of parts is a line of the metro, every part a station */
-nav ul { margin: 0; padding: 0; list-style: none; }
-nav li { position: relative; padding-left: 24px; }
-nav li::before { content: ""; position: absolute; left: 6px; top: 0; bottom: 0; width: 3px; background: var(--accent); }
-nav li:first-child::before { top: 50%; } nav li:last-child::before { bottom: 50%; }
-nav li::after { content: ""; position: absolute; left: 2px; top: 50%; width: 11px; height: 11px; margin-top: -5.5px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
-nav li.on::after { background: var(--accent); }
-nav a { display: block; padding: 5px 0; color: var(--text); text-decoration: none; font-size: 15px; line-height: 1.35; }
-nav a:hover { color: var(--accent); } nav li.on a { font-weight: 600; }
-main { padding: 24px 0 96px; }
-h1 { margin: 8px 0; font-size: 32px; line-height: 1.2; text-wrap: balance; }
-h2 { margin: 56px 0 12px; font-size: 24px; line-height: 1.25; } h2 a { color: inherit; text-decoration: none; }
-h3 { margin: 32px 0 6px; font-size: 18px; }
-p { margin: 0 0 14px; overflow-wrap: anywhere; }
-main p a, footer a, td a { color: var(--accent); }
-.dim, small { color: var(--dim); }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+svg { width: 24px; height: 24px; fill: currentColor; display: block; }
+/* app bar */
+header { position: fixed; inset: 0 0 auto; z-index: 4; display: flex; align-items: center; height: 64px; padding: 0 16px; background: var(--primary); color: var(--on); box-shadow: var(--e4); }
+header h1 { margin: 0 24px 0 16px; font-size: 20px; font-weight: 500; letter-spacing: .0125em; white-space: nowrap; }
+.icon { position: relative; overflow: hidden; width: 48px; height: 48px; padding: 12px; border-radius: 50%; } .icon:hover { background: rgba(255,255,255,.08); }
+#menu { display: none; margin-left: -12px; }
+.search { position: relative; flex: 1; max-width: 480px; min-width: 0; margin-left: auto; border-radius: 4px; background: rgba(255,255,255,.15); transition: background .2s; } .search:focus-within { background: rgba(255,255,255,.25); }
+.search svg { position: absolute; left: 12px; top: 8px; pointer-events: none; }
+#find { width: 100%; height: 40px; padding: 0 12px 0 48px; font: inherit; color: #fff; background: none; border: 0; border-radius: 4px; } #find::placeholder { color: rgba(255,255,255,.75); }
+.text { position: relative; overflow: hidden; height: 36px; margin-left: 8px; padding: 0 12px; border-radius: 4px; font-size: 14px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; } header .text:hover { background: rgba(255,255,255,.08); }
+/* drawer */
+nav { position: fixed; z-index: 3; top: 64px; bottom: 0; left: 0; width: 256px; overflow: auto; padding: 8px; background: var(--card); border-right: 1px solid var(--line); }
+nav ul { margin: 0; padding: 0; list-style: none; } nav li.gap { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+nav a { position: relative; overflow: hidden; display: flex; align-items: center; min-height: 40px; padding: 4px 8px; border-radius: 4px; color: var(--high); font-size: 14px; font-weight: 500; text-decoration: none; }
+nav a:hover { background: var(--hover); } nav li.on a { background: var(--pick); color: var(--accent); }
+#scrim { position: fixed; inset: 0; z-index: 5; background: rgba(0,0,0,.32); opacity: 0; pointer-events: none; transition: opacity .25s; }
+main { max-width: 920px; margin: 0 auto; padding: 88px 24px 96px; } .wrap { padding-left: 256px; }
+/* cards */
+.card { margin: 0 0 16px; padding: 24px; background: var(--card); border-radius: 4px; box-shadow: var(--e1); }
+.intro h2 { font-size: 34px; font-weight: 400; line-height: 1.2; letter-spacing: .0075em; text-wrap: balance; }
+h2 { margin: 0 0 16px; font-size: 24px; font-weight: 400; line-height: 1.33; } h2 a { color: inherit; text-decoration: none; }
+h3 { margin: 24px 0 4px; font-size: 20px; font-weight: 500; }
+p { margin: 0 0 16px; overflow-wrap: anywhere; } .card p:last-child { margin-bottom: 0; }
+main p a, td a { color: var(--accent); } .dim, small { color: var(--mid); } small { margin-left: 8px; font-size: 12px; }
 .code { position: relative; margin: 0 0 16px; background: var(--code); border: 1px solid var(--line); border-radius: 4px; }
-pre { margin: 0; padding: 14px 16px; overflow-x: auto; font: 14px/1.55 ui-monospace, Menlo, Consolas, monospace; tab-size: 4; }
-code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .92em; } pre code { font-size: inherit; }
+pre { margin: 0; padding: 16px; overflow-x: auto; font: 14px/1.55 "Roboto Mono", ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0; tab-size: 4; } code { font: inherit; }
 i { font-style: normal; } i.c { color: var(--c); } i.s { color: var(--s); } i.k { color: var(--k); } i.n { color: var(--n); }
-.copy { position: absolute; top: 6px; right: 6px; padding: 3px 9px; font: 13px system-ui, sans-serif; color: var(--dim); background: var(--bg); border: 1px solid var(--line); border-radius: 4px; cursor: pointer; opacity: 0; }
+.copy { position: absolute; top: 4px; right: 4px; width: 40px; height: 40px; padding: 8px; overflow: hidden; border-radius: 50%; color: var(--mid); background: var(--code); opacity: 0; transition: opacity .15s; } .copy:hover { background: var(--pick); }
 .code:hover .copy, .copy:focus-visible { opacity: 1; } @media (hover: none) { .copy { opacity: 1; } }
-details { margin: 0 0 8px; } summary { cursor: pointer; padding: 4px 0; } details .code { margin-top: 6px; } details pre { max-height: 480px; }
-.table { overflow-x: auto; margin-bottom: 16px; } table { border-collapse: collapse; width: 100%; font-size: 15px; } td { padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* expansion panels */
+details { border: 1px solid var(--line); border-bottom-width: 0; } details:last-of-type { border-bottom-width: 1px; border-radius: 0 0 4px 4px; } p + details { border-radius: 4px 4px 0 0; } p + details:last-of-type { border-radius: 4px; }
+summary { position: relative; overflow: hidden; display: flex; align-items: center; min-height: 48px; padding: 0 16px; font-weight: 500; font-size: 15px; cursor: pointer; list-style: none; } summary::-webkit-details-marker { display: none; } summary:hover { background: var(--hover); }
+summary::after { content: ""; width: 8px; height: 8px; margin-left: auto; border: solid var(--mid); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); transition: transform .2s; } details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+details .code { margin: 0; border-width: 1px 0 0; border-radius: 0; } details pre { max-height: 480px; }
+.table { overflow-x: auto; margin-bottom: 16px; border: 1px solid var(--line); border-radius: 4px; } table { border-collapse: collapse; width: 100%; font-size: 14px; } td { height: 52px; padding: 8px 16px; border-bottom: 1px solid var(--line); } tr:last-child td { border-bottom: 0; } tr:hover td { background: var(--hover); }
+/* snackbar, ripple */
+#snack { position: fixed; z-index: 7; left: 50%; bottom: 24px; min-width: 288px; padding: 14px 16px; border-radius: 4px; background: #323232; color: rgba(255,255,255,.87); font-size: 14px; box-shadow: var(--e16); transform: translate(-50%, 96px); visibility: hidden; transition: transform .25s cubic-bezier(.4,0,.2,1), visibility .25s; } #snack.show { transform: translate(-50%, 0); visibility: visible; }
+.wave { position: absolute; border-radius: 50%; background: currentColor; opacity: .16; pointer-events: none; animation: wave .5s ease-out forwards; } @keyframes wave { from { transform: scale(0); } to { transform: scale(1); opacity: 0; } }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } header :focus-visible { outline-color: #fff; outline-offset: -2px; }
 .hide { display: none; } #none { display: none; } #none.show { display: block; }
-@media (max-width: 860px) {
-  .wrap { display: block; padding: 0 16px; } header { padding: 0 16px; }
-  nav { position: static; max-height: none; padding: 16px 0 0; } header b span { display: none; }
-  h1 { font-size: 26px; }
+@media (max-width: 960px) {
+  .wrap { padding-left: 0; } #menu { display: block; } header h1 { margin-left: 8px; }
+  nav { top: 0; z-index: 6; width: 280px; border: 0; transform: translateX(-100%); visibility: hidden; transition: transform .25s cubic-bezier(.4,0,.2,1), visibility .25s; }
+  .drawer nav { transform: none; visibility: visible; box-shadow: var(--e16); } .drawer #scrim { opacity: 1; pointer-events: auto; }
 }
+@media (max-width: 600px) {
+  header { height: 56px; padding: 0 8px 0 16px; } header h1 { margin-right: 12px; font-size: 18px; } header h1 span { display: none; }
+  main { padding: 64px 8px 64px; } .card { padding: 16px; margin-bottom: 8px; } .intro h2 { font-size: 24px; } html { scroll-padding-top: 64px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation-duration: .01s !important; } }
 </style>
 </head>
 <body>
 <header>
-  <b>Metrostroi<span> Documentation</span></b>
-  <input id="find" type="search" aria-label="Поиск / Search">
-  <button id="lang" type="button"></button>
+  <button id="menu" class="icon" type="button" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg></button>
+  <h1>Metrostroi<span> Documentation</span></h1>
+  <div class="search"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg><input id="find" type="search" aria-label="Поиск / Search"></div>
+  <button id="lang" class="text" type="button"></button>
 </header>
-<div class="wrap">
+<div id="scrim"></div>
 <nav aria-label="Contents"><ul>
 <li><a href="#the-start"><span lang="ru">Начало</span><span lang="en">The start</span></a></li>
 <li><a href="#the-language"><span lang="ru">Язык</span><span lang="en">The language</span></a></li>
@@ -82,15 +103,16 @@ details { margin: 0 0 8px; } summary { cursor: pointer; padding: 4px 0; } detail
 <li><a href="#the-internet"><span lang="ru">Интернет</span><span lang="en">The internet</span></a></li>
 <li><a href="#sound"><span lang="ru">Звук</span><span lang="en">Sound</span></a></li>
 <li><a href="#limits"><span lang="ru">Пределы</span><span lang="en">Limits</span></a></li>
-<li><a href="#examples"><span lang="ru">Примеры</span><span lang="en">Examples</span></a></li>
+<li class="gap"><a href="#examples"><span lang="ru">Примеры</span><span lang="en">Examples</span></a></li>
 <li><a href="#api">JSON API</a></li>
 </ul></nav>
+<div class="wrap">
 <main>
-<div lang="ru"><h1>Скрипты Metrostroi: Lua, HTML, CSS и JavaScript</h1><p>Для владельцев приватных серверов Metrostroi в Roblox: как писать свои системы, окна и правила прямо в игре. Кнопка «Скрипты» находится в нижнем ряду по клавише Q.</p></div>
-<div lang="en"><h1>Metrostroi scripts: Lua, HTML, CSS and JavaScript</h1><p>For the owners of private servers of Metrostroi in Roblox: how to write systems, windows and rules of your own right in the game. The button "Scripts" is in the bottom row, key Q.</p></div>
+<div class="card intro"><div lang="ru"><h2>Скрипты Metrostroi: Lua, HTML, CSS и JavaScript</h2><p>Для владельцев приватных серверов Metrostroi в Roblox: как писать свои системы, окна и правила прямо в игре. Кнопка «Скрипты» находится в нижнем ряду по клавише Q.</p></div>
+<div lang="en"><h2>Metrostroi scripts: Lua, HTML, CSS and JavaScript</h2><p>For the owners of private servers of Metrostroi in Roblox: how to write systems, windows and rules of your own right in the game. The button "Scripts" is in the bottom row, key Q.</p></div></div>
 <p id="none" class="dim"><span lang="ru">Ничего не найдено.</span><span lang="en">Nothing found.</span></p>
-<section id="the-start"><div lang="ru"><h2><a href="#the-start">Начало</a></h2><p>Проект состоит из файлов. Файл «сервер» работает один на весь сервер, файл «клиент» у каждого игрока отдельно, «модуль» подключается через require("имя"). Кнопка «Запустить» сохраняет и запускает проект, «Автозапуск» запускает его вместе с сервером. Ошибки видны в консоли, нажатие на строку ведёт к месту в коде.</p>
-<div class="code"><button class="copy" type="button"></button><pre><code><i class="c">-- server</i>
+<section id="the-start" class="card"><div lang="ru"><h2><a href="#the-start">Начало</a></h2><p>Проект состоит из файлов. Файл «сервер» работает один на весь сервер, файл «клиент» у каждого игрока отдельно, «модуль» подключается через require("имя"). Кнопка «Запустить» сохраняет и запускает проект, «Автозапуск» запускает его вместе с сервером. Ошибки видны в консоли, нажатие на строку ведёт к месту в коде.</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="c">-- server</i>
 chat.command(<i class="s">"hello"</i>, <i class="k">function</i>(player, args)
     player:tell(<i class="s">"Hello, "</i> .. player.name)
 <i class="k">end</i>, <i class="s">"says hello"</i>)
@@ -106,7 +128,7 @@ win:button({ text = <i class="s">"OK"</i>, position = { <i class="n">10</i>, <i 
 <i class="k">end</i> })</code></pre></div>
 <p>Сервер получит нажатие так: net.on("pressed", function(player, n) ... end). Первым значением всегда идёт игрок.</p>
 <p>После остановки всё, что сделал скрипт, исчезает: окна, предметы, его поезда, изменённые стрелки, сигналы, погода.</p></div><div lang="en"><h2><a href="#the-start">The start</a></h2><p>A project is made of files. A "server" file runs once for the whole server, a "client" file for every player, a "module" is taken with require("name"). Run saves and starts the project, Autostart starts it together with the server. Errors are in the console, a press on the line leads to the place in the code.</p>
-<div class="code"><button class="copy" type="button"></button><pre><code><i class="c">-- server</i>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="c">-- server</i>
 chat.command(<i class="s">"hello"</i>, <i class="k">function</i>(player, args)
     player:tell(<i class="s">"Hello, "</i> .. player.name)
 <i class="k">end</i>, <i class="s">"says hello"</i>)
@@ -122,62 +144,62 @@ win:button({ text = <i class="s">"OK"</i>, position = { <i class="n">10</i>, <i 
 <i class="k">end</i> })</code></pre></div>
 <p>The server gets it so: net.on("pressed", function(player, n) ... end). The first value is always the player.</p>
 <p>After a stop all the script has made is gone: windows, things, its trains, the switches, signals and weather it changed.</p></div></section>
-<section id="the-language"><div lang="ru"><h2><a href="#the-language">Язык</a></h2><p>Это Lua с дополнениями Luau: таблицы, метатаблицы, замыкания, корутины, string, table, math, bit32, utf8, buffer, os.time, os.date, os.clock, json.encode, json.decode, +=, continue, `строка {значение}`. Ожидание: task.wait(с), task.spawn, task.delay, task.cancel. Свои события: Signal.new(), у него connect, once, wait, fire.</p>
+<section id="the-language" class="card"><div lang="ru"><h2><a href="#the-language">Язык</a></h2><p>Это Lua с дополнениями Luau: таблицы, метатаблицы, замыкания, корутины, string, table, math, bit32, utf8, buffer, os.time, os.date, os.clock, json.encode, json.decode, +=, continue, `строка {значение}`. Ожидание: task.wait(с), task.spawn, task.delay, task.cancel. Свои события: Signal.new(), у него connect, once, wait, fire.</p>
 <p>Значения Roblox: Vector2, Vector3, CFrame, Color3, UDim2, Enum, Random. Обращения к game, Instance и сервисам Roblox нет: вместо них объекты из этой справки. typeof(x) даёт "Train", "Player", "Station", "Signal", "Switch", "Part".</p>
 <p>Расстояния в мире в студах: map.meter студов в метре.</p></div><div lang="en"><h2><a href="#the-language">The language</a></h2><p>It is Lua with the additions of Luau: tables, metatables, closures, coroutines, string, table, math, bit32, utf8, buffer, os.time, os.date, os.clock, json.encode, json.decode, +=, continue, `text {value}`. Waiting: task.wait(s), task.spawn, task.delay, task.cancel. Events of your own: Signal.new() with connect, once, wait, fire.</p>
 <p>Values of Roblox: Vector2, Vector3, CFrame, Color3, UDim2, Enum, Random. There is no game, no Instance and no services of Roblox: the objects of this manual are used instead. typeof(x) gives "Train", "Player", "Station", "Signal", "Switch", "Part".</p>
 <p>Distances in the world are in studs: map.meter studs in a metre.</p></div></section>
-<section id="unlike-gmod"><div lang="ru"><h2><a href="#unlike-gmod">Отличия от GMod</a></h2><p>Похоже на Garry's Mod: hook, timer, net, ents.Register (как SENT), items.register (как SWEP), draw и HUDPaint, concommand, cvar, http.Fetch, Vector, Color, CurTime, IsValid, PrintTable. Код аддонов без переделки не пойдёт: имена объектов здесь свои.</p>
+<section id="unlike-gmod" class="card"><div lang="ru"><h2><a href="#unlike-gmod">Отличия от GMod</a></h2><p>Похоже на Garry's Mod: hook, timer, net, ents.Register (как SENT), items.register (как SWEP), draw и HUDPaint, concommand, cvar, http.Fetch, Vector, Color, CurTime, IsValid, PrintTable. Код аддонов без переделки не пойдёт: имена объектов здесь свои.</p>
 <p>Нет и не будет: загрузки своих моделей и звуков (картинки по номеру уже существующей в Roblox, звуки из игры), файлов на диске и SQL (вместо них data), покупок за деньги, рисования по точкам.</p>
 <p>Слова, которые увидят другие, проходят фильтр Roblox под именем автора. Слова из кода проверяются при запуске; новые слова, например набранные игроком, могут появиться через несколько секунд или до минуты, до этого их не видно.</p></div><div lang="en"><h2><a href="#unlike-gmod">Unlike GMod</a></h2><p>Like Garry's Mod: hook, timer, net, ents.Register (as SENT), items.register (as SWEP), draw and HUDPaint, concommand, cvar, http.Fetch, Vector, Color, CurTime, IsValid, PrintTable. Code of addons does not run as it is: the objects have names of their own.</p>
 <p>There is not: loading models and sounds of your own (pictures by the number of one that is in Roblox already, sounds of the game), files on a disk and SQL (data instead), purchases for money, drawing by pixels.</p>
 <p>Words other people see go through the filter of Roblox under the name of their author. The words of the code are checked at the start; new ones, like those a player typed, may take some seconds or up to a minute.</p></div></section>
-<section id="hooks-and-timers"><div lang="ru"><h2><a href="#hooks-and-timers">Хуки и таймеры</a></h2><p>hook.Add(событие, имя, функция), hook.Remove(событие, имя), hook.Run(событие, ...). Свои события называйте как хотите.</p>
+<section id="hooks-and-timers" class="card"><div lang="ru"><h2><a href="#hooks-and-timers">Хуки и таймеры</a></h2><p>hook.Add(событие, имя, функция), hook.Remove(событие, имя), hook.Run(событие, ...). Свои события называйте как хотите.</p>
 <p>Сервер: Think(с), ShutDown, PlayerInitialSpawn(игрок), PlayerDisconnected, PlayerSpawn, PlayerDeath, PlayerSay(игрок, текст), TrainAdded(поезд), TrainRemoved, TrainArrived(поезд, станция, сторона), TrainDeparted(поезд, станция), TrainDoorsOpened(поезд, сторона), TrainDoorsClosed, TrainSignalPassed(поезд, сигнал, красный), TrainDriverChanged(поезд, новый, прежний), TrainDerailed, TrainStarted, TrainStopped.</p>
 <p>Клиент: Think(с), HUDPaint(с), KeyPress(клавиша, место), KeyRelease, StateChanged(имя, значение), ScreenResized.</p>
 <p>Запрещающие хуки: верните false, и действие не произойдёт. CanSpawnTrain(игрок, тип, вагонов), CanDrive(игрок, поезд), CanSwitch(игрок, стрелка, на отклонение). Отвечать надо сразу, без ожиданий.</p>
-<div class="code"><button class="copy" type="button"></button><pre><code>hook.Add(<i class="s">"CanSpawnTrain"</i>, <i class="s">"rules"</i>, <i class="k">function</i>(player, kind, cars)
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>hook.Add(<i class="s">"CanSpawnTrain"</i>, <i class="s">"rules"</i>, <i class="k">function</i>(player, kind, cars)
     <i class="k">if</i> cars &gt; <i class="n">5</i> <i class="k">and</i> <i class="k">not</i> player.isOwner <i class="k">then</i>
         player:tell(<i class="s">"5 cars at most"</i>)
         <i class="k">return</i> <i class="k">false</i>
     <i class="k">end</i>
 <i class="k">end</i>)</code></pre></div>
 <p>Чтобы игрок не мог писать в чат: player.muted = true.</p>
-<div class="code"><button class="copy" type="button"></button><pre><code>timer.Create(<i class="s">"check"</i>, <i class="n">5</i>, <i class="n">0</i>, <i class="k">function</i>() print(#trains.list()) <i class="k">end</i>)  <i class="c">-- 0: always</i>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>timer.Create(<i class="s">"check"</i>, <i class="n">5</i>, <i class="n">0</i>, <i class="k">function</i>() print(#trains.list()) <i class="k">end</i>)  <i class="c">-- 0: always</i>
 timer.Simple(<i class="n">2</i>, <i class="k">function</i>() print(<i class="s">"later"</i>) <i class="k">end</i>)
 timer.Adjust(<i class="s">"check"</i>, <i class="n">10</i>)
 timer.Pause(<i class="s">"check"</i>)  timer.UnPause(<i class="s">"check"</i>)  timer.Remove(<i class="s">"check"</i>)</code></pre></div></div><div lang="en"><h2><a href="#hooks-and-timers">Hooks and timers</a></h2><p>hook.Add(event, name, function), hook.Remove(event, name), hook.Run(event, ...). Name your own events as you like.</p>
 <p>Server: Think(s), ShutDown, PlayerInitialSpawn(player), PlayerDisconnected, PlayerSpawn, PlayerDeath, PlayerSay(player, text), TrainAdded(train), TrainRemoved, TrainArrived(train, station, side), TrainDeparted(train, station), TrainDoorsOpened(train, side), TrainDoorsClosed, TrainSignalPassed(train, signal, red), TrainDriverChanged(train, new, old), TrainDerailed, TrainStarted, TrainStopped.</p>
 <p>Client: Think(s), HUDPaint(s), KeyPress(key, place), KeyRelease, StateChanged(name, value), ScreenResized.</p>
 <p>Hooks that forbid: return false and it does not happen. CanSpawnTrain(player, type, cars), CanDrive(player, train), CanSwitch(player, switch, diverging). They must answer at once, without waiting.</p>
-<div class="code"><button class="copy" type="button"></button><pre><code>hook.Add(<i class="s">"CanSpawnTrain"</i>, <i class="s">"rules"</i>, <i class="k">function</i>(player, kind, cars)
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>hook.Add(<i class="s">"CanSpawnTrain"</i>, <i class="s">"rules"</i>, <i class="k">function</i>(player, kind, cars)
     <i class="k">if</i> cars &gt; <i class="n">5</i> <i class="k">and</i> <i class="k">not</i> player.isOwner <i class="k">then</i>
         player:tell(<i class="s">"5 cars at most"</i>)
         <i class="k">return</i> <i class="k">false</i>
     <i class="k">end</i>
 <i class="k">end</i>)</code></pre></div>
 <p>To keep a player from the chat: player.muted = true.</p>
-<div class="code"><button class="copy" type="button"></button><pre><code>timer.Create(<i class="s">"check"</i>, <i class="n">5</i>, <i class="n">0</i>, <i class="k">function</i>() print(#trains.list()) <i class="k">end</i>)  <i class="c">-- 0: always</i>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>timer.Create(<i class="s">"check"</i>, <i class="n">5</i>, <i class="n">0</i>, <i class="k">function</i>() print(#trains.list()) <i class="k">end</i>)  <i class="c">-- 0: always</i>
 timer.Simple(<i class="n">2</i>, <i class="k">function</i>() print(<i class="s">"later"</i>) <i class="k">end</i>)
 timer.Adjust(<i class="s">"check"</i>, <i class="n">10</i>)
 timer.Pause(<i class="s">"check"</i>)  timer.UnPause(<i class="s">"check"</i>)  timer.Remove(<i class="s">"check"</i>)</code></pre></div></div></section>
-<section id="trains"><div lang="ru"><h2><a href="#trains">Поезда</a></h2><p>trains.list(), trains.get(номер), trains.types(). Поставить (сервер, до 12 на проект):</p>
-<div class="code"><button class="copy" type="button"></button><pre><code><i class="k">local</i> t, why = trains.spawn({ type = <i class="s">"81-717"</i>, cars = <i class="n">4</i>, station = <i class="n">1</i>, platform = <i class="n">1</i>, autopilot = <i class="k">false</i> })
+<section id="trains" class="card"><div lang="ru"><h2><a href="#trains">Поезда</a></h2><p>trains.list(), trains.get(номер), trains.types(). Поставить (сервер, до 12 на проект):</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="k">local</i> t, why = trains.spawn({ type = <i class="s">"81-717"</i>, cars = <i class="n">4</i>, station = <i class="n">1</i>, platform = <i class="n">1</i>, autopilot = <i class="k">false</i> })
 <i class="k">if</i> <i class="k">not</i> t <i class="k">then</i> print(why) <i class="k">end</i>   <i class="c">-- "taken", "too long", "no track here"</i></code></pre></div>
 <p>Вместо station можно position (Vector3 у рельсов) и facing. owner = игрок отдаёт поезд ему. cold = true ставит обесточенный.</p>
 <p>Читать: id, type, name, exists, owner, driver, speed (км/ч), position, cframe, cars, cab, derailed, doorsLeft, doorsRight, doorsOpen, passengers, station, platform, direction, signal, signalDistance (м), signalRed, limit, controller, reverser, brake, route, sign, autopilot, traffic, timetable.</p>
 <p>Менять (сервер): route, sign, keep (не убирать без хозяина), autopilot (есть у 81-760 и других поездов, на которых ездит трафик; у 81-717 нет, там будет ошибка).</p>
 <p>Действия (сервер): t:start() включает всё на пульте, t:stop(), t:push(км/ч), t:control(орган, значение): controller, reverser, brake, battery, horn, vigilance, resetRelay; t:press(кнопка, с), t:openDoors("left"), t:closeDoors(), t:go() отправить автопилот, t:announce("arrival"), t:say(текст), t:riders(), t:derail(), t:rerail(), t:makeTimetable(до станции), t:nextStation() даёт станцию и метры до неё по рельсам, t:distanceTo(станция или точка) метры по прямой, t:remove(). Многие возвращают true или false и причину.</p>
 <p>События: trains.added, removed, arrived, departed, doorsOpened, doorsClosed, signalPassed, driverChanged, derailed, started, stopped. У каждого :connect(функция).</p></div><div lang="en"><h2><a href="#trains">Trains</a></h2><p>trains.list(), trains.get(id), trains.types(). To place one (server, up to 12 for a project):</p>
-<div class="code"><button class="copy" type="button"></button><pre><code><i class="k">local</i> t, why = trains.spawn({ type = <i class="s">"81-717"</i>, cars = <i class="n">4</i>, station = <i class="n">1</i>, platform = <i class="n">1</i>, autopilot = <i class="k">false</i> })
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="k">local</i> t, why = trains.spawn({ type = <i class="s">"81-717"</i>, cars = <i class="n">4</i>, station = <i class="n">1</i>, platform = <i class="n">1</i>, autopilot = <i class="k">false</i> })
 <i class="k">if</i> <i class="k">not</i> t <i class="k">then</i> print(why) <i class="k">end</i>   <i class="c">-- "taken", "too long", "no track here"</i></code></pre></div>
 <p>Instead of station: position (a Vector3 near rails) and facing. owner = player gives it to him. cold = true places it without power.</p>
 <p>To read: id, type, name, exists, owner, driver, speed (km/h), position, cframe, cars, cab, derailed, doorsLeft, doorsRight, doorsOpen, passengers, station, platform, direction, signal, signalDistance (m), signalRed, limit, controller, reverser, brake, route, sign, autopilot, traffic, timetable.</p>
 <p>To set (server): route, sign, keep (stays without its owner), autopilot (the 81-760 and the other trains of the traffic have it; the 81-717 has none and gives an error).</p>
 <p>Actions (server): t:start() switches the desk on, t:stop(), t:push(km/h), t:control(what, value): controller, reverser, brake, battery, horn, vigilance, resetRelay; t:press(button, s), t:openDoors("left"), t:closeDoors(), t:go() sends the autopilot off, t:announce("arrival"), t:say(text), t:riders(), t:derail(), t:rerail(), t:makeTimetable(to station), t:nextStation() gives the station and the metres to it along the rails, t:distanceTo(station or point) the metres in a straight line, t:remove(). Many give true or false and the reason.</p>
 <p>Events: trains.added, removed, arrived, departed, doorsOpened, doorsClosed, signalPassed, driverChanged, derailed, started, stopped. Each has :connect(function).</p></div></section>
-<section id="signals-switches"><div lang="ru"><h2><a href="#signals-switches">Сигналы, стрелки</a></h2><p>У каждого игрока свои стрелки и сигналы. Без игрока последним значением скрипт меняет их всем, с игроком только ему.</p>
-<div class="code"><button class="copy" type="button"></button><pre><code><i class="k">local</i> s = signals.get(<i class="s">"NK12"</i>)
+<section id="signals-switches" class="card"><div lang="ru"><h2><a href="#signals-switches">Сигналы, стрелки</a></h2><p>У каждого игрока свои стрелки и сигналы. Без игрока последним значением скрипт меняет их всем, с игроком только ему.</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="k">local</i> s = signals.get(<i class="s">"NK12"</i>)
 <i class="k">if</i> s <i class="k">then</i>
     <i class="k">local</i> ok, why = s:open()        <i class="c">-- s:open(route), s:open(nil, player)</i>
     s:close()
@@ -187,7 +209,7 @@ timer.Pause(<i class="s">"check"</i>)  timer.UnPause(<i class="s">"check"</i>)  
 <i class="k">local</i> q = switches.get(<i class="s">"1"</i>)
 <i class="k">if</i> q <i class="k">then</i> q:set(<i class="k">true</i>) <i class="k">end</i>           <i class="c">-- true: diverging. false in reply: occupied</i></code></pre></div>
 <p>Сигнал: name, position, red, code, routes, s:isRed(игрок). Стрелка: name, position, diverging, occupied, changed. Ещё: signals.list(), signals.near(место), signals.openRoute(имя), signals.closeRoute(имя), switches.list().</p></div><div lang="en"><h2><a href="#signals-switches">Signals, switches</a></h2><p>Every player has switches and signals of his own. Without a player as the last value a script changes them for all, with one only for him.</p>
-<div class="code"><button class="copy" type="button"></button><pre><code><i class="k">local</i> s = signals.get(<i class="s">"NK12"</i>)
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="k">local</i> s = signals.get(<i class="s">"NK12"</i>)
 <i class="k">if</i> s <i class="k">then</i>
     <i class="k">local</i> ok, why = s:open()        <i class="c">-- s:open(route), s:open(nil, player)</i>
     s:close()
@@ -197,22 +219,22 @@ timer.Pause(<i class="s">"check"</i>)  timer.UnPause(<i class="s">"check"</i>)  
 <i class="k">local</i> q = switches.get(<i class="s">"1"</i>)
 <i class="k">if</i> q <i class="k">then</i> q:set(<i class="k">true</i>) <i class="k">end</i>           <i class="c">-- true: diverging. false in reply: occupied</i></code></pre></div>
 <p>A signal: name, position, red, code, routes, s:isRed(player). A switch: name, position, diverging, occupied, changed. Also: signals.list(), signals.near(place), signals.openRoute(name), signals.closeRoute(name), switches.list().</p></div></section>
-<section id="stations-weather"><div lang="ru"><h2><a href="#stations-weather">Станции, погода</a></h2><p>stations.list(), stations.line() по порядку линии, stations.get(номер или имя), stations.nearest(место). Станция: id, name, nameEn, position, platforms, waiting (людей ждёт), trains.</p>
-<div class="code"><button class="copy" type="button"></button><pre><code>clock.hour = <i class="n">22.5</i>            <i class="c">-- clock.moving = true: goes on by itself</i>
+<section id="stations-weather" class="card"><div lang="ru"><h2><a href="#stations-weather">Станции, погода</a></h2><p>stations.list(), stations.line() по порядку линии, stations.get(номер или имя), stations.nearest(место). Станция: id, name, nameEn, position, platforms, waiting (людей ждёт), trains.</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>clock.hour = <i class="n">22.5</i>            <i class="c">-- clock.moving = true: goes on by itself</i>
 weather.kind = <i class="s">"rain"</i>        <i class="c">-- weather.kinds: all of them; weather.auto = true</i>
 power.rail = <i class="k">false</i>           <i class="c">-- power.stations, power.tunnels: lights</i>
 passengers.density = <i class="n">150</i>     <i class="c">-- percent; passengers.rush</i>
 timetable.interval = <i class="n">120</i>     <i class="c">-- seconds between trains</i></code></pre></div></div><div lang="en"><h2><a href="#stations-weather">Stations, weather</a></h2><p>stations.list(), stations.line() in the order of the line, stations.get(id or name), stations.nearest(place). A station: id, name, nameEn, position, platforms, waiting (people), trains.</p>
-<div class="code"><button class="copy" type="button"></button><pre><code>clock.hour = <i class="n">22.5</i>            <i class="c">-- clock.moving = true: goes on by itself</i>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>clock.hour = <i class="n">22.5</i>            <i class="c">-- clock.moving = true: goes on by itself</i>
 weather.kind = <i class="s">"rain"</i>        <i class="c">-- weather.kinds: all of them; weather.auto = true</i>
 power.rail = <i class="k">false</i>           <i class="c">-- power.stations, power.tunnels: lights</i>
 passengers.density = <i class="n">150</i>     <i class="c">-- percent; passengers.rush</i>
 timetable.interval = <i class="n">120</i>     <i class="c">-- seconds between trains</i></code></pre></div></div></section>
-<section id="players"><div lang="ru"><h2><a href="#players">Игроки</a></h2><p>players.list(), players.get(имя или номер). Игрок: id, name, displayName, here, position, health, maxHealth, driving, train, trains, isOwner, rank, language, phone, item, items, vars (таблица для своих значений).</p>
+<section id="players" class="card"><div lang="ru"><h2><a href="#players">Игроки</a></h2><p>players.list(), players.get(имя или номер). Игрок: id, name, displayName, here, position, health, maxHealth, driving, train, trains, isOwner, rank, language, phone, item, items, vars (таблица для своих значений).</p>
 <p>Менять (сервер): health, maxHealth, walkSpeed, jumpHeight, frozen, muted.</p>
 <p>Действия: p:tell(текст), p:damage(n), p:teleport(станция, место, поезд или игрок), p:launch(Vector3), p:enterCab(поезд), p:exitCab(), p:respawn(), p:kick(причина), p:give(предмет), p:take(предмет), p:can(право). Права сервера: server.permissions(). Владельца выгнать нельзя.</p>
 <p>Свои роли удобно хранить в data:</p>
-<div class="code"><button class="copy" type="button"></button><pre><code><i class="k">local</i> roles = data.get(<i class="s">"roles"</i>, {})
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="k">local</i> roles = data.get(<i class="s">"roles"</i>, {})
 <i class="k">local</i> <i class="k">function</i> setRole(player, role)
     roles[tostring(player.id)] = role
     data.set(<i class="s">"roles"</i>, roles)
@@ -225,7 +247,7 @@ hook.Add(<i class="s">"CanDrive"</i>, <i class="s">"roles"</i>, <i class="k">fun
 <p>To set (server): health, maxHealth, walkSpeed, jumpHeight, frozen, muted.</p>
 <p>Actions: p:tell(text), p:damage(n), p:teleport(station, place, train or player), p:launch(Vector3), p:enterCab(train), p:exitCab(), p:respawn(), p:kick(reason), p:give(item), p:take(item), p:can(right). The rights of the server: server.permissions(). The owner cannot be kicked.</p>
 <p>Roles of your own are kept in data:</p>
-<div class="code"><button class="copy" type="button"></button><pre><code><i class="k">local</i> roles = data.get(<i class="s">"roles"</i>, {})
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="k">local</i> roles = data.get(<i class="s">"roles"</i>, {})
 <i class="k">local</i> <i class="k">function</i> setRole(player, role)
     roles[tostring(player.id)] = role
     data.set(<i class="s">"roles"</i>, roles)
@@ -235,8 +257,8 @@ hook.Add(<i class="s">"CanDrive"</i>, <i class="s">"roles"</i>, <i class="k">fun
         <i class="k">return</i> <i class="k">false</i>
     <i class="k">end</i>
 <i class="k">end</i>)</code></pre></div></div></section>
-<section id="things-in-hands"><div lang="ru"><h2><a href="#things-in-hands">Предметы в руках</a></h2><p>Как оружие в GMod: предмет описывают один раз, потом выдают. У игрока внизу появляется кнопка, щелчок по миру вызывает used.</p>
-<div class="code"><button class="copy" type="button"></button><pre><code>items.register({
+<section id="things-in-hands" class="card"><div lang="ru"><h2><a href="#things-in-hands">Предметы в руках</a></h2><p>Как оружие в GMod: предмет описывают один раз, потом выдают. У игрока внизу появляется кнопка, щелчок по миру вызывает used.</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>items.register({
     id = <i class="s">"lamp"</i>, name = <i class="s">"Lamp"</i>, delay = <i class="n">0.5</i>,
     look = { size = Vector3.new(<i class="n">0.3</i>, <i class="n">0.3</i>, <i class="n">1</i>), color = Color3.new(<i class="n">1</i>, <i class="n">1</i>, <i class="n">0</i>), light = <i class="n">20</i> },
     used = <i class="k">function</i>(player, pos, normal, other)   <i class="c">-- left button or a tap</i>
@@ -248,7 +270,7 @@ hook.Add(<i class="s">"CanDrive"</i>, <i class="s">"roles"</i>, <i class="k">fun
 })
 players.joined:connect(<i class="k">function</i>(p) p:give(<i class="s">"lamp"</i>) <i class="k">end</i>)</code></pre></div>
 <p>Место щелчка присылает клиент игрока: для важных вещей проверяйте расстояние и препятствия сами, например через world.ray.</p></div><div lang="en"><h2><a href="#things-in-hands">Things in hands</a></h2><p>As a weapon in GMod: a thing is described once and then given. The player gets a button below, a click into the world calls used.</p>
-<div class="code"><button class="copy" type="button"></button><pre><code>items.register({
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>items.register({
     id = <i class="s">"lamp"</i>, name = <i class="s">"Lamp"</i>, delay = <i class="n">0.5</i>,
     look = { size = Vector3.new(<i class="n">0.3</i>, <i class="n">0.3</i>, <i class="n">1</i>), color = Color3.new(<i class="n">1</i>, <i class="n">1</i>, <i class="n">0</i>), light = <i class="n">20</i> },
     used = <i class="k">function</i>(player, pos, normal, other)   <i class="c">-- left button or a tap</i>
@@ -260,8 +282,8 @@ players.joined:connect(<i class="k">function</i>(p) p:give(<i class="s">"lamp"</
 })
 players.joined:connect(<i class="k">function</i>(p) p:give(<i class="s">"lamp"</i>) <i class="k">end</i>)</code></pre></div>
 <p>The place of the click comes from the client of the player: for what matters check the distance and the walls yourself, with world.ray for instance.</p></div></section>
-<section id="things-in-the-world"><div lang="ru"><h2><a href="#things-in-the-world">Предметы в мире</a></h2><p>На сервере их видят все, на клиенте только этот игрок. До 1500 на сервере, до 500 на клиенте.</p>
-<div class="code"><button class="copy" type="button"></button><pre><code><i class="k">local</i> b = world.part({ position = pos, size = Vector3.new(<i class="n">4</i>, <i class="n">1</i>, <i class="n">4</i>), color = Color3.new(<i class="n">1</i>, <i class="n">0</i>, <i class="n">0</i>),
+<section id="things-in-the-world" class="card"><div lang="ru"><h2><a href="#things-in-the-world">Предметы в мире</a></h2><p>На сервере их видят все, на клиенте только этот игрок. До 1500 на сервере, до 500 на клиенте.</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="k">local</i> b = world.part({ position = pos, size = Vector3.new(<i class="n">4</i>, <i class="n">1</i>, <i class="n">4</i>), color = Color3.new(<i class="n">1</i>, <i class="n">0</i>, <i class="n">0</i>),
     material = <i class="s">"Metal"</i>, prompt = <i class="s">"Press"</i> })
 b.used:connect(<i class="k">function</i>(player) b:move(b.position + Vector3.new(<i class="n">0</i>, <i class="n">5</i>, <i class="n">0</i>), <i class="n">2</i>) <i class="k">end</i>)
 b.clicked:connect(<i class="k">function</i>(player) b:destroy() <i class="k">end</i>)
@@ -271,12 +293,12 @@ s:play()</code></pre></div>
 <p>Деталь: size, color, material, alpha, shape (block, ball, cylinder, wedge), collide, shadow, light, lightColor, lightPower, text, textColor, textSize, face, image, prompt, promptDistance, visible, position, rotation, cframe. Чтобы ехала с поездом: train = номер, car = вагон, cframe внутри вагона. С игроком: player = номер, bone = "hand", "left", "head" или "back".</p>
 <p>world.model({ position = ... }) собирает детали: m:add(деталь), m.cframe двигает все. world.ray(откуда, куда) даёт место, нормаль, расстояние. world.track(место) даёт ближайшие рельсы.</p>
 <p>Зоны (сервер):</p>
-<div class="code"><button class="copy" type="button"></button><pre><code><i class="k">local</i> z = world.zone({ position = pos, size = Vector3.new(<i class="n">20</i>, <i class="n">10</i>, <i class="n">20</i>) })
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="k">local</i> z = world.zone({ position = pos, size = Vector3.new(<i class="n">20</i>, <i class="n">10</i>, <i class="n">20</i>) })
 z.entered:connect(<i class="k">function</i>(player) player:tell(<i class="s">"in"</i>) <i class="k">end</i>)
 z.left:connect(<i class="k">function</i>(player) <i class="k">end</i>)
 z.trainEntered:connect(<i class="k">function</i>(train) print(train) <i class="k">end</i>)   <i class="c">-- and trainLeft</i></code></pre></div>
 <p>Свои сущности с жизнью, как SENT:</p>
-<div class="code"><button class="copy" type="button"></button><pre><code>ents.Register(<i class="s">"ball"</i>, {
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>ents.Register(<i class="s">"ball"</i>, {
     Look = { shape = <i class="s">"ball"</i>, size = <i class="n">3</i>, prompt = <i class="s">"Kick"</i> },
     Initialize = <i class="k">function</i>(self) self.kicks = <i class="n">0</i> <i class="k">end</i>,
     Use = <i class="k">function</i>(self, player)
@@ -289,7 +311,7 @@ z.trainEntered:connect(<i class="k">function</i>(train) print(train) <i class="k
 <i class="k">local</i> e = ents.Create(<i class="s">"ball"</i>, { position = pos })
 print(#ents.FindByClass(<i class="s">"ball"</i>), IsValid(e))
 e:Remove()</code></pre></div></div><div lang="en"><h2><a href="#things-in-the-world">Things in the world</a></h2><p>Made on the server all see them, on the client only this player. Up to 1500 on the server, 500 on a client.</p>
-<div class="code"><button class="copy" type="button"></button><pre><code><i class="k">local</i> b = world.part({ position = pos, size = Vector3.new(<i class="n">4</i>, <i class="n">1</i>, <i class="n">4</i>), color = Color3.new(<i class="n">1</i>, <i class="n">0</i>, <i class="n">0</i>),
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="k">local</i> b = world.part({ position = pos, size = Vector3.new(<i class="n">4</i>, <i class="n">1</i>, <i class="n">4</i>), color = Color3.new(<i class="n">1</i>, <i class="n">0</i>, <i class="n">0</i>),
     material = <i class="s">"Metal"</i>, prompt = <i class="s">"Press"</i> })
 b.used:connect(<i class="k">function</i>(player) b:move(b.position + Vector3.new(<i class="n">0</i>, <i class="n">5</i>, <i class="n">0</i>), <i class="n">2</i>) <i class="k">end</i>)
 b.clicked:connect(<i class="k">function</i>(player) b:destroy() <i class="k">end</i>)
@@ -299,12 +321,12 @@ s:play()</code></pre></div>
 <p>A part: size, color, material, alpha, shape (block, ball, cylinder, wedge), collide, shadow, light, lightColor, lightPower, text, textColor, textSize, face, image, prompt, promptDistance, visible, position, rotation, cframe. To ride with a train: train = id, car = number, cframe inside the car. With a player: player = id, bone = "hand", "left", "head" or "back".</p>
 <p>world.model({ position = ... }) keeps parts together: m:add(part), m.cframe moves all. world.ray(from, by) gives the place, the normal, the distance. world.track(place) gives the nearest rails.</p>
 <p>Zones (server):</p>
-<div class="code"><button class="copy" type="button"></button><pre><code><i class="k">local</i> z = world.zone({ position = pos, size = Vector3.new(<i class="n">20</i>, <i class="n">10</i>, <i class="n">20</i>) })
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="k">local</i> z = world.zone({ position = pos, size = Vector3.new(<i class="n">20</i>, <i class="n">10</i>, <i class="n">20</i>) })
 z.entered:connect(<i class="k">function</i>(player) player:tell(<i class="s">"in"</i>) <i class="k">end</i>)
 z.left:connect(<i class="k">function</i>(player) <i class="k">end</i>)
 z.trainEntered:connect(<i class="k">function</i>(train) print(train) <i class="k">end</i>)   <i class="c">-- and trainLeft</i></code></pre></div>
 <p>Entities with a life of their own, as SENT:</p>
-<div class="code"><button class="copy" type="button"></button><pre><code>ents.Register(<i class="s">"ball"</i>, {
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>ents.Register(<i class="s">"ball"</i>, {
     Look = { shape = <i class="s">"ball"</i>, size = <i class="n">3</i>, prompt = <i class="s">"Kick"</i> },
     Initialize = <i class="k">function</i>(self) self.kicks = <i class="n">0</i> <i class="k">end</i>,
     Use = <i class="k">function</i>(self, player)
@@ -317,8 +339,8 @@ z.trainEntered:connect(<i class="k">function</i>(train) print(train) <i class="k
 <i class="k">local</i> e = ents.Create(<i class="s">"ball"</i>, { position = pos })
 print(#ents.FindByClass(<i class="s">"ball"</i>), IsValid(e))
 e:Remove()</code></pre></div></div></section>
-<section id="windows"><div lang="ru"><h2><a href="#windows">Окна</a></h2><p>Только на клиенте. gui.window делает окно с заголовком, его можно двигать, крестик работает всегда. gui.screen() даёт весь экран для своих надписей.</p>
-<div class="code"><button class="copy" type="button"></button><pre><code><i class="k">local</i> win = gui.window({ title = <i class="s">"Shop"</i>, size = { <i class="n">300</i>, <i class="n">220</i> }, visible = <i class="k">false</i> })
+<section id="windows" class="card"><div lang="ru"><h2><a href="#windows">Окна</a></h2><p>Только на клиенте. gui.window делает окно с заголовком, его можно двигать, крестик работает всегда. gui.screen() даёт весь экран для своих надписей.</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="k">local</i> win = gui.window({ title = <i class="s">"Shop"</i>, size = { <i class="n">300</i>, <i class="n">220</i> }, visible = <i class="k">false</i> })
 win.padding = <i class="n">8</i>
 win.layout = <i class="s">"list"</i>                      <i class="c">-- row, wrap, grid, none</i>
 <i class="k">local</i> name = win:input({ placeholder = <i class="s">"Name"</i> })
@@ -330,7 +352,7 @@ input:bind(<i class="s">"K"</i>, <i class="k">function</i>() win:toggle() <i cla
 <p>Элементы: frame, text, button, image, imageButton, input, scroll. Свойства: size, position, anchor, visible, color, alpha, border, borderColor, corner, padding, layout, gap, cell, order, z, rotation, clip, autosize, aspect, name, text, textColor, textSize, textScaled, font, bold, align, valign, wrap, image (номер), imageColor, imageAlpha, fit, placeholder, value, multiline, maxLength, enabled.</p>
 <p>События: clicked, pressed, released, moved, entered, left, changed, submitted, focused, unfocused, closed. Методы: e:set(таблица), e:tween({ position = ... }, 0.3, "back"), e:find(имя), e:clear(), e:destroy(), e:focus(); у окна open, close, toggle.</p>
 <p>Телефон: screen.phone, screen.size. Размеры берите от screen.size, кнопки не ниже 36.</p></div><div lang="en"><h2><a href="#windows">Windows</a></h2><p>On the client only. gui.window makes a window with a title, it can be moved, the X always works. gui.screen() is the whole screen for things of your own.</p>
-<div class="code"><button class="copy" type="button"></button><pre><code><i class="k">local</i> win = gui.window({ title = <i class="s">"Shop"</i>, size = { <i class="n">300</i>, <i class="n">220</i> }, visible = <i class="k">false</i> })
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="k">local</i> win = gui.window({ title = <i class="s">"Shop"</i>, size = { <i class="n">300</i>, <i class="n">220</i> }, visible = <i class="k">false</i> })
 win.padding = <i class="n">8</i>
 win.layout = <i class="s">"list"</i>                      <i class="c">-- row, wrap, grid, none</i>
 <i class="k">local</i> name = win:input({ placeholder = <i class="s">"Name"</i> })
@@ -342,8 +364,8 @@ input:bind(<i class="s">"K"</i>, <i class="k">function</i>() win:toggle() <i cla
 <p>Elements: frame, text, button, image, imageButton, input, scroll. Properties: size, position, anchor, visible, color, alpha, border, borderColor, corner, padding, layout, gap, cell, order, z, rotation, clip, autosize, aspect, name, text, textColor, textSize, textScaled, font, bold, align, valign, wrap, image (a number), imageColor, imageAlpha, fit, placeholder, value, multiline, maxLength, enabled.</p>
 <p>Events: clicked, pressed, released, moved, entered, left, changed, submitted, focused, unfocused, closed. Methods: e:set(table), e:tween({ position = ... }, 0.3, "back"), e:find(name), e:clear(), e:destroy(), e:focus(); a window has open, close, toggle.</p>
 <p>A phone: screen.phone, screen.size. Take sizes from screen.size, buttons no lower than 36.</p></div></section>
-<section id="html-css-javascript"><div lang="ru"><h2><a href="#html-css-javascript">HTML, CSS, JavaScript</a></h2><p>Интерфейс можно сделать обычной веб-страницей. Файлы проекта с окончанием .html, .css и .js: страница, стили и скрипт, .json и .txt: данные. Если в проекте есть index.html и нет файлов «клиент», страница откроется сама.</p>
-<div class="code"><button class="copy" type="button"></button><pre><code>-- client
+<section id="html-css-javascript" class="card"><div lang="ru"><h2><a href="#html-css-javascript">HTML, CSS, JavaScript</a></h2><p>Интерфейс можно сделать обычной веб-страницей. Файлы проекта с окончанием .html, .css и .js: страница, стили и скрипт, .json и .txt: данные. Если в проекте есть index.html и нет файлов «клиент», страница откроется сама.</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>-- client
 local page = gui.html({
     file = <i class="s">"page.html"</i>,            -- or html = <i class="s">"&lt;h1&gt;...&lt;/h1&gt;"</i>, css = <i class="s">"..."</i>, js = <i class="s">"..."</i>
     title = <i class="s">"Trains"</i>, size = Vector2.new(500, 400),
@@ -375,7 +397,7 @@ console.log(lua.trains.list().length);      <i class="c">// the whole client API
 <p>fetch("data.json") читает файл проекта. fetch("https://...") идёт через сервер и работает, когда сайт разрешён владельцем и серверный скрипт сказал http.pages(true) или http.pages(function(player, request) return true end). До 10 запросов в минуту на игрока, ответ до 50 КБ.</p>
 <p>Шрифты: font-family принимает все шрифты Roblox, подробно в разделе «Шрифты».</p>
 <p>Пределы: 8 страниц на проект, 2500 элементов на странице, время и память общие с клиентским скриптом. Текст, которого нет в файлах проекта, показывается после фильтра Roblox.</p></div><div lang="en"><h2><a href="#html-css-javascript">HTML, CSS, JavaScript</a></h2><p>An interface can be a usual web page. Files of the project ending in .html, .css and .js are the page, the styles and the script, .json and .txt are data. If the project has index.html and no "client" files, the page opens by itself.</p>
-<div class="code"><button class="copy" type="button"></button><pre><code>-- client
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>-- client
 local page = gui.html({
     file = <i class="s">"page.html"</i>,            -- or html = <i class="s">"&lt;h1&gt;...&lt;/h1&gt;"</i>, css = <i class="s">"..."</i>, js = <i class="s">"..."</i>
     title = <i class="s">"Trains"</i>, size = Vector2.new(500, 400),
@@ -407,8 +429,8 @@ console.log(lua.trains.list().length);      <i class="c">// the whole client API
 <p>fetch("data.json") reads a file of the project. fetch("https://...") goes through the server and works when the owner allowed the site and the server script said http.pages(true) or http.pages(function(player, request) return true end). Up to 10 requests a minute for a player, an answer up to 50 KB.</p>
 <p>Fonts: font-family takes every font of Roblox, see the part "Fonts".</p>
 <p>Limits: 8 pages for a project, 2500 elements on a page, time and memory are shared with the client script. A text that is not in the files of the project is shown after the filter of Roblox.</p></div></section>
-<section id="game-interface"><div lang="ru"><h2><a href="#game-interface">Интерфейс игры</a></h2><p>Клиентский скрипт может спрятать любую часть обычного интерфейса игры, поставить на её место свою или перекрасить. Игра при этом работает как раньше. Когда скрипт остановлен или игрок нажал «Скрыть окна скриптов», всё возвращается само.</p>
-<div class="code"><button class="copy" type="button"></button><pre><code><i class="c">-- client</i>
+<section id="game-interface" class="card"><div lang="ru"><h2><a href="#game-interface">Интерфейс игры</a></h2><p>Клиентский скрипт может спрятать любую часть обычного интерфейса игры, поставить на её место свою или перекрасить. Игра при этом работает как раньше. Когда скрипт остановлен или игрок нажал «Скрыть окна скриптов», всё возвращается само.</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="c">-- client</i>
 interface.hide(<i class="s">"hud"</i>)                    <i class="c">-- одна часть</i>
 interface.hide({ <i class="s">"hud"</i>, <i class="s">"buttons"</i> })     <i class="c">-- несколько</i>
 interface.hide(<i class="s">"all"</i>)                    <i class="c">-- весь интерфейс</i>
@@ -417,7 +439,7 @@ print(interface.hidden(<i class="s">"hud"</i>))
 <i class="k">for</i> _, name <i class="k">in</i> interface.parts() <i class="k">do</i> print(name) <i class="k">end</i></code></pre></div>
 <p>Части: hud (текст в углу: FPS, скорость, станция), buttons (ряд кнопок по клавише Q и стрелка), tools (инструменты слева сверху), spawn (окно нового состава, F1), settings (F2), teleport (F3), console, admin, controls, keys, access, skins, server, schedule, dispatcher, telemetry, notices (объявления и голосования), tips (подсказки у дверей и кнопок), mobile (кнопки телефона), maps (выбор карты), dance, chat, players.</p>
 <p>Замена. Если часть открывается клавишей или кнопкой, вместо неё откроется и закроется ваше окно:</p>
-<div class="code"><button class="copy" type="button"></button><pre><code><i class="c">-- client: своя панель по клавише Q</i>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="c">-- client: своя панель по клавише Q</i>
 <i class="k">local</i> bar = gui.html({ file = <i class="s">"bar.html"</i>, layer = <i class="k">true</i> })
 bar:close()
 interface.replace(<i class="s">"buttons"</i>, bar)     <i class="c">-- окно gui.window, страница gui.html или элемент</i>
@@ -426,12 +448,12 @@ interface.opened:connect(<i class="k">function</i>(name)
     print(<i class="s">"игрок хотел открыть:"</i>, name)
 <i class="k">end</i>)</code></pre></div>
 <p>Открыть и закрыть обычные окна из своей панели, перейти на другую карту:</p>
-<div class="code"><button class="copy" type="button"></button><pre><code>interface.open(<i class="s">"settings"</i>)
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>interface.open(<i class="s">"settings"</i>)
 interface.close(<i class="s">"settings"</i>)
 <i class="k">for</i> _, m <i class="k">in</i> interface.maps() <i class="k">do</i> print(m.id, m.title, m.players, m.here) <i class="k">end</i>
 interface.join(<i class="s">"mpl"</i>)                 <i class="c">-- не чаще раза в 10 секунд</i></code></pre></div>
 <p>Перекрасить, не меняя устройства:</p>
-<div class="code"><button class="copy" type="button"></button><pre><code>interface.style(<i class="s">"settings"</i>, {
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>interface.style(<i class="s">"settings"</i>, {
     back = Color3.fromRGB(<i class="n">30</i>, <i class="n">32</i>, <i class="n">36</i>), button = Color3.fromRGB(<i class="n">60</i>, <i class="n">64</i>, <i class="n">70</i>),
     text = Color3.fromRGB(<i class="n">240</i>, <i class="n">240</i>, <i class="n">240</i>), border = Color3.fromRGB(<i class="n">20</i>, <i class="n">20</i>, <i class="n">20</i>),
     font = Enum.Font.Oswald, corner = <i class="n">6</i>, transparency = <i class="n">0.1</i>,
@@ -439,7 +461,7 @@ interface.join(<i class="s">"mpl"</i>)                 <i class="c">-- не ча
 interface.style(<i class="s">"settings"</i>, <i class="k">nil</i>)      <i class="c">-- как было</i></code></pre></div>
 <p>Из JavaScript то же самое: lua.interface.hide("hud").</p>
 <p>Спрятать нельзя: надпись «Скрипты сервера» с кнопкой возврата обычного интерфейса, редактор скриптов у тех, кому он разрешён, и окна самого Roblox. На телефоне не прячьте mobile, если не сделали свои кнопки: без них нельзя ходить.</p></div><div lang="en"><h2><a href="#game-interface">The interface of the game</a></h2><p>A client script can hide any part of the usual interface of the game, put its own in that place or repaint it. The game goes on working as before. When the script is stopped or the player presses "Hide the windows of the scripts", everything comes back by itself.</p>
-<div class="code"><button class="copy" type="button"></button><pre><code><i class="c">-- client</i>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="c">-- client</i>
 interface.hide(<i class="s">"hud"</i>)                    <i class="c">-- one part</i>
 interface.hide({ <i class="s">"hud"</i>, <i class="s">"buttons"</i> })     <i class="c">-- several</i>
 interface.hide(<i class="s">"all"</i>)                    <i class="c">-- the whole interface</i>
@@ -448,7 +470,7 @@ print(interface.hidden(<i class="s">"hud"</i>))
 <i class="k">for</i> _, name <i class="k">in</i> interface.parts() <i class="k">do</i> print(name) <i class="k">end</i></code></pre></div>
 <p>The parts: hud (the text in the corner: FPS, speed, station), buttons (the row of buttons of the key Q and its arrow), tools (the tools at the top left), spawn (the window of a new train, F1), settings (F2), teleport (F3), console, admin, controls, keys, access, skins, server, schedule, dispatcher, telemetry, notices (announcements and votes), tips (hints at doors and buttons), mobile (the buttons of a phone), maps (the choice of a map), dance, chat, players.</p>
 <p>Replacing. If a part is opened by a key or a button, your window opens and closes in its place:</p>
-<div class="code"><button class="copy" type="button"></button><pre><code><i class="c">-- client: an own panel on the key Q</i>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="c">-- client: an own panel on the key Q</i>
 <i class="k">local</i> bar = gui.html({ file = <i class="s">"bar.html"</i>, layer = <i class="k">true</i> })
 bar:close()
 interface.replace(<i class="s">"buttons"</i>, bar)     <i class="c">-- a gui.window, a page of gui.html or an element</i>
@@ -457,12 +479,12 @@ interface.opened:connect(<i class="k">function</i>(name)
     print(<i class="s">"the player wanted to open:"</i>, name)
 <i class="k">end</i>)</code></pre></div>
 <p>Open and close the usual windows from your own panel, go to another map:</p>
-<div class="code"><button class="copy" type="button"></button><pre><code>interface.open(<i class="s">"settings"</i>)
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>interface.open(<i class="s">"settings"</i>)
 interface.close(<i class="s">"settings"</i>)
 <i class="k">for</i> _, m <i class="k">in</i> interface.maps() <i class="k">do</i> print(m.id, m.title, m.players, m.here) <i class="k">end</i>
 interface.join(<i class="s">"mpl"</i>)                 <i class="c">-- at most once in 10 seconds</i></code></pre></div>
 <p>Repaint without changing how it is built:</p>
-<div class="code"><button class="copy" type="button"></button><pre><code>interface.style(<i class="s">"settings"</i>, {
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>interface.style(<i class="s">"settings"</i>, {
     back = Color3.fromRGB(<i class="n">30</i>, <i class="n">32</i>, <i class="n">36</i>), button = Color3.fromRGB(<i class="n">60</i>, <i class="n">64</i>, <i class="n">70</i>),
     text = Color3.fromRGB(<i class="n">240</i>, <i class="n">240</i>, <i class="n">240</i>), border = Color3.fromRGB(<i class="n">20</i>, <i class="n">20</i>, <i class="n">20</i>),
     font = Enum.Font.Oswald, corner = <i class="n">6</i>, transparency = <i class="n">0.1</i>,
@@ -470,8 +492,8 @@ interface.join(<i class="s">"mpl"</i>)                 <i class="c">-- at most o
 interface.style(<i class="s">"settings"</i>, <i class="k">nil</i>)      <i class="c">-- as it was</i></code></pre></div>
 <p>The same from JavaScript: lua.interface.hide("hud").</p>
 <p>What cannot be hidden: the note "Server scripts" with its button that brings the usual interface back, the editor of the scripts for those who may use it, and the windows of Roblox itself. On a phone do not hide mobile unless you made buttons of your own: nobody can walk without them.</p></div></section>
-<section id="loading-screen"><div lang="ru"><h2><a href="#loading-screen">Экран загрузки</a></h2><p>Положите в проект файл loading.html и включите проекту «Автозапуск». Эта страница встанет на место чёрного экрана, пока у игрока загружается карта. Нужен хотя бы один сохранённый проект с таким файлом, если их несколько, берётся один.</p>
-<div class="code"><button class="copy" type="button"></button><pre><code><i class="c">&lt;!-- loading.html --&gt;</i>
+<section id="loading-screen" class="card"><div lang="ru"><h2><a href="#loading-screen">Экран загрузки</a></h2><p>Положите в проект файл loading.html и включите проекту «Автозапуск». Эта страница встанет на место чёрного экрана, пока у игрока загружается карта. Нужен хотя бы один сохранённый проект с таким файлом, если их несколько, берётся один.</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="c">&lt;!-- loading.html --&gt;</i>
 <i class="k">&lt;style</i><i class="k">&gt;</i>
   body { margin: 0; background: #14181d; color: #e8eaed; font-family: Montserrat; }
   .line { position: absolute; left: 10%; right: 10%; bottom: 80px; height: 6px; background: #2b323b; }
@@ -486,7 +508,7 @@ interface.style(<i class="s">"settings"</i>, <i class="k">nil</i>)      <i class
 <i class="k">&lt;/script</i><i class="k">&gt;</i></code></pre></div>
 <p>В это время карты ещё нет, поэтому здесь работают только HTML, CSS и JavaScript: map (название), page.on("progress") (проценты от 0 до 100), таймеры, анимации, картинки по номеру ассета. Нет net, lua.trains и сайтов. Внизу игра пишет, чей это экран. Если на странице ошибка, останется обычный экран загрузки.</p>
 <p>Самый первый экран, до входа на сервер и списка карт, заменить нельзя: сервер ещё ничего не прислал.</p></div><div lang="en"><h2><a href="#loading-screen">The loading screen</a></h2><p>Put a file loading.html into a project and switch on its "Autostart". The page takes the place of the black screen while the map loads for a player. If several projects have such a file, one of them is taken.</p>
-<div class="code"><button class="copy" type="button"></button><pre><code><i class="c">&lt;!-- loading.html --&gt;</i>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="c">&lt;!-- loading.html --&gt;</i>
 <i class="k">&lt;style</i><i class="k">&gt;</i>
   body { margin: 0; background: #14181d; color: #e8eaed; font-family: Montserrat; }
   .line { position: absolute; left: 10%; right: 10%; bottom: 80px; height: 6px; background: #2b323b; }
@@ -501,33 +523,33 @@ interface.style(<i class="s">"settings"</i>, <i class="k">nil</i>)      <i class
 <i class="k">&lt;/script</i><i class="k">&gt;</i></code></pre></div>
 <p>There is no map yet at that time, so only HTML, CSS and JavaScript work here: map (its name), page.on("progress") (percent from 0 to 100), timers, animations, pictures by the number of the asset. No net, no lua.trains, no sites. The game writes at the bottom whose screen it is. If the page has an error, the usual loading screen stays.</p>
 <p>The very first screen, before the server and the list of maps, cannot be replaced: the server has not sent anything yet.</p></div></section>
-<section id="fonts"><div lang="ru"><h2><a href="#fonts">Шрифты</a></h2><p>В CSS и в окнах Lua работают все шрифты Roblox по имени, любая жирность от 100 до 900 и курсив:</p>
-<div class="code"><button class="copy" type="button"></button><pre><code>h1 { <i class="k">font-family</i>: Oswald, sans-serif; <i class="k">font-weight</i>: 700; }
+<section id="fonts" class="card"><div lang="ru"><h2><a href="#fonts">Шрифты</a></h2><p>В CSS и в окнах Lua работают все шрифты Roblox по имени, любая жирность от 100 до 900 и курсив:</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>h1 { <i class="k">font-family</i>: Oswald, sans-serif; <i class="k">font-weight</i>: 700; }
 .code { <i class="k">font-family</i>: <i class="s">"Roboto Mono"</i>; <i class="k">font-style</i>: italic; }
 p { <i class="k">font</i>: italic 600 18px/1.4 Montserrat; }</code></pre></div>
 <p>Имена: Arimo, Arial, SourceSans, BuilderSans, Gotham, Montserrat, Roboto, RobotoCondensed, RobotoMono, Ubuntu, Oswald, Nunito, TitilliumWeb, JosefinSans, Jura, Merriweather, Garamond, Bodoni, Antique, Fantasy, Code, Highway, SciFi, Michroma, Sarpanch, Arcade, Cartoon, Bangers, LuckiestGuy, FredokaOne, DenkOne, AmaticSC, PatrickHand, IndieFlower, Kalam, PermanentMarker, SpecialElite, Creepster, Fondamento, GrenzeGotisch. Пробелы и большие буквы не важны: "Roboto Mono" и robotomono одно и то же. Работают и общие имена: sans-serif, serif, monospace, cursive, fantasy, system-ui, а Helvetica, Georgia, Consolas и подобные заменяются похожими.</p>
 <p>Шрифт из магазина Roblox (Creator Store) по номеру:</p>
-<div class="code"><button class="copy" type="button"></button><pre><code><i class="k">@font-face</i> { <i class="k">font-family</i>: <i class="s">"Мой"</i>; <i class="k">src</i>: url(<i class="k">rbxassetid</i>://12187365364); }
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="k">@font-face</i> { <i class="k">font-family</i>: <i class="s">"Мой"</i>; <i class="k">src</i>: url(<i class="k">rbxassetid</i>://12187365364); }
 h1 { <i class="k">font-family</i>: <i class="s">"Мой"</i>; }</code></pre></div>
 <p>В Lua:</p>
-<div class="code"><button class="copy" type="button"></button><pre><code>win:text({ text = <i class="s">"Выхино"</i>, font = <i class="s">"Oswald"</i>, weight = <i class="n">700</i>, italic = <i class="k">true</i>, textSize = <i class="n">24</i> })
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>win:text({ text = <i class="s">"Выхино"</i>, font = <i class="s">"Oswald"</i>, weight = <i class="n">700</i>, italic = <i class="k">true</i>, textSize = <i class="n">24</i> })
 win:text({ text = <i class="s">"12:40"</i>, font = <i class="s">"rbxassetid://12187365364"</i> })
 <i class="k">for</i> _, name <i class="k">in</i> gui.fonts() <i class="k">do</i> print(name) <i class="k">end</i></code></pre></div>
 <p>Файлы .ttf и .woff с сайтов подключить нельзя: Roblox показывает только свои шрифты. Не во всех есть русские буквы, тогда их рисует запасной шрифт. Русские буквы точно есть в SourceSans, Montserrat, Roboto, RobotoCondensed, RobotoMono, Oswald, Merriweather.</p></div><div lang="en"><h2><a href="#fonts">Fonts</a></h2><p>In CSS and in the windows of Lua every font of Roblox works by its name, in any weight from 100 to 900 and in italic:</p>
-<div class="code"><button class="copy" type="button"></button><pre><code>h1 { <i class="k">font-family</i>: Oswald, sans-serif; <i class="k">font-weight</i>: 700; }
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>h1 { <i class="k">font-family</i>: Oswald, sans-serif; <i class="k">font-weight</i>: 700; }
 .code { <i class="k">font-family</i>: <i class="s">"Roboto Mono"</i>; <i class="k">font-style</i>: italic; }
 p { <i class="k">font</i>: italic 600 18px/1.4 Montserrat; }</code></pre></div>
 <p>The names: Arimo, Arial, SourceSans, BuilderSans, Gotham, Montserrat, Roboto, RobotoCondensed, RobotoMono, Ubuntu, Oswald, Nunito, TitilliumWeb, JosefinSans, Jura, Merriweather, Garamond, Bodoni, Antique, Fantasy, Code, Highway, SciFi, Michroma, Sarpanch, Arcade, Cartoon, Bangers, LuckiestGuy, FredokaOne, DenkOne, AmaticSC, PatrickHand, IndieFlower, Kalam, PermanentMarker, SpecialElite, Creepster, Fondamento, GrenzeGotisch. Spaces and capitals do not matter: "Roboto Mono" and robotomono are the same. The common names work too: sans-serif, serif, monospace, cursive, fantasy, system-ui, and Helvetica, Georgia, Consolas and the like are replaced by similar ones.</p>
 <p>A font of the Roblox Creator Store by its number:</p>
-<div class="code"><button class="copy" type="button"></button><pre><code><i class="k">@font-face</i> { <i class="k">font-family</i>: <i class="s">"Mine"</i>; <i class="k">src</i>: url(<i class="k">rbxassetid</i>://12187365364); }
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="k">@font-face</i> { <i class="k">font-family</i>: <i class="s">"Mine"</i>; <i class="k">src</i>: url(<i class="k">rbxassetid</i>://12187365364); }
 h1 { <i class="k">font-family</i>: <i class="s">"Mine"</i>; }</code></pre></div>
 <p>In Lua:</p>
-<div class="code"><button class="copy" type="button"></button><pre><code>win:text({ text = <i class="s">"Vykhino"</i>, font = <i class="s">"Oswald"</i>, weight = <i class="n">700</i>, italic = <i class="k">true</i>, textSize = <i class="n">24</i> })
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>win:text({ text = <i class="s">"Vykhino"</i>, font = <i class="s">"Oswald"</i>, weight = <i class="n">700</i>, italic = <i class="k">true</i>, textSize = <i class="n">24</i> })
 win:text({ text = <i class="s">"12:40"</i>, font = <i class="s">"rbxassetid://12187365364"</i> })
 <i class="k">for</i> _, name <i class="k">in</i> gui.fonts() <i class="k">do</i> print(name) <i class="k">end</i></code></pre></div>
 <p>Files .ttf and .woff from sites cannot be used: Roblox shows only its own fonts. Not all of them have Russian letters, a spare font draws those then. SourceSans, Montserrat, Roboto, RobotoCondensed, RobotoMono, Oswald and Merriweather do have them.</p></div></section>
-<section id="hud-and-input"><div lang="ru"><h2><a href="#hud-and-input">HUD и ввод</a></h2><p>draw рисует заново каждый кадр внутри HUDPaint:</p>
-<div class="code"><button class="copy" type="button"></button><pre><code>hook.Add(<i class="s">"HUDPaint"</i>, <i class="s">"speed"</i>, <i class="k">function</i>()
+<section id="hud-and-input" class="card"><div lang="ru"><h2><a href="#hud-and-input">HUD и ввод</a></h2><p>draw рисует заново каждый кадр внутри HUDPaint:</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>hook.Add(<i class="s">"HUDPaint"</i>, <i class="s">"speed"</i>, <i class="k">function</i>()
     <i class="k">local</i> t = player.train
     <i class="k">if</i> <i class="k">not</i> t <i class="k">then</i> <i class="k">return</i> <i class="k">end</i>
     <i class="k">local</i> w = screen.size.X
@@ -536,7 +558,7 @@ win:text({ text = <i class="s">"12:40"</i>, font = <i class="s">"rbxassetid://12
 <i class="k">end</i>)</code></pre></div>
 <p>draw.rect(x, y, ширина, высота, цвет, прозрачность, скругление), draw.circle(x, y, r, цвет), draw.line(x1, y1, x2, y2, цвет, толщина), draw.text(текст, x, y, { size, color, align, bold, outline }), draw.image(номер, x, y, w, h), draw.textSize(текст, размер). До 400 фигур каждого вида.</p>
 <p>Место мира на экране: screen:point(Vector3) даёт точку и видно ли её; screen:pick(Vector2) наоборот. Клавиши: input:bind("K", функция), input:isDown("W"), input.began, input.ended, input.mouse, input.touch, input.typing. Камера: screen.camera (только читать).</p></div><div lang="en"><h2><a href="#hud-and-input">HUD and input</a></h2><p>draw makes the picture anew every frame inside HUDPaint:</p>
-<div class="code"><button class="copy" type="button"></button><pre><code>hook.Add(<i class="s">"HUDPaint"</i>, <i class="s">"speed"</i>, <i class="k">function</i>()
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>hook.Add(<i class="s">"HUDPaint"</i>, <i class="s">"speed"</i>, <i class="k">function</i>()
     <i class="k">local</i> t = player.train
     <i class="k">if</i> <i class="k">not</i> t <i class="k">then</i> <i class="k">return</i> <i class="k">end</i>
     <i class="k">local</i> w = screen.size.X
@@ -545,7 +567,7 @@ win:text({ text = <i class="s">"12:40"</i>, font = <i class="s">"rbxassetid://12
 <i class="k">end</i>)</code></pre></div>
 <p>draw.rect(x, y, width, height, colour, transparency, corner), draw.circle(x, y, r, colour), draw.line(x1, y1, x2, y2, colour, width), draw.text(text, x, y, { size, color, align, bold, outline }), draw.image(number, x, y, w, h), draw.textSize(text, size). Up to 400 shapes of each kind.</p>
 <p>A place of the world on the screen: screen:point(Vector3) gives the point and whether it is seen; screen:pick(Vector2) the other way. Keys: input:bind("K", function), input:isDown("W"), input.began, input.ended, input.mouse, input.touch, input.typing. The camera: screen.camera (to read only).</p></div></section>
-<section id="the-network"><div lang="ru"><h2><a href="#the-network">Сеть</a></h2><div class="code"><button class="copy" type="button"></button><pre><code><i class="c">-- server</i>
+<section id="the-network" class="card"><div lang="ru"><h2><a href="#the-network">Сеть</a></h2><div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="c">-- server</i>
 net.send(player, <i class="s">"name"</i>, <i class="n">1</i>, <i class="s">"text"</i>, { a = <i class="n">5</i> }, train)
 net.sendAll(<i class="s">"name"</i>, <i class="n">1</i>)
 net.on(<i class="s">"name"</i>, <i class="k">function</i>(player, ...) <i class="k">end</i>)
@@ -560,7 +582,7 @@ net.on(<i class="s">"name"</i>, <i class="k">function</i>(...) <i class="k">end<
 print(state.get(<i class="s">"score"</i>))
 state.changed:connect(<i class="k">function</i>(name, value) <i class="k">end</i>)</code></pre></div>
 <p>Передаются числа, строки, true/false, таблицы, Vector3, CFrame, Color3, поезда, игроки, станции, сигналы, стрелки. Функции не передаются.</p>
-<p>Не верьте клиенту: он может прислать что угодно. Проверяйте тип и право, player:can("..."), на сервере.</p></div><div lang="en"><h2><a href="#the-network">The network</a></h2><div class="code"><button class="copy" type="button"></button><pre><code><i class="c">-- server</i>
+<p>Не верьте клиенту: он может прислать что угодно. Проверяйте тип и право, player:can("..."), на сервере.</p></div><div lang="en"><h2><a href="#the-network">The network</a></h2><div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="c">-- server</i>
 net.send(player, <i class="s">"name"</i>, <i class="n">1</i>, <i class="s">"text"</i>, { a = <i class="n">5</i> }, train)
 net.sendAll(<i class="s">"name"</i>, <i class="n">1</i>)
 net.on(<i class="s">"name"</i>, <i class="k">function</i>(player, ...) <i class="k">end</i>)
@@ -576,27 +598,27 @@ print(state.get(<i class="s">"score"</i>))
 state.changed:connect(<i class="k">function</i>(name, value) <i class="k">end</i>)</code></pre></div>
 <p>Numbers, strings, true/false, tables, Vector3, CFrame, Color3, trains, players, stations, signals and switches can be sent. Functions cannot.</p>
 <p>Do not trust a client: it can send anything. Check the type and the right, player:can("..."), on the server.</p></div></section>
-<section id="what-is-kept"><div lang="ru"><h2><a href="#what-is-kept">Память</a></h2><p>data хранит значения между запусками и перезапусками сервера, у каждого проекта своё, до 200000 знаков. Только на сервере.</p>
-<div class="code"><button class="copy" type="button"></button><pre><code>data.set(<i class="s">"money"</i>, { [tostring(player.id)] = <i class="n">50</i> })
+<section id="what-is-kept" class="card"><div lang="ru"><h2><a href="#what-is-kept">Память</a></h2><p>data хранит значения между запусками и перезапусками сервера, у каждого проекта своё, до 200000 знаков. Только на сервере.</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>data.set(<i class="s">"money"</i>, { [tostring(player.id)] = <i class="n">50</i> })
 <i class="k">local</i> money = data.get(<i class="s">"money"</i>, {})                 <i class="c">-- the second: if there is nothing</i>
 data.update(<i class="s">"visits"</i>, <i class="k">function</i>(n) <i class="k">return</i> (n <i class="k">or</i> <i class="n">0</i>) + <i class="n">1</i> <i class="k">end</i>)
 data.remove(<i class="s">"money"</i>)
 print(table.concat(data.keys(), <i class="s">", "</i>))</code></pre></div>
 <p>Запись в хранилище идёт раз в 20 секунд и при закрытии сервера.</p></div><div lang="en"><h2><a href="#what-is-kept">What is kept</a></h2><p>data keeps values between the starts of the script and of the server, every project has its own, up to 200000 characters. On the server only.</p>
-<div class="code"><button class="copy" type="button"></button><pre><code>data.set(<i class="s">"money"</i>, { [tostring(player.id)] = <i class="n">50</i> })
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>data.set(<i class="s">"money"</i>, { [tostring(player.id)] = <i class="n">50</i> })
 <i class="k">local</i> money = data.get(<i class="s">"money"</i>, {})                 <i class="c">-- the second: if there is nothing</i>
 data.update(<i class="s">"visits"</i>, <i class="k">function</i>(n) <i class="k">return</i> (n <i class="k">or</i> <i class="n">0</i>) + <i class="n">1</i> <i class="k">end</i>)
 data.remove(<i class="s">"money"</i>)
 print(table.concat(data.keys(), <i class="s">", "</i>))</code></pre></div>
 <p>It is written to the store every 20 seconds and when the server closes.</p></div></section>
-<section id="commands-settings"><div lang="ru"><h2><a href="#commands-settings">Команды, настройки</a></h2><div class="code"><button class="copy" type="button"></button><pre><code>concommand.Add(<i class="s">"restart_round"</i>, <i class="k">function</i>(player, args)   <i class="c">-- the console F6 and !restart_round in the chat</i>
+<section id="commands-settings" class="card"><div lang="ru"><h2><a href="#commands-settings">Команды, настройки</a></h2><div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>concommand.Add(<i class="s">"restart_round"</i>, <i class="k">function</i>(player, args)   <i class="c">-- the console F6 and !restart_round in the chat</i>
     <i class="k">if</i> player.isOwner <i class="k">then</i> print(<i class="s">"restart"</i>, args[<i class="n">1</i>]) <i class="k">end</i>
 <i class="k">end</i>, <i class="s">"restarts the round"</i>)
 
 <i class="k">local</i> speed = cvar.create(<i class="s">"max_speed"</i>, <i class="n">60</i>, <i class="s">"km/h, the fastest"</i>)
 print(speed.value)
 speed.changed:connect(<i class="k">function</i>(v) print(<i class="s">"now"</i>, v) <i class="k">end</i>)</code></pre></div>
-<p>Настройка сохраняется. Посмотреть её может каждый: !max_speed, поменять те, у кого есть право на скрипты: !max_speed 80. Имена команд латинскими буквами. chat.announce(текст) пишет всем.</p></div><div lang="en"><h2><a href="#commands-settings">Commands, settings</a></h2><div class="code"><button class="copy" type="button"></button><pre><code>concommand.Add(<i class="s">"restart_round"</i>, <i class="k">function</i>(player, args)   <i class="c">-- the console F6 and !restart_round in the chat</i>
+<p>Настройка сохраняется. Посмотреть её может каждый: !max_speed, поменять те, у кого есть право на скрипты: !max_speed 80. Имена команд латинскими буквами. chat.announce(текст) пишет всем.</p></div><div lang="en"><h2><a href="#commands-settings">Commands, settings</a></h2><div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>concommand.Add(<i class="s">"restart_round"</i>, <i class="k">function</i>(player, args)   <i class="c">-- the console F6 and !restart_round in the chat</i>
     <i class="k">if</i> player.isOwner <i class="k">then</i> print(<i class="s">"restart"</i>, args[<i class="n">1</i>]) <i class="k">end</i>
 <i class="k">end</i>, <i class="s">"restarts the round"</i>)
 
@@ -604,8 +626,8 @@ speed.changed:connect(<i class="k">function</i>(v) print(<i class="s">"now"</i>,
 print(speed.value)
 speed.changed:connect(<i class="k">function</i>(v) print(<i class="s">"now"</i>, v) <i class="k">end</i>)</code></pre></div>
 <p>A setting is kept. Anybody can see it: !max_speed, those with the right to scripts change it: !max_speed 80. Names of commands in Latin letters. chat.announce(text) writes to all.</p></div></section>
-<section id="the-internet"><div lang="ru"><h2><a href="#the-internet">Интернет</a></h2><p>Только на сервере и только сайты, которые разрешил владелец сервера: проект, кнопка «Интернет». Проект покажет там адреса, найденные в коде.</p>
-<div class="code"><button class="copy" type="button"></button><pre><code><i class="k">local</i> ok, r = pcall(http.request, {
+<section id="the-internet" class="card"><div lang="ru"><h2><a href="#the-internet">Интернет</a></h2><p>Только на сервере и только сайты, которые разрешил владелец сервера: проект, кнопка «Интернет». Проект покажет там адреса, найденные в коде.</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="k">local</i> ok, r = pcall(http.request, {
     url = <i class="s">"https://api.site.com/scores"</i>, method = <i class="s">"POST"</i>,
     headers = { Authorization = <i class="s">"Bearer abc"</i> }, body = { points = <i class="n">5</i> },   <i class="c">-- a table goes as JSON</i>
 })
@@ -621,7 +643,7 @@ http.Fetch(<i class="s">"https://api.site.com/a"</i>, <i class="k">function</i>(
 <p>Ещё: http.post(адрес, тело), http.Post(адрес, поля, успех, ошибка), HTTP(таблица), http.encode(строка), http.allowed(адрес).</p>
 <p>Пределы: 30 запросов в минуту на проект, 120 на сервер, 4 сразу, отправить до 100000 знаков, получить до 500000, ждать 15 с. IP-адреса, другие порты, локальные имена и сайты Roblox закрыты. Код из интернета запускать нельзя: у проекта с интернетом выключен loadstring.</p>
 <p>Не отправляйте на сайты личные сведения игроков и их переписку. Ключи пишите в серверный файл: игрокам он не передаётся, но его видят все, у кого есть право на скрипты. Проверяйте то, что пришло: сайт может прислать что угодно.</p></div><div lang="en"><h2><a href="#the-internet">The internet</a></h2><p>On the server only and only the sites the owner of the server allowed: the project, the button Internet. It shows the addresses found in the code.</p>
-<div class="code"><button class="copy" type="button"></button><pre><code><i class="k">local</i> ok, r = pcall(http.request, {
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="k">local</i> ok, r = pcall(http.request, {
     url = <i class="s">"https://api.site.com/scores"</i>, method = <i class="s">"POST"</i>,
     headers = { Authorization = <i class="s">"Bearer abc"</i> }, body = { points = <i class="n">5</i> },   <i class="c">-- a table goes as JSON</i>
 })
@@ -637,20 +659,20 @@ http.Fetch(<i class="s">"https://api.site.com/a"</i>, <i class="k">function</i>(
 <p>Also: http.post(address, body), http.Post(address, fields, success, failure), HTTP(table), http.encode(string), http.allowed(address).</p>
 <p>Limits: 30 requests a minute for a project, 120 for the server, 4 at once, 100000 characters to send, 500000 to get, 15 s to wait. IP addresses, other ports, local names and sites of Roblox are closed. Code from the internet must not run: a project with the internet has no loadstring.</p>
 <p>Do not send personal data of the players or their chat to sites. Keys belong in a server file: players do not get it, but all who have the right to scripts see it. Check what comes: a site can send anything.</p></div></section>
-<section id="sound"><div lang="ru"><h2><a href="#sound">Звук</a></h2><p>Звуки только из игры. sound.list("часть имени") покажет имена.</p>
-<div class="code"><button class="copy" type="button"></button><pre><code>print(table.concat(sound.list(<i class="s">"door"</i>), <i class="s">"\n"</i>))
+<section id="sound" class="card"><div lang="ru"><h2><a href="#sound">Звук</a></h2><p>Звуки только из игры. sound.list("часть имени") покажет имена.</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>print(table.concat(sound.list(<i class="s">"door"</i>), <i class="s">"\n"</i>))
 sound.play(sound.list(<i class="s">"door"</i>)[<i class="n">1</i>], <i class="n">1</i>)              <i class="c">-- to all; on a client to him alone</i>
 sound.play(sound.list(<i class="s">"door"</i>)[<i class="n">1</i>], <i class="n">1</i>, player)      <i class="c">-- server: to one player</i></code></pre></div></div><div lang="en"><h2><a href="#sound">Sound</a></h2><p>Only sounds of the game. sound.list("part of a name") tells the names.</p>
-<div class="code"><button class="copy" type="button"></button><pre><code>print(table.concat(sound.list(<i class="s">"door"</i>), <i class="s">"\n"</i>))
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>print(table.concat(sound.list(<i class="s">"door"</i>), <i class="s">"\n"</i>))
 sound.play(sound.list(<i class="s">"door"</i>)[<i class="n">1</i>], <i class="n">1</i>)              <i class="c">-- to all; on a client to him alone</i>
 sound.play(sound.list(<i class="s">"door"</i>)[<i class="n">1</i>], <i class="n">1</i>, player)      <i class="c">-- server: to one player</i></code></pre></div></div></section>
-<section id="limits"><div lang="ru"><h2><a href="#limits">Пределы</a></h2><p>До 30 проектов по 40 файлов, 8 работают сразу. Скрипты вместе получают 4 мс каждого кадра сервера и 3 мс у игрока: долгий цикл не вешает игру, а идёт медленнее. Память проекта 150 МБ на сервере, 80 МБ на клиенте, при превышении он останавливается. До 1500 потоков, строка до миллиона знаков.</p>
+<section id="limits" class="card"><div lang="ru"><h2><a href="#limits">Пределы</a></h2><p>До 30 проектов по 40 файлов, 8 работают сразу. Скрипты вместе получают 4 мс каждого кадра сервера и 3 мс у игрока: долгий цикл не вешает игру, а идёт медленнее. Память проекта 150 МБ на сервере, 80 МБ на клиенте, при превышении он останавливается. До 1500 потоков, строка до миллиона знаков.</p>
 <p>Писать и запускать скрипты может владелец и те, кому он дал право «скрипты». Давайте его только тем, кому доверяете: скрипт управляет всем сервером. Игроки видят, что на сервере есть скрипты, чьи они, с какими сайтами говорят, и могут скрыть их окна у себя.</p>
 <p>Нельзя просить пароли и личные данные, изображать окна Roblox, продавать что-либо за деньги, показывать запрещённое правилами Roblox: отвечает тот, кто запустил скрипт.</p></div><div lang="en"><h2><a href="#limits">Limits</a></h2><p>Up to 30 projects of 40 files, 8 run at once. All scripts together get 4 ms of every frame of the server and 3 ms on a client: a long loop does not hang the game, it goes slower. The memory of a project is 150 MB on the server, 80 MB on a client, above that it is stopped. Up to 1500 threads, a string up to a million characters.</p>
 <p>The owner writes and runs scripts and those he gave the right "scripts". Give it only to those you trust: a script governs the whole server. The players see that the server has scripts, whose they are, which sites they talk to, and can hide their windows.</p>
 <p>It is not allowed to ask for passwords and personal data, to imitate windows of Roblox, to sell anything for money, to show what the rules of Roblox forbid: the one who ran the script answers for it.</p></div></section>
-<section id="examples"><h2><a href="#examples"><span lang="ru">Примеры</span><span lang="en">Examples</span></a></h2>
-<article id="example-dispatcher-panel"><h3><span lang="ru">Пульт диспетчера</span><span lang="en">Dispatcher panel</span></h3><p><span lang="ru">Своё окно со всеми поездами: скорость, станция, сигнал впереди. Кнопки: остановить, открыть двери, сигнал, запись машинисту; ниже новый поезд, напряжение, погода. Клавиша K. Управляют те, у кого есть право на чужие поезда.</span><span lang="en">A window of its own with all trains: speed, station, the signal ahead. Buttons: stop, doors, signal, a message to the driver; below a new train, voltage, weather. The key K. Those who have the right to the trains of others control it.</span></p><details><summary>server <small>server</small></summary><div class="code"><button class="copy" type="button"></button><pre><code><i class="c">-- Сервер: собирает сведения о поездах и выполняет приказы</i>
+<section id="examples" class="card"><h2><a href="#examples"><span lang="ru">Примеры</span><span lang="en">Examples</span></a></h2>
+<article id="example-dispatcher-panel"><h3><span lang="ru">Пульт диспетчера</span><span lang="en">Dispatcher panel</span></h3><p><span lang="ru">Своё окно со всеми поездами: скорость, станция, сигнал впереди. Кнопки: остановить, открыть двери, сигнал, запись машинисту; ниже новый поезд, напряжение, погода. Клавиша K. Управляют те, у кого есть право на чужие поезда.</span><span lang="en">A window of its own with all trains: speed, station, the signal ahead. Buttons: stop, doors, signal, a message to the driver; below a new train, voltage, weather. The key K. Those who have the right to the trains of others control it.</span></p><details><summary>server <small>server</small></summary><div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="c">-- Сервер: собирает сведения о поездах и выполняет приказы</i>
 <i class="k">local</i> watching = {}   <i class="c">-- кто сейчас смотрит на пульт</i>
 
 <i class="k">local</i> <i class="k">function</i> report()
@@ -768,7 +790,7 @@ net.handle(<i class="s">"server"</i>, <i class="k">function</i>(player, what, va
     <i class="k">end</i>
     <i class="k">return</i> <i class="k">nil</i>
 <i class="k">end</i>)
-</code></pre></div></details><details><summary>client <small>client</small></summary><div class="code"><button class="copy" type="button"></button><pre><code><i class="c">-- Клиент: окно пульта</i>
+</code></pre></div></details><details><summary>client <small>client</small></summary><div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="c">-- Клиент: окно пульта</i>
 <i class="k">local</i> ru = screen.language == <i class="s">"ru"</i>
 <i class="k">local</i> <i class="k">function</i> L(a, b)
     <i class="k">return</i> ru <i class="k">and</i> a <i class="k">or</i> b
@@ -866,7 +888,7 @@ win.closed:connect(<i class="k">function</i>()
 input:bind(<i class="s">"K"</i>, toggle)
 gui.screen():button({ text = L(<i class="s">"Пульт"</i>, <i class="s">"Panel"</i>), size = { <i class="n">80</i>, <i class="n">28</i> }, position = UDim2.new(<i class="n">1</i>, -<i class="n">4</i>, <i class="n">0.5</i>, -<i class="n">48</i>), anchor = Vector2.new(<i class="n">1</i>, <i class="n">0</i>), clicked = toggle })
 </code></pre></div></details></article>
-<article id="example-shift-by-the-timetable"><h3><span lang="ru">Смена по графику</span><span lang="en">Shift by the timetable</span></h3><p><span lang="ru">Игра на очки: машинист выходит на смену и ведёт поезд от станции к станции за отведённое время. Опоздание и красный сигнал снимают очки, рекорды хранятся на сервере. Команда !shift и кнопка на экране.</span><span lang="en">A game for points: a driver goes on shift and takes the train from station to station in the given time. Being late and a red signal cost points, the records are kept on the server. The command !shift and a button on the screen.</span></p><details><summary>server <small>server</small></summary><div class="code"><button class="copy" type="button"></button><pre><code><i class="k">local</i> rules = require(<i class="s">"rules"</i>)
+<article id="example-shift-by-the-timetable"><h3><span lang="ru">Смена по графику</span><span lang="en">Shift by the timetable</span></h3><p><span lang="ru">Игра на очки: машинист выходит на смену и ведёт поезд от станции к станции за отведённое время. Опоздание и красный сигнал снимают очки, рекорды хранятся на сервере. Команда !shift и кнопка на экране.</span><span lang="en">A game for points: a driver goes on shift and takes the train from station to station in the given time. Being late and a red signal cost points, the records are kept on the server. The command !shift and a button on the screen.</span></p><details><summary>server <small>server</small></summary><div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="k">local</i> rules = require(<i class="s">"rules"</i>)
 <i class="k">local</i> Shift = require(<i class="s">"shift"</i>)
 
 <i class="k">local</i> shifts = {}   <i class="c">-- [номер игрока] = смена</i>
@@ -978,7 +1000,7 @@ trains.removed:connect(<i class="k">function</i>(train)
 players.left:connect(<i class="k">function</i>(player)
     finish(player, <i class="s">"left"</i>)
 <i class="k">end</i>)
-</code></pre></div></details><details><summary>rules <small>module</small></summary><div class="code"><button class="copy" type="button"></button><pre><code><i class="c">-- Правила: меняйте числа под свой сервер</i>
+</code></pre></div></details><details><summary>rules <small>module</small></summary><div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="c">-- Правила: меняйте числа под свой сервер</i>
 <i class="k">return</i> {
     speed = <i class="n">45</i>,        <i class="c">-- средняя скорость, по которой считается время перегона, км/ч</i>
     spare = <i class="n">20</i>,        <i class="c">-- запас на разгон и торможение, с</i>
@@ -987,7 +1009,7 @@ players.left:connect(<i class="k">function</i>(player)
     doors = <i class="n">20</i>,        <i class="c">-- за открытые у платформы двери</i>
     redSignal = <i class="n">200</i>,   <i class="c">-- штраф за проезд красного</i>
 }
-</code></pre></div></details><details><summary>shift <small>module</small></summary><div class="code"><button class="copy" type="button"></button><pre><code><i class="c">-- Смена одного машиниста: объект с методами</i>
+</code></pre></div></details><details><summary>shift <small>module</small></summary><div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="c">-- Смена одного машиниста: объект с методами</i>
 <i class="k">local</i> rules = require(<i class="s">"rules"</i>)
 <i class="k">local</i> Shift = {}
 Shift.__index = Shift
@@ -1023,7 +1045,7 @@ Shift.__index = Shift
 <i class="k">end</i>
 
 <i class="k">return</i> Shift
-</code></pre></div></details><details><summary>client <small>client</small></summary><div class="code"><button class="copy" type="button"></button><pre><code><i class="k">local</i> ru = screen.language == <i class="s">"ru"</i>
+</code></pre></div></details><details><summary>client <small>client</small></summary><div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="k">local</i> ru = screen.language == <i class="s">"ru"</i>
 <i class="k">local</i> <i class="k">function</i> L(a, b)
     <i class="k">return</i> ru <i class="k">and</i> a <i class="k">or</i> b
 <i class="k">end</i>
@@ -1113,7 +1135,7 @@ gui.screen():button({ text = L(<i class="s">"Смена"</i>, <i class="s">"Shif
 text.text = L(<i class="s">"Ведите поезд от станции к станции и укладывайтесь во время."</i>, <i class="s">"Take the train from station to station and keep to the time."</i>)
 refresh()
 </code></pre></div></details></article>
-<article id="example-automatic-announcements"><h3><span lang="ru">Автоматические объявления</span><span lang="en">Automatic announcements</span></h3><p><span lang="ru">Информатор сам объявляет станции в поездах, над платформами висит табло со временем до прихода поезда, раз в несколько минут звучит напоминание. Владелец меняет текст и промежуток в окне, настройки сохраняются.</span><span lang="en">The informer calls the stations in the trains by itself, boards over the platforms show the time until a train comes, every few minutes there is a reminder. The owner changes the text and the interval in a window, the settings are kept.</span></p><details><summary>server <small>server</small></summary><div class="code"><button class="copy" type="button"></button><pre><code><i class="k">local</i> settings = data.get(<i class="s">"settings"</i>, { on = <i class="k">true</i>, minutes = <i class="n">5</i>, text = <i class="s">"Уважаемые пассажиры, не забывайте свои вещи"</i> })
+<article id="example-automatic-announcements"><h3><span lang="ru">Автоматические объявления</span><span lang="en">Automatic announcements</span></h3><p><span lang="ru">Информатор сам объявляет станции в поездах, над платформами висит табло со временем до прихода поезда, раз в несколько минут звучит напоминание. Владелец меняет текст и промежуток в окне, настройки сохраняются.</span><span lang="en">The informer calls the stations in the trains by itself, boards over the platforms show the time until a train comes, every few minutes there is a reminder. The owner changes the text and the interval in a window, the settings are kept.</span></p><details><summary>server <small>server</small></summary><div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="k">local</i> settings = data.get(<i class="s">"settings"</i>, { on = <i class="k">true</i>, minutes = <i class="n">5</i>, text = <i class="s">"Уважаемые пассажиры, не забывайте свои вещи"</i> })
 
 <i class="c">-- 1. Объявления в поездах</i>
 trains.arrived:connect(<i class="k">function</i>(train, station)
@@ -1210,7 +1232,7 @@ net.on(<i class="s">"now"</i>, <i class="k">function</i>(player)
         chat.announce(settings.text)
     <i class="k">end</i>
 <i class="k">end</i>)
-</code></pre></div></details><details><summary>client <small>client</small></summary><div class="code"><button class="copy" type="button"></button><pre><code><i class="k">local</i> ru = screen.language == <i class="s">"ru"</i>
+</code></pre></div></details><details><summary>client <small>client</small></summary><div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="k">local</i> ru = screen.language == <i class="s">"ru"</i>
 <i class="k">local</i> <i class="k">function</i> L(a, b)
     <i class="k">return</i> ru <i class="k">and</i> a <i class="k">or</i> b
 <i class="k">end</i>
@@ -1252,7 +1274,7 @@ gui.screen():button({ text = L(<i class="s">"Объявления"</i>, <i class
     win:toggle()
 <i class="k">end</i> })
 </code></pre></div></details></article>
-<article id="example-board-in-html"><h3><span lang="ru">Табло на HTML</span><span lang="en">Board in HTML</span></h3><p><span lang="ru">Страница на HTML, CSS и JavaScript: таблица поездов с поиском, график скорости на canvas, запись машинисту. Кнопка «Табло» справа. Записи шлют те, у кого есть право на чужие поезда.</span><span lang="en">A page of HTML, CSS and JavaScript: a table of trains with a search, a chart of speed on a canvas, a message to the driver. The button Board on the right. Messages are sent by those who have the right to the trains of others.</span></p><details><summary>server <small>server</small></summary><div class="code"><button class="copy" type="button"></button><pre><code><i class="c">-- Сервер: раз в секунду рассказывает страницам о поездах</i>
+<article id="example-board-in-html"><h3><span lang="ru">Табло на HTML</span><span lang="en">Board in HTML</span></h3><p><span lang="ru">Страница на HTML, CSS и JavaScript: таблица поездов с поиском, график скорости на canvas, запись машинисту. Кнопка «Табло» справа. Записи шлют те, у кого есть право на чужие поезда.</span><span lang="en">A page of HTML, CSS and JavaScript: a table of trains with a search, a chart of speed on a canvas, a message to the driver. The button Board on the right. Messages are sent by those who have the right to the trains of others.</span></p><details><summary>server <small>server</small></summary><div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="c">-- Сервер: раз в секунду рассказывает страницам о поездах</i>
 task.spawn(<i class="k">function</i>()
     <i class="k">while</i> <i class="k">true</i> <i class="k">do</i>
         <i class="k">local</i> list = {}
@@ -1280,7 +1302,7 @@ net.handle(<i class="s">"say"</i>, <i class="k">function</i>(player, id, text)
     <i class="k">end</i>
     <i class="k">return</i> <i class="s">"no such train"</i>
 <i class="k">end</i>)
-</code></pre></div></details><details><summary>client <small>client</small></summary><div class="code"><button class="copy" type="button"></button><pre><code><i class="c">-- Клиент: открывает страницу и ставит кнопку</i>
+</code></pre></div></details><details><summary>client <small>client</small></summary><div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="c">-- Клиент: открывает страницу и ставит кнопку</i>
 <i class="k">local</i> ru = screen.language == <i class="s">"ru"</i>
 <i class="k">local</i> page = gui.html({
     file = <i class="s">"board.html"</i>,
@@ -1292,7 +1314,7 @@ page:close()
 gui.screen():button({ text = ru <i class="k">and</i> <i class="s">"Табло"</i> <i class="k">or</i> <i class="s">"Board"</i>, size = { <i class="n">96</i>, <i class="n">28</i> }, position = UDim2.new(<i class="n">1</i>, -<i class="n">4</i>, <i class="n">0.5</i>, <i class="n">48</i>), anchor = Vector2.new(<i class="n">1</i>, <i class="n">0</i>), clicked = <i class="k">function</i>()
     page:toggle()
 <i class="k">end</i> })
-</code></pre></div></details><details><summary>board.html <small>html</small></summary><div class="code"><button class="copy" type="button"></button><pre><code>&lt;!doctype html<i class="k">&gt;</i>
+</code></pre></div></details><details><summary>board.html <small>html</small></summary><div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>&lt;!doctype html<i class="k">&gt;</i>
 <i class="k">&lt;html</i><i class="k">&gt;</i>
 <i class="k">&lt;head</i><i class="k">&gt;</i>
   <i class="k">&lt;link</i> rel=<i class="s">"stylesheet"</i> href=<i class="s">"board.css"</i><i class="k">&gt;</i>
@@ -1320,7 +1342,7 @@ gui.screen():button({ text = ru <i class="k">and</i> <i class="s">"Табло"</
   <i class="k">&lt;script</i> type=<i class="s">"module"</i> src=<i class="s">"board.js"</i><i class="k">&gt;</i><i class="k">&lt;/script</i><i class="k">&gt;</i>
 <i class="k">&lt;/body</i><i class="k">&gt;</i>
 <i class="k">&lt;/html</i><i class="k">&gt;</i>
-</code></pre></div></details><details><summary>board.css <small>css</small></summary><div class="code"><button class="copy" type="button"></button><pre><code>:root { <i class="k">--line</i>: #1b2a35; <i class="k">--light</i>: #c6c5c9; }
+</code></pre></div></details><details><summary>board.css <small>css</small></summary><div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>:root { <i class="k">--line</i>: #1b2a35; <i class="k">--light</i>: #c6c5c9; }
 body { <i class="k">margin</i>: 0; <i class="k">padding</i>: 8px; <i class="k">box-sizing</i>: border-box; <i class="k">min-height</i>: 100vh; }
 header { <i class="k">display</i>: flex; <i class="k">justify-content</i>: space-between; <i class="k">align-items</i>: center; <i class="k">gap</i>: 8px; <i class="k">margin-bottom</i>: 8px; }
 main { <i class="k">display</i>: flex; <i class="k">gap</i>: 10px; <i class="k">align-items</i>: flex-start; }
@@ -1337,7 +1359,7 @@ form input { <i class="k">flex</i>: 1; <i class="k">min-width</i>: 0; }
   main { <i class="k">flex-direction</i>: column; <i class="k">align-items</i>: stretch; }
   section { <i class="k">width</i>: auto; }
 }
-</code></pre></div></details><details><summary>board.js <small>js</small></summary><div class="code"><button class="copy" type="button"></button><pre><code>import { words } from <i class="s">'./words.js'</i>;
+</code></pre></div></details><details><summary>board.js <small>js</small></summary><div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>import { words } from <i class="s">'./words.js'</i>;
 
 <i class="k">const</i> $ = id =&gt; document.getElementById(id);
 <i class="k">const</i> w = words[ru ? <i class="s">'ru'</i> : <i class="s">'en'</i>];
@@ -1397,12 +1419,12 @@ $(<i class="s">'form'</i>).addEventListener(<i class="s">'submit'</i>, <i class=
   if (r === <i class="s">'ok'</i>) e.target.reset();
 });
 draw();
-</code></pre></div></details><details><summary>words.js <small>js</small></summary><div class="code"><button class="copy" type="button"></button><pre><code>export <i class="k">const</i> words = {
+</code></pre></div></details><details><summary>words.js <small>js</small></summary><div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>export <i class="k">const</i> words = {
   ru: { trains: <i class="s">'Поездов'</i>, train: <i class="s">'Поезд'</i>, speed: <i class="s">'км/ч'</i>, place: <i class="s">'Станция'</i>, way: <i class="s">'в пути'</i>, sent: <i class="s">'Отправлено'</i>, no: <i class="s">'Не отправлено'</i> },
   en: { trains: <i class="s">'Trains'</i>, train: <i class="s">'Train'</i>, speed: <i class="s">'km/h'</i>, place: <i class="s">'Station'</i>, way: <i class="s">'on the way'</i>, sent: <i class="s">'Sent'</i>, no: <i class="s">'Not sent'</i> },
 };
 </code></pre></div></details></article>
-<article id="example-own-interface"><h3><span lang="ru">Свой интерфейс игры</span><span lang="en">Own interface of the game</span></h3><p><span lang="ru">Вместо обычного интерфейса: скорость и время внизу, своё меню по клавише Q, свой экран загрузки (виден, когда проекту включён автозапуск). Остановите проект, и всё вернётся.</span><span lang="en">In place of the usual interface: speed and time at the bottom, a menu of its own on the key Q, a loading screen of its own (seen when the project has autostart on). Stop the project and everything comes back.</span></p><details><summary>client <small>client</small></summary><div class="code"><button class="copy" type="button"></button><pre><code><i class="c">-- Свой интерфейс вместо обычного: скорость внизу, меню по клавише Q. Клиент</i>
+<article id="example-own-interface"><h3><span lang="ru">Свой интерфейс игры</span><span lang="en">Own interface of the game</span></h3><p><span lang="ru">Вместо обычного интерфейса: скорость и время внизу, своё меню по клавише Q, свой экран загрузки (виден, когда проекту включён автозапуск). Остановите проект, и всё вернётся.</span><span lang="en">In place of the usual interface: speed and time at the bottom, a menu of its own on the key Q, a loading screen of its own (seen when the project has autostart on). Stop the project and everything comes back.</span></p><details><summary>client <small>client</small></summary><div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="c">-- Свой интерфейс вместо обычного: скорость внизу, меню по клавише Q. Клиент</i>
 <i class="k">local</i> ru = screen.language == <i class="s">"ru"</i>
 <i class="k">local</i> hud = gui.html({ file = <i class="s">"hud.html"</i>, layer = <i class="k">true</i>, expose = { ru = ru } })
 <i class="k">local</i> menu = gui.html({ file = <i class="s">"menu.html"</i>, layer = <i class="k">true</i>, expose = { ru = ru } })
@@ -1433,7 +1455,7 @@ hud.message:connect(<i class="k">function</i>()
     })
     task.wait(<i class="n">0.25</i>)
 <i class="k">end</i>
-</code></pre></div></details><details><summary>hud.html <small>html</small></summary><div class="code"><button class="copy" type="button"></button><pre><code><i class="k">&lt;style</i><i class="k">&gt;</i>
+</code></pre></div></details><details><summary>hud.html <small>html</small></summary><div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="k">&lt;style</i><i class="k">&gt;</i>
   body { margin: 0; font-family: Montserrat; color: #f0f0f0; }
   #bar { position: absolute; left: 50%; bottom: 52px; transform: translate(-50%, 0);
          display: flex; align-items: center; gap: 14px; padding: 6px 16px;
@@ -1464,7 +1486,7 @@ hud.message:connect(<i class="k">function</i>()
     $(<i class="s">'time'</i>).textContent = s.time;
   });
 <i class="k">&lt;/script</i><i class="k">&gt;</i>
-</code></pre></div></details><details><summary>menu.html <small>html</small></summary><div class="code"><button class="copy" type="button"></button><pre><code><i class="k">&lt;style</i><i class="k">&gt;</i>
+</code></pre></div></details><details><summary>menu.html <small>html</small></summary><div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="k">&lt;style</i><i class="k">&gt;</i>
   body { margin: 0; font-family: Montserrat; color: #f0f0f0; }
   nav { position: absolute; left: 0; top: 0; bottom: 0; width: 240px; padding: 70px 16px 16px;
         box-sizing: border-box; background: rgba(20, 22, 26, .92); }
@@ -1486,7 +1508,7 @@ hud.message:connect(<i class="k">function</i>()
     document.querySelector(<i class="s">'nav'</i>).append(b);
   }
 <i class="k">&lt;/script</i><i class="k">&gt;</i>
-</code></pre></div></details><details><summary>loading.html <small>html</small></summary><div class="code"><button class="copy" type="button"></button><pre><code><i class="k">&lt;style</i><i class="k">&gt;</i>
+</code></pre></div></details><details><summary>loading.html <small>html</small></summary><div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="k">&lt;style</i><i class="k">&gt;</i>
   body { margin: 0; background: #14181d; color: #e8eaed; font-family: Montserrat; }
   .line { position: absolute; left: 10%; right: 10%; bottom: 80px; height: 6px; background: #2b323b; }
   #done { width: 0; height: 100%; background: #c8102e; transition: width .3s; }
@@ -1500,7 +1522,7 @@ hud.message:connect(<i class="k">function</i>()
 <i class="k">&lt;/script</i><i class="k">&gt;</i>
 </code></pre></div></details></article>
 </section>
-<section id="api"><h2><a href="#api">JSON API</a></h2>
+<section id="api" class="card"><h2><a href="#api">JSON API</a></h2>
 <div lang="ru"><p>Всё, что есть на этой странице, отдаётся и в JSON. Ключ не нужен, запросы с других сайтов разрешены. Игра берёт справку и примеры отсюда же.</p></div>
 <div lang="en"><p>Everything on this page is given as JSON too. No key is needed, requests from other sites are allowed. The game takes its manual and examples from here.</p></div>
 <div class="table"><table>
@@ -1510,14 +1532,15 @@ hud.message:connect(<i class="k">function</i>()
 <tr><td><a href="api/v1/sections/trains.json">api/v1/sections/{id}.json</a></td><td><span lang="ru">один раздел, разбитый на текст и код</span><span lang="en">one part, split into text and code</span></td></tr>
 <tr><td><a href="api/v1/examples/board-in-html.json">api/v1/examples/{id}.json</a></td><td><span lang="ru">один пример</span><span lang="en">one example</span></td></tr>
 </table></div>
-<div class="code"><button class="copy" type="button"></button><pre><code>const r = await fetch('https://turbo-devv.github.io/Metrostroi-Documentation/api/v1/docs.json');
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>const r = await fetch('https://turbo-devv.github.io/Metrostroi-Documentation/api/v1/docs.json');
 const docs = await r.json();
 for (const s of docs.sections) console.log(s.id, s.title.ru, s.ru.length);</code></pre></div>
 <p><span lang="ru">Поле version меняется вместе с содержанием. Поле format сменится, только если изменится устройство JSON.</span><span lang="en">The field version changes with the contents. The field format changes only if the structure of the JSON does.</span></p>
 </section>
-<footer class="dim"><p><span lang="ru">Обновлено</span><span lang="en">Updated</span> 2026-12-30, 5206ecaab9d7</p></footer>
+<footer class="dim" style="padding: 8px 24px"><p><span lang="ru">Обновлено</span><span lang="en">Updated</span> 2026-12-30, 5206ecaab9d7</p></footer>
 </main>
 </div>
+<div id="snack" role="status"></div>
 <script>
 const root = document.documentElement, find = document.getElementById('find'), lang = document.getElementById('lang');
 const keep = { get() { try { return localStorage.lang } catch { return null } }, set(v) { try { localStorage.lang = v } catch {} } };
@@ -1525,7 +1548,7 @@ function setLang(l) {
   root.dataset.lang = root.lang = l; keep.set(l);
   lang.textContent = l === 'ru' ? 'English' : 'Русский';
   find.placeholder = l === 'ru' ? 'Поиск' : 'Search';
-  document.querySelectorAll('.copy').forEach(b => b.textContent = l === 'ru' ? 'Копировать' : 'Copy');
+  document.querySelectorAll('.copy').forEach(b => b.ariaLabel = b.title = l === 'ru' ? 'Копировать' : 'Copy');
   search();
 }
 lang.onclick = () => setLang(root.dataset.lang === 'ru' ? 'en' : 'ru');
@@ -1545,14 +1568,32 @@ find.oninput = search;
 document.addEventListener('click', async e => {
   const b = e.target.closest('.copy'); if (!b) return;
   await navigator.clipboard.writeText(b.parentElement.querySelector('code').textContent);
-  const t = b.textContent; b.textContent = root.dataset.lang === 'ru' ? 'Скопировано' : 'Copied'; setTimeout(() => b.textContent = t, 1200);
+  snack(root.dataset.lang === 'ru' ? 'Код скопирован' : 'Code copied');
+});
+let gone;
+function snack(text) {
+  const s = document.getElementById('snack'); s.textContent = text; s.classList.add('show');
+  clearTimeout(gone); gone = setTimeout(() => s.classList.remove('show'), 2500);
+}
+const drawer = on => document.body.classList.toggle('drawer', on);
+document.getElementById('menu').onclick = () => drawer(true);
+document.getElementById('scrim').onclick = () => drawer(false);
+document.querySelector('nav').addEventListener('click', e => { if (e.target.closest('a')) drawer(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape') drawer(false); });
+document.addEventListener('pointerdown', e => {
+  const b = e.target.closest('.icon, .text, .copy, nav a, summary'); if (!b) return;
+  const r = b.getBoundingClientRect(), d = Math.hypot(r.width, r.height) * 2, w = document.createElement('span');
+  w.className = 'wave'; w.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`;
+  b.append(w); w.onanimationend = () => w.remove();
 });
 function here() {
   let cur = null;
   for (const s of parts) if (!s.classList.contains('hide') && s.getBoundingClientRect().top < 140) cur = s;
   links.forEach((li, id) => li.classList.toggle('on', cur !== null && cur.id === id));
 }
-addEventListener('scroll', here, { passive: true });
+let seen;
+const follow = () => { here(); const li = document.querySelector('nav li.on'); if (li && li !== seen) { seen = li; const n = document.querySelector('nav'); if (li.offsetTop < n.scrollTop + 40 || li.offsetTop > n.scrollTop + n.clientHeight - 80) n.scrollTop = li.offsetTop - n.clientHeight / 2; } };
+addEventListener('scroll', follow, { passive: true });
 setLang(keep.get() || (navigator.language.startsWith('ru') || navigator.language.startsWith('uk') || navigator.language.startsWith('be') ? 'ru' : 'en'));
 here();
 </script>
