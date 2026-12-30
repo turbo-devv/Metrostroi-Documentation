@@ -1,12 +1,38 @@
 <style>
-  body { margin: 0; background: #14181d; color: #e8eaed; font-family: Montserrat; }
-  .line { position: absolute; left: 10%; right: 10%; bottom: 80px; height: 6px; background: #2b323b; }
-  #done { width: 0; height: 100%; background: #c8102e; transition: width .3s; }
-  h1 { position: absolute; left: 10%; bottom: 100px; font-weight: 800; }
+  body { margin: 0; background: linear-gradient(160deg, #1b1f26, #0c0e11); color: #f1f3f5; font-family: Montserrat; }
+  main { position: absolute; left: 8%; right: 8%; bottom: 72px; }
+  small { color: #a4abb3; font-size: 16px; }
+  h1 { margin: 4px 0 24px; font-size: 44px; font-weight: 800; }
+  /* линия метро: станции загораются по мере загрузки */
+  #line { position: relative; height: 24px; }
+  #rail, #done { position: absolute; left: 0; top: 9px; height: 6px; border-radius: 3px; }
+  #rail { width: 100%; background: #2c323a; }
+  #done { width: 0; background: #e53935; transition: width .4s; }
+  .stop { position: absolute; top: 2px; width: 20px; height: 20px; margin-left: -10px; box-sizing: border-box;
+          border-radius: 50%; border: 4px solid #2c323a; background: #0c0e11; transition: border-color .3s; }
+  .stop.on { border-color: #e53935; }
+  #percent { position: absolute; right: 0; bottom: 44px; font-size: 30px; font-weight: 700; }
 </style>
-<h1 id="name"></h1>
-<div class="line"><div id="done"></div></div>
+<main>
+  <small id="hint"></small>
+  <h1 id="name"></h1>
+  <div id="percent">0%</div>
+  <div id="line"><div id="rail"></div><div id="done"></div></div>
+</main>
 <script>
-  document.getElementById('name').textContent = map;      // название карты
-  page.on('progress', p => document.getElementById('done').style.width = p + '%');
+  const STOPS = 8, line = document.getElementById('line'), stops = [];
+  document.getElementById('name').textContent = map;
+  document.getElementById('hint').textContent = 'Metrostroi';
+  for (let i = 0; i < STOPS; i++) {
+    const s = document.createElement('div');
+    s.className = 'stop';
+    s.style.left = 100 * i / (STOPS - 1) + '%';
+    line.append(s);
+    stops.push(s);
+  }
+  page.on('progress', p => {
+    document.getElementById('done').style.width = p + '%';
+    document.getElementById('percent').textContent = p + '%';
+    stops.forEach((s, i) => s.classList.toggle('on', p >= 100 * i / (STOPS - 1)));
+  });
 </script>

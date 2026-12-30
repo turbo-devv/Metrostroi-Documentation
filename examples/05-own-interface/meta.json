@@ -4,10 +4,15 @@
     "en": "Own interface of the game"
   },
   "about": {
-    "ru": "Вместо обычного интерфейса: скорость и время внизу, своё меню по клавише Q, свой экран загрузки (виден, когда проекту включён автозапуск). Остановите проект, и всё вернётся.",
-    "en": "In place of the usual interface: speed and time at the bottom, a menu of its own on the key Q, a loading screen of its own (seen when the project has autostart on). Stop the project and everything comes back."
+    "ru": "Вместо обычного HUD: спидометр со стрелкой, путь до следующей станции, сигнал, двери и люди. Своё меню с картами по клавише Q и свой экран загрузки с линией метро (виден, когда включён автозапуск). Остановите проект, и всё вернётся.",
+    "en": "In place of the usual HUD: a dial of speed, the way to the next station, signal, doors and people. A menu of its own with maps on the key Q and a loading screen with a metro line (seen with autostart on). Stop the project and everything comes back."
   },
   "files": [
+    {
+      "name": "server",
+      "kind": "server",
+      "path": "server.lua"
+    },
     {
       "name": "client",
       "kind": "client",
@@ -17,6 +22,16 @@
       "name": "hud.html",
       "kind": "html",
       "path": "hud.html"
+    },
+    {
+      "name": "hud.js",
+      "kind": "js",
+      "path": "hud.js"
+    },
+    {
+      "name": "style.css",
+      "kind": "css",
+      "path": "style.css"
     },
     {
       "name": "menu.html",

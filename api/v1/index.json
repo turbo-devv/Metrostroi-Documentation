@@ -1,6 +1,6 @@
 {
  "format": 1,
- "version": "5206ecaab9d7",
+ "version": "861e34d3634d",
  "updated": "2026-12-30",
  "name": "Metrostroi Documentation",
  "url": "https://turbo-devv.github.io/Metrostroi-Documentation/",
@@ -254,6 +254,38 @@
     "en": "Own interface of the game"
    },
    "url": "https://turbo-devv.github.io/Metrostroi-Documentation/api/v1/examples/own-interface.json"
+  },
+  {
+   "id": "driver-career",
+   "name": {
+    "ru": "Карьера машиниста",
+    "en": "Career of a driver"
+   },
+   "url": "https://turbo-devv.github.io/Metrostroi-Documentation/api/v1/examples/driver-career.json"
+  },
+  {
+   "id": "live-line-map",
+   "name": {
+    "ru": "Живая схема линии",
+    "en": "Live map of the line"
+   },
+   "url": "https://turbo-devv.github.io/Metrostroi-Documentation/api/v1/examples/live-line-map.json"
+  },
+  {
+   "id": "weather-as-outside",
+   "name": {
+    "ru": "Погода как на улице",
+    "en": "Weather as outside"
+   },
+   "url": "https://turbo-devv.github.io/Metrostroi-Documentation/api/v1/examples/weather-as-outside.json"
+  },
+  {
+   "id": "repair-shift",
+   "name": {
+    "ru": "Ремонтная смена",
+    "en": "Repair shift"
+   },
+   "url": "https://turbo-devv.github.io/Metrostroi-Documentation/api/v1/examples/repair-shift.json"
   }
  ]
 }

@@ -460,7 +460,7 @@ interface.join(<i class="s">"mpl"</i>)                 <i class="c">-- не ча
 })
 interface.style(<i class="s">"settings"</i>, <i class="k">nil</i>)      <i class="c">-- как было</i></code></pre></div>
 <p>Из JavaScript то же самое: lua.interface.hide("hud").</p>
-<p>Спрятать нельзя: надпись «Скрипты сервера» с кнопкой возврата обычного интерфейса, редактор скриптов у тех, кому он разрешён, и окна самого Roblox. На телефоне не прячьте mobile, если не сделали свои кнопки: без них нельзя ходить.</p></div><div lang="en"><h2><a href="#game-interface">The interface of the game</a></h2><p>A client script can hide any part of the usual interface of the game, put its own in that place or repaint it. The game goes on working as before. When the script is stopped or the player presses "Hide the windows of the scripts", everything comes back by itself.</p>
+<p>Спрятать нельзя: список запущенных скриптов (клавиша F7 или /scripts в чате), где игрок отключает окна скриптов и возвращает обычный интерфейс, редактор скриптов у тех, кому он разрешён, и окна самого Roblox. На телефоне не прячьте mobile, если не сделали свои кнопки: без них нельзя ходить.</p></div><div lang="en"><h2><a href="#game-interface">The interface of the game</a></h2><p>A client script can hide any part of the usual interface of the game, put its own in that place or repaint it. The game goes on working as before. When the script is stopped or the player presses "Hide the windows of the scripts", everything comes back by itself.</p>
 <div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="c">-- client</i>
 interface.hide(<i class="s">"hud"</i>)                    <i class="c">-- one part</i>
 interface.hide({ <i class="s">"hud"</i>, <i class="s">"buttons"</i> })     <i class="c">-- several</i>
@@ -491,7 +491,7 @@ interface.join(<i class="s">"mpl"</i>)                 <i class="c">-- at most o
 })
 interface.style(<i class="s">"settings"</i>, <i class="k">nil</i>)      <i class="c">-- as it was</i></code></pre></div>
 <p>The same from JavaScript: lua.interface.hide("hud").</p>
-<p>What cannot be hidden: the note "Server scripts" with its button that brings the usual interface back, the editor of the scripts for those who may use it, and the windows of Roblox itself. On a phone do not hide mobile unless you made buttons of your own: nobody can walk without them.</p></div></section>
+<p>What cannot be hidden: the list of the running scripts (the key F7 or /scripts in the chat), where a player switches their windows off and gets the usual interface back, the editor of the scripts for those who may use it, and the windows of Roblox itself. On a phone do not hide mobile unless you made buttons of your own: nobody can walk without them.</p></div></section>
 <section id="loading-screen" class="card"><div lang="ru"><h2><a href="#loading-screen">Экран загрузки</a></h2><p>Положите в проект файл loading.html и включите проекту «Автозапуск». Эта страница встанет на место чёрного экрана, пока у игрока загружается карта. Нужен хотя бы один сохранённый проект с таким файлом, если их несколько, берётся один.</p>
 <div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="c">&lt;!-- loading.html --&gt;</i>
 <i class="k">&lt;style</i><i class="k">&gt;</i>
@@ -1424,102 +1424,760 @@ draw();
   en: { trains: <i class="s">'Trains'</i>, train: <i class="s">'Train'</i>, speed: <i class="s">'km/h'</i>, place: <i class="s">'Station'</i>, way: <i class="s">'on the way'</i>, sent: <i class="s">'Sent'</i>, no: <i class="s">'Not sent'</i> },
 };
 </code></pre></div></details></article>
-<article id="example-own-interface"><h3><span lang="ru">Свой интерфейс игры</span><span lang="en">Own interface of the game</span></h3><p><span lang="ru">Вместо обычного интерфейса: скорость и время внизу, своё меню по клавише Q, свой экран загрузки (виден, когда проекту включён автозапуск). Остановите проект, и всё вернётся.</span><span lang="en">In place of the usual interface: speed and time at the bottom, a menu of its own on the key Q, a loading screen of its own (seen when the project has autostart on). Stop the project and everything comes back.</span></p><details><summary>client <small>client</small></summary><div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="c">-- Свой интерфейс вместо обычного: скорость внизу, меню по клавише Q. Клиент</i>
+<article id="example-own-interface"><h3><span lang="ru">Свой интерфейс игры</span><span lang="en">Own interface of the game</span></h3><p><span lang="ru">Вместо обычного HUD: спидометр со стрелкой, путь до следующей станции, сигнал, двери и люди. Своё меню с картами по клавише Q и свой экран загрузки с линией метро (виден, когда включён автозапуск). Остановите проект, и всё вернётся.</span><span lang="en">In place of the usual HUD: a dial of speed, the way to the next station, signal, doors and people. A menu of its own with maps on the key Q and a loading screen with a metro line (seen with autostart on). Stop the project and everything comes back.</span></p><details><summary>server <small>server</small></summary><div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="c">-- Сервер: дважды в секунду говорит каждому, кто в кабине, что впереди</i>
+<i class="k">while</i> <i class="k">true</i> <i class="k">do</i>
+    <i class="k">for</i> _, p <i class="k">in</i> players.list() <i class="k">do</i>
+        <i class="k">local</i> t = p.driving
+        <i class="k">if</i> t <i class="k">then</i>
+            <i class="k">local</i> station, distance = t:nextStation()
+            net.send(p, <i class="s">"ahead"</i>, {
+                next = station <i class="k">and</i> station.name,
+                distance = distance <i class="k">and</i> math.floor(distance),
+                at = t.station <i class="k">and</i> t.station.name,       <i class="c">-- стоим у платформы</i>
+                limit = t.limit,                         <i class="c">-- разрешённая скорость, км/ч</i>
+                red = t.signalRed,
+                signal = t.signalDistance <i class="k">and</i> math.floor(t.signalDistance),
+                people = t.passengers,
+            })
+        <i class="k">end</i>
+    <i class="k">end</i>
+    task.wait(<i class="n">0.5</i>)
+<i class="k">end</i>
+</code></pre></div></details><details><summary>client <small>client</small></summary><div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="c">-- Свой интерфейс вместо обычного: приборы внизу, меню по клавише Q</i>
 <i class="k">local</i> ru = screen.language == <i class="s">"ru"</i>
 <i class="k">local</i> hud = gui.html({ file = <i class="s">"hud.html"</i>, layer = <i class="k">true</i>, expose = { ru = ru } })
-<i class="k">local</i> menu = gui.html({ file = <i class="s">"menu.html"</i>, layer = <i class="k">true</i>, expose = { ru = ru } })
+<i class="k">local</i> menu = gui.html({ file = <i class="s">"menu.html"</i>, layer = <i class="k">true</i>, expose = { ru = ru, maps = interface.maps } })
 menu:close()
 
 interface.hide({ <i class="s">"hud"</i>, <i class="s">"tools"</i> })
-interface.replace(<i class="s">"buttons"</i>, menu) <i class="c">-- клавиша Q открывает нашу панель</i>
+interface.replace(<i class="s">"buttons"</i>, menu)        <i class="c">-- клавиша Q открывает наше меню</i>
 
-<i class="k">local</i> OPEN = { spawn = <i class="k">true</i>, settings = <i class="k">true</i>, teleport = <i class="k">true</i>, maps = <i class="k">true</i> }
-menu.message:connect(<i class="k">function</i>(what)
+menu.message:connect(<i class="k">function</i>(what, value)
     menu:close()
-    <i class="k">if</i> OPEN[what] <i class="k">then</i>
-        interface.open(what)
+    <i class="k">if</i> what == <i class="s">"map"</i> <i class="k">then</i>
+        interface.join(value)
+    <i class="k">elseif</i> what ~= <i class="s">"close"</i> <i class="k">then</i>
+        interface.open(what)              <i class="c">-- обычные окна игры: settings, teleport...</i>
     <i class="k">end</i>
 <i class="k">end</i>)
-hud.message:connect(<i class="k">function</i>()
-    menu:toggle()
-<i class="k">end</i>)
+hud.message:connect(<i class="k">function</i>() menu:toggle() <i class="k">end</i>)
+
+net.on(<i class="s">"ahead"</i>, <i class="k">function</i>(info) hud:send(<i class="s">"ahead"</i>, info) <i class="k">end</i>)
 
 <i class="k">while</i> <i class="k">true</i> <i class="k">do</i>
     <i class="k">local</i> t = player.train
     hud:send(<i class="s">"state"</i>, {
-        inTrain = t ~= <i class="k">nil</i>,
-        speed = t <i class="k">and</i> math.floor(t.speed + <i class="n">0.5</i>) <i class="k">or</i> <i class="n">0</i>,
-        name = t <i class="k">and</i> t.name <i class="k">or</i> <i class="s">""</i>,
+        driving = t ~= <i class="k">nil</i> <i class="k">and</i> t.driver == player,
+        riding = t ~= <i class="k">nil</i>,
+        speed = t <i class="k">and</i> t.speed <i class="k">or</i> <i class="n">0</i>,
+        name = t <i class="k">and</i> t.name,
         doors = t ~= <i class="k">nil</i> <i class="k">and</i> t.doorsOpen,
         time = string.format(<i class="s">"%02d:%02d"</i>, math.floor(clock.hour), math.floor(clock.hour % <i class="n">1</i> * <i class="n">60</i>)),
     })
-    task.wait(<i class="n">0.25</i>)
+    task.wait(<i class="n">0.1</i>)
 <i class="k">end</i>
-</code></pre></div></details><details><summary>hud.html <small>html</small></summary><div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="k">&lt;style</i><i class="k">&gt;</i>
-  body { margin: 0; font-family: Montserrat; color: #f0f0f0; }
-  #bar { position: absolute; left: 50%; bottom: 52px; transform: translate(-50%, 0);
-         display: flex; align-items: center; gap: 14px; padding: 6px 16px;
-         background: rgba(20, 22, 26, .8); border-radius: 6px; }
-  #speed { font-size: 34px; font-weight: 800; min-width: 60px; text-align: right; }
-  small { color: #b8bcc2; }
-  #doors { color: #ffb74d; font-weight: 600; }
-  button { background: #3a3f46; color: #f0f0f0; border: 0; border-radius: 4px; padding: 8px 12px; }
-<i class="k">&lt;/style</i><i class="k">&gt;</i>
-<i class="k">&lt;div</i> id=<i class="s">"bar"</i><i class="k">&gt;</i>
-  <i class="k">&lt;span</i> id=<i class="s">"train"</i> hidden<i class="k">&gt;</i><i class="k">&lt;span</i> id=<i class="s">"speed"</i><i class="k">&gt;</i>0<i class="k">&lt;/span</i><i class="k">&gt;</i> <i class="k">&lt;small</i> id=<i class="s">"unit"</i><i class="k">&gt;</i><i class="k">&lt;/small</i><i class="k">&gt;</i><i class="k">&lt;/span</i><i class="k">&gt;</i>
-  <i class="k">&lt;span</i> id=<i class="s">"name"</i><i class="k">&gt;</i><i class="k">&lt;/span</i><i class="k">&gt;</i>
-  <i class="k">&lt;span</i> id=<i class="s">"doors"</i> hidden<i class="k">&gt;</i><i class="k">&lt;/span</i><i class="k">&gt;</i>
+</code></pre></div></details><details><summary>hud.html <small>html</small></summary><div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="k">&lt;link</i> rel=<i class="s">"stylesheet"</i> href=<i class="s">"style.css"</i><i class="k">&gt;</i>
+<i class="k">&lt;div</i> id=<i class="s">"top"</i><i class="k">&gt;</i>
   <i class="k">&lt;b</i> id=<i class="s">"time"</i><i class="k">&gt;</i><i class="k">&lt;/b</i><i class="k">&gt;</i>
   <i class="k">&lt;button</i> id=<i class="s">"menu"</i><i class="k">&gt;</i><i class="k">&lt;/button</i><i class="k">&gt;</i>
 <i class="k">&lt;/div</i><i class="k">&gt;</i>
+<i class="k">&lt;div</i> id=<i class="s">"desk"</i> hidden<i class="k">&gt;</i>
+  <i class="k">&lt;canvas</i> id=<i class="s">"dial"</i> width=<i class="s">"150"</i> height=<i class="s">"150"</i><i class="k">&gt;</i><i class="k">&lt;/canvas</i><i class="k">&gt;</i>
+  <i class="k">&lt;div</i> id=<i class="s">"info"</i><i class="k">&gt;</i>
+    <i class="k">&lt;small</i> id=<i class="s">"train"</i><i class="k">&gt;</i><i class="k">&lt;/small</i><i class="k">&gt;</i>
+    <i class="k">&lt;div</i> id=<i class="s">"next"</i><i class="k">&gt;</i><i class="k">&lt;/div</i><i class="k">&gt;</i>
+    <i class="k">&lt;div</i> class=<i class="s">"line"</i><i class="k">&gt;</i><i class="k">&lt;div</i> id=<i class="s">"way"</i><i class="k">&gt;</i><i class="k">&lt;/div</i><i class="k">&gt;</i><i class="k">&lt;/div</i><i class="k">&gt;</i>
+    <i class="k">&lt;div</i> class=<i class="s">"row"</i><i class="k">&gt;</i><i class="k">&lt;span</i> id=<i class="s">"left"</i><i class="k">&gt;</i><i class="k">&lt;/span</i><i class="k">&gt;</i><i class="k">&lt;span</i> id=<i class="s">"people"</i><i class="k">&gt;</i><i class="k">&lt;/span</i><i class="k">&gt;</i><i class="k">&lt;/div</i><i class="k">&gt;</i>
+    <i class="k">&lt;div</i> class=<i class="s">"row"</i><i class="k">&gt;</i>
+      <i class="k">&lt;span</i> class=<i class="s">"lamp"</i> id=<i class="s">"signal"</i><i class="k">&gt;</i><i class="k">&lt;/span</i><i class="k">&gt;</i>
+      <i class="k">&lt;span</i> class=<i class="s">"lamp"</i> id=<i class="s">"doors"</i><i class="k">&gt;</i><i class="k">&lt;/span</i><i class="k">&gt;</i>
+    <i class="k">&lt;/div</i><i class="k">&gt;</i>
+  <i class="k">&lt;/div</i><i class="k">&gt;</i>
+<i class="k">&lt;/div</i><i class="k">&gt;</i>
+<i class="k">&lt;script</i> src=<i class="s">"hud.js"</i><i class="k">&gt;</i><i class="k">&lt;/script</i><i class="k">&gt;</i>
+</code></pre></div></details><details><summary>hud.js <small>js</small></summary><div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="k">const</i> $ = id =&gt; document.getElementById(id);
+<i class="k">const</i> say = (a, b) =&gt; ru ? a : b;
+<i class="k">const</i> MAX = 90;                                   <i class="c">// конец шкалы, км/ч</i>
+<i class="k">const</i> pen = $(<i class="s">'dial'</i>).getContext(<i class="s">'2d'</i>);
+<i class="k">let</i> shown = 0, target = 0, limit = null, start = null;
+
+$(<i class="s">'menu'</i>).textContent = say(<i class="s">'Меню'</i>, <i class="s">'Menu'</i>);
+$(<i class="s">'menu'</i>).addEventListener(<i class="s">'click'</i>, () =&gt; page.send(<i class="s">'menu'</i>));
+
+<i class="c">// угол стрелки: шкала идёт от 135 до 405 градусов</i>
+<i class="k">const</i> angle = v =&gt; (135 + 270 * Math.min(v, MAX) / MAX) * Math.PI / 180;
+
+<i class="k">function</i> dial() {
+  pen.clearRect(0, 0, 150, 150);
+  <i class="k">for</i> (<i class="k">let</i> v = 0; v &lt;= MAX; v += 10) {
+    <i class="k">const</i> a = angle(v), long = v % 30 === 0;
+    pen.strokeStyle = limit !== null &amp;&amp; v &gt; limit ? <i class="s">'#e53935'</i> : <i class="s">'#a4abb3'</i>;
+    pen.lineWidth = long ? 3 : 2;
+    pen.beginPath();
+    pen.moveTo(75 + Math.cos(a) * (long ? 54 : 60), 75 + Math.sin(a) * (long ? 54 : 60));
+    pen.lineTo(75 + Math.cos(a) * 68, 75 + Math.sin(a) * 68);
+    pen.stroke();
+  }
+  <i class="k">const</i> a = angle(shown);
+  pen.strokeStyle = <i class="s">'#e53935'</i>;
+  pen.lineWidth = 4;
+  pen.beginPath();
+  pen.moveTo(75 + Math.cos(a) * 26, 75 + Math.sin(a) * 26);
+  pen.lineTo(75 + Math.cos(a) * 56, 75 + Math.sin(a) * 56);
+  pen.stroke();
+  pen.fillStyle = limit !== null &amp;&amp; shown &gt; limit + 1 ? <i class="s">'#e53935'</i> : <i class="s">'#f1f3f5'</i>;
+  pen.textAlign = <i class="s">'center'</i>;
+  pen.font = <i class="s">'800 26px Montserrat'</i>;
+  pen.fillText(Math.round(shown), 75, 84);
+  pen.fillStyle = <i class="s">'#a4abb3'</i>;
+  pen.font = <i class="s">'600 12px Montserrat'</i>;
+  pen.fillText(say(<i class="s">'км/ч'</i>, <i class="s">'km/h'</i>), 75, 126);
+}
+
+<i class="k">function</i> frame() {
+  if (Math.abs(target - shown) &gt; 0.05) {
+    shown += (target - shown) * 0.2;              <i class="c">// стрелка идёт плавно</i>
+    dial();
+  }
+  requestAnimationFrame(frame);
+}
+
+<i class="k">function</i> lamp(id, text, kind) {
+  $(id).textContent = text;
+  $(id).className = <i class="s">'lamp '</i> + kind;
+}
+
+page.on(<i class="s">'state'</i>, s =&gt; {
+  $(<i class="s">'time'</i>).textContent = s.time;
+  $(<i class="s">'desk'</i>).hidden = !s.driving;
+  $(<i class="s">'train'</i>).textContent = s.name ?? <i class="s">''</i>;
+  target = s.speed;
+  lamp(<i class="s">'doors'</i>, s.doors ? say(<i class="s">'Двери открыты'</i>, <i class="s">'Doors open'</i>) : say(<i class="s">'Двери закрыты'</i>, <i class="s">'Doors closed'</i>), s.doors ? <i class="s">'warn'</i> : <i class="s">''</i>);
+});
+
+page.on(<i class="s">'ahead'</i>, a =&gt; {
+  if (limit !== (a.limit ?? null)) {
+    limit = a.limit ?? null;
+    dial();
+  }
+  $(<i class="s">'next'</i>).textContent = a.at ?? a.next ?? say(<i class="s">'Конечная'</i>, <i class="s">'The last one'</i>);
+  if (a.at || !a.distance) {
+    start = null;
+    $(<i class="s">'way'</i>).style.width = <i class="s">'100%'</i>;
+    $(<i class="s">'left'</i>).textContent = a.at ? say(<i class="s">'Стоянка'</i>, <i class="s">'At the platform'</i>) : <i class="s">''</i>;
+  } else {
+    start = Math.max(start ?? a.distance, a.distance);
+    $(<i class="s">'way'</i>).style.width = Math.round(100 * (1 - a.distance / start)) + <i class="s">'%'</i>;
+    $(<i class="s">'left'</i>).textContent = a.distance &gt; 1000 ? (a.distance / 1000).toFixed(1) + say(<i class="s">' км'</i>, <i class="s">' km'</i>) : a.distance + say(<i class="s">' м'</i>, <i class="s">' m'</i>);
+  }
+  $(<i class="s">'people'</i>).textContent = say(<i class="s">'Людей: '</i>, <i class="s">'People: '</i>) + (a.people ?? 0);
+  lamp(<i class="s">'signal'</i>, a.red ? say(<i class="s">'Красный'</i>, <i class="s">'Red'</i>) + (a.signal ? <i class="s">', '</i> + a.signal + say(<i class="s">' м'</i>, <i class="s">' m'</i>) : <i class="s">''</i>) : say(<i class="s">'Путь свободен'</i>, <i class="s">'All clear'</i>), a.red ? <i class="s">'bad'</i> : <i class="s">'good'</i>);
+});
+
+dial();
+requestAnimationFrame(frame);
+</code></pre></div></details><details><summary>style.css <small>css</small></summary><div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>:root { <i class="k">--panel</i>: rgba(18, 20, 24, .88); <i class="k">--text</i>: #f1f3f5; <i class="k">--dim</i>: #a4abb3; <i class="k">--accent</i>: #e53935; <i class="k">--good</i>: #66bb6a; <i class="k">--warn</i>: #ffb74d; }
+body { <i class="k">margin</i>: 0; <i class="k">font-family</i>: Montserrat; <i class="k">color</i>: var(--text); }
+button { <i class="k">border</i>: 0; <i class="k">border-radius</i>: 6px; <i class="k">background</i>: rgba(255, 255, 255, .1); <i class="k">color</i>: var(--text); <i class="k">font-weight</i>: 600; }
+<i class="k">button</i>:hover { <i class="k">background</i>: var(--accent); }
+
+#top { <i class="k">position</i>: absolute; <i class="k">right</i>: 16px; <i class="k">top</i>: 12px; <i class="k">display</i>: flex; <i class="k">align-items</i>: center; <i class="k">gap</i>: 12px;
+       <i class="k">padding</i>: 8px 8px 8px 16px; <i class="k">background</i>: var(--panel); <i class="k">border-radius</i>: 8px; }
+#time { <i class="k">font-size</i>: 20px; }
+#top button { <i class="k">padding</i>: 8px 14px; }
+
+#desk { <i class="k">position</i>: absolute; <i class="k">left</i>: 50%; <i class="k">bottom</i>: 20px; <i class="k">width</i>: 460px; <i class="k">transform</i>: translate(-50%, 0);
+        <i class="k">display</i>: flex; <i class="k">align-items</i>: center; <i class="k">gap</i>: 20px; <i class="k">box-sizing</i>: border-box; <i class="k">padding</i>: 12px 20px 12px 12px;
+        <i class="k">background</i>: var(--panel); <i class="k">border-radius</i>: 12px; }
+#desk[hidden] { <i class="k">display</i>: none; }
+#info { <i class="k">flex</i>: 1; }
+#next { <i class="k">font-size</i>: 22px; <i class="k">font-weight</i>: 700; <i class="k">margin</i>: 2px 0 8px; }
+small { <i class="k">color</i>: var(--dim); }
+.line { <i class="k">height</i>: 6px; <i class="k">border-radius</i>: 3px; <i class="k">background</i>: rgba(255, 255, 255, .14); <i class="k">overflow</i>: hidden; }
+#way { <i class="k">width</i>: 0; <i class="k">height</i>: 100%; <i class="k">background</i>: var(--accent); <i class="k">transition</i>: width .5s linear; }
+.row { <i class="k">display</i>: flex; <i class="k">justify-content</i>: space-between; <i class="k">margin-top</i>: 8px; <i class="k">gap</i>: 8px; }
+.lamp { <i class="k">flex</i>: 1; <i class="k">padding</i>: 4px 8px; <i class="k">border-radius</i>: 4px; <i class="k">text-align</i>: center; <i class="k">font-size</i>: 14px; <i class="k">font-weight</i>: 600;
+        <i class="k">background</i>: rgba(255, 255, 255, .08); <i class="k">color</i>: var(--dim); <i class="k">transition</i>: background .2s, color .2s; }
+.lamp.good { <i class="k">background</i>: var(--good); <i class="k">color</i>: #0c1a0d; }
+.lamp.bad { <i class="k">background</i>: var(--accent); <i class="k">color</i>: #fff; }
+.lamp.warn { <i class="k">background</i>: var(--warn); <i class="k">color</i>: #221500; }
+
+nav { <i class="k">position</i>: absolute; <i class="k">left</i>: 0; <i class="k">top</i>: 0; <i class="k">bottom</i>: 0; <i class="k">width</i>: 280px; <i class="k">padding</i>: 64px 16px 16px; <i class="k">box-sizing</i>: border-box;
+      <i class="k">background</i>: var(--panel); <i class="k">overflow</i>: auto; <i class="k">animation</i>: slide .2s ease-out; }
+nav h2 { <i class="k">margin</i>: 0 0 16px; <i class="k">font-size</i>: 26px; }
+nav h3 { <i class="k">margin</i>: 20px 0 8px; <i class="k">font-size</i>: 14px; <i class="k">color</i>: var(--dim); }
+nav button { <i class="k">display</i>: block; <i class="k">width</i>: 100%; <i class="k">margin-bottom</i>: 6px; <i class="k">padding</i>: 12px 14px; <i class="k">text-align</i>: left; <i class="k">font-size</i>: 16px; }
+nav button.here { <i class="k">color</i>: var(--accent); }
+<i class="k">@keyframes</i> slide { from { <i class="k">transform</i>: translate(-280px, 0); } to { <i class="k">transform</i>: translate(0, 0); } }
+
+<i class="k">@media</i> (<i class="k">max-width</i>: 760px) {
+  #desk { <i class="k">width</i>: 330px; <i class="k">padding</i>: 8px 12px 8px 8px; <i class="k">gap</i>: 10px; <i class="k">bottom</i>: 8px; }
+  #next { <i class="k">font-size</i>: 17px; }
+}
+</code></pre></div></details><details><summary>menu.html <small>html</small></summary><div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="k">&lt;link</i> rel=<i class="s">"stylesheet"</i> href=<i class="s">"style.css"</i><i class="k">&gt;</i>
+<i class="k">&lt;nav</i><i class="k">&gt;</i>
+  <i class="k">&lt;h2</i> id=<i class="s">"title"</i><i class="k">&gt;</i><i class="k">&lt;/h2</i><i class="k">&gt;</i>
+  <i class="k">&lt;div</i> id=<i class="s">"items"</i><i class="k">&gt;</i><i class="k">&lt;/div</i><i class="k">&gt;</i>
+  <i class="k">&lt;h3</i> id=<i class="s">"other"</i><i class="k">&gt;</i><i class="k">&lt;/h3</i><i class="k">&gt;</i>
+  <i class="k">&lt;div</i> id=<i class="s">"maps"</i><i class="k">&gt;</i><i class="k">&lt;/div</i><i class="k">&gt;</i>
+<i class="k">&lt;/nav</i><i class="k">&gt;</i>
 <i class="k">&lt;script</i><i class="k">&gt;</i>
-  <i class="k">const</i> $ = id =&gt; document.getElementById(id);
-  $(<i class="s">'unit'</i>).textContent = ru ? <i class="s">'км/ч'</i> : <i class="s">'km/h'</i>;
-  $(<i class="s">'doors'</i>).textContent = ru ? <i class="s">'Двери открыты'</i> : <i class="s">'Doors open'</i>;
-  $(<i class="s">'menu'</i>).textContent = ru ? <i class="s">'Меню'</i> : <i class="s">'Menu'</i>;
-  $(<i class="s">'menu'</i>).addEventListener(<i class="s">'click'</i>, () =&gt; page.send(<i class="s">'menu'</i>));
-  page.on(<i class="s">'state'</i>, s =&gt; {
-    $(<i class="s">'train'</i>).hidden = !s.inTrain;
-    $(<i class="s">'doors'</i>).hidden = !s.doors;
-    $(<i class="s">'speed'</i>).textContent = s.speed;
-    $(<i class="s">'name'</i>).textContent = s.name;
-    $(<i class="s">'time'</i>).textContent = s.time;
-  });
-<i class="k">&lt;/script</i><i class="k">&gt;</i>
-</code></pre></div></details><details><summary>menu.html <small>html</small></summary><div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="k">&lt;style</i><i class="k">&gt;</i>
-  body { margin: 0; font-family: Montserrat; color: #f0f0f0; }
-  nav { position: absolute; left: 0; top: 0; bottom: 0; width: 240px; padding: 70px 16px 16px;
-        box-sizing: border-box; background: rgba(20, 22, 26, .92); }
-  h2 { margin: 0 0 14px; font-weight: 800; }
-  button { display: block; width: 100%; margin-bottom: 8px; padding: 12px; text-align: left;
-           background: #2c3138; color: #f0f0f0; border: 0; border-radius: 4px; font-size: 16px; }
-  button:hover { background: #c8102e; }
-<i class="k">&lt;/style</i><i class="k">&gt;</i>
-<i class="k">&lt;nav</i><i class="k">&gt;</i><i class="k">&lt;h2</i> id=<i class="s">"title"</i><i class="k">&gt;</i><i class="k">&lt;/h2</i><i class="k">&gt;</i><i class="k">&lt;/nav</i><i class="k">&gt;</i>
-<i class="k">&lt;script</i><i class="k">&gt;</i>
-  <i class="k">const</i> items = ru
-    ? { spawn: <i class="s">'Новый состав'</i>, teleport: <i class="s">'Телепорт'</i>, settings: <i class="s">'Настройки'</i>, maps: <i class="s">'Карты'</i>, close: <i class="s">'Закрыть'</i> }
-    : { spawn: <i class="s">'New train'</i>, teleport: <i class="s">'Teleport'</i>, settings: <i class="s">'Settings'</i>, maps: <i class="s">'Maps'</i>, close: <i class="s">'Close'</i> };
-  document.getElementById(<i class="s">'title'</i>).textContent = ru ? <i class="s">'Меню'</i> : <i class="s">'Menu'</i>;
-  <i class="k">for</i> (<i class="k">const</i> [id, text] <i class="k">of</i> Object.entries(items)) {
+  <i class="k">const</i> items = {
+    spawn: ru ? <i class="s">'Новый состав'</i> : <i class="s">'New train'</i>,
+    teleport: ru ? <i class="s">'Телепорт'</i> : <i class="s">'Teleport'</i>,
+    settings: ru ? <i class="s">'Настройки'</i> : <i class="s">'Settings'</i>,
+    keys: ru ? <i class="s">'Клавиши'</i> : <i class="s">'Keys'</i>,
+    close: ru ? <i class="s">'Закрыть'</i> : <i class="s">'Close'</i>,
+  };
+  <i class="k">function</i> add(where, text, click, here) {
     <i class="k">const</i> b = document.createElement(<i class="s">'button'</i>);
     b.textContent = text;
-    b.addEventListener(<i class="s">'click'</i>, () =&gt; page.send(id));
-    document.querySelector(<i class="s">'nav'</i>).append(b);
+    b.classList.toggle(<i class="s">'here'</i>, Boolean(here));
+    b.addEventListener(<i class="s">'click'</i>, click);
+    document.getElementById(where).append(b);
   }
+  document.getElementById(<i class="s">'title'</i>).textContent = ru ? <i class="s">'Меню'</i> : <i class="s">'Menu'</i>;
+  document.getElementById(<i class="s">'other'</i>).textContent = ru ? <i class="s">'Карты'</i> : <i class="s">'Maps'</i>;
+  <i class="k">for</i> (<i class="k">const</i> [id, text] <i class="k">of</i> Object.entries(items)) add(<i class="s">'items'</i>, text, () =&gt; page.send(id));
+  <i class="k">for</i> (<i class="k">const</i> m <i class="k">of</i> maps()) add(<i class="s">'maps'</i>, m.title, () =&gt; page.send(<i class="s">'map'</i>, m.id), m.here);
 <i class="k">&lt;/script</i><i class="k">&gt;</i>
 </code></pre></div></details><details><summary>loading.html <small>html</small></summary><div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="k">&lt;style</i><i class="k">&gt;</i>
-  body { margin: 0; background: #14181d; color: #e8eaed; font-family: Montserrat; }
-  .line { position: absolute; left: 10%; right: 10%; bottom: 80px; height: 6px; background: #2b323b; }
-  #done { width: 0; height: 100%; background: #c8102e; transition: width .3s; }
-  h1 { position: absolute; left: 10%; bottom: 100px; font-weight: 800; }
+  body { margin: 0; background: linear-gradient(160deg, #1b1f26, #0c0e11); color: #f1f3f5; font-family: Montserrat; }
+  main { position: absolute; left: 8%; right: 8%; bottom: 72px; }
+  small { color: #a4abb3; font-size: 16px; }
+  h1 { margin: 4px 0 24px; font-size: 44px; font-weight: 800; }
+  /* линия метро: станции загораются по мере загрузки */
+  #line { position: relative; height: 24px; }
+  #rail, #done { position: absolute; left: 0; top: 9px; height: 6px; border-radius: 3px; }
+  #rail { width: 100%; background: #2c323a; }
+  #done { width: 0; background: #e53935; transition: width .4s; }
+  .stop { position: absolute; top: 2px; width: 20px; height: 20px; margin-left: -10px; box-sizing: border-box;
+          border-radius: 50%; border: 4px solid #2c323a; background: #0c0e11; transition: border-color .3s; }
+  .stop.on { border-color: #e53935; }
+  #percent { position: absolute; right: 0; bottom: 44px; font-size: 30px; font-weight: 700; }
 <i class="k">&lt;/style</i><i class="k">&gt;</i>
-<i class="k">&lt;h1</i> id=<i class="s">"name"</i><i class="k">&gt;</i><i class="k">&lt;/h1</i><i class="k">&gt;</i>
-<i class="k">&lt;div</i> class=<i class="s">"line"</i><i class="k">&gt;</i><i class="k">&lt;div</i> id=<i class="s">"done"</i><i class="k">&gt;</i><i class="k">&lt;/div</i><i class="k">&gt;</i><i class="k">&lt;/div</i><i class="k">&gt;</i>
+<i class="k">&lt;main</i><i class="k">&gt;</i>
+  <i class="k">&lt;small</i> id=<i class="s">"hint"</i><i class="k">&gt;</i><i class="k">&lt;/small</i><i class="k">&gt;</i>
+  <i class="k">&lt;h1</i> id=<i class="s">"name"</i><i class="k">&gt;</i><i class="k">&lt;/h1</i><i class="k">&gt;</i>
+  <i class="k">&lt;div</i> id=<i class="s">"percent"</i><i class="k">&gt;</i>0%<i class="k">&lt;/div</i><i class="k">&gt;</i>
+  <i class="k">&lt;div</i> id=<i class="s">"line"</i><i class="k">&gt;</i><i class="k">&lt;div</i> id=<i class="s">"rail"</i><i class="k">&gt;</i><i class="k">&lt;/div</i><i class="k">&gt;</i><i class="k">&lt;div</i> id=<i class="s">"done"</i><i class="k">&gt;</i><i class="k">&lt;/div</i><i class="k">&gt;</i><i class="k">&lt;/div</i><i class="k">&gt;</i>
+<i class="k">&lt;/main</i><i class="k">&gt;</i>
 <i class="k">&lt;script</i><i class="k">&gt;</i>
-  document.getElementById(<i class="s">'name'</i>).textContent = map;      <i class="c">// название карты</i>
-  page.on(<i class="s">'progress'</i>, p =&gt; document.getElementById(<i class="s">'done'</i>).style.width = p + <i class="s">'%'</i>);
+  <i class="k">const</i> STOPS = 8, line = document.getElementById(<i class="s">'line'</i>), stops = [];
+  document.getElementById(<i class="s">'name'</i>).textContent = map;
+  document.getElementById(<i class="s">'hint'</i>).textContent = <i class="s">'Metrostroi'</i>;
+  <i class="k">for</i> (<i class="k">let</i> i = 0; i &lt; STOPS; i++) {
+    <i class="k">const</i> s = document.createElement(<i class="s">'div'</i>);
+    s.className = <i class="s">'stop'</i>;
+    s.style.left = 100 * i / (STOPS - 1) + <i class="s">'%'</i>;
+    line.append(s);
+    stops.push(s);
+  }
+  page.on(<i class="s">'progress'</i>, p =&gt; {
+    document.getElementById(<i class="s">'done'</i>).style.width = p + <i class="s">'%'</i>;
+    document.getElementById(<i class="s">'percent'</i>).textContent = p + <i class="s">'%'</i>;
+    stops.forEach((s, i) =&gt; s.classList.toggle(<i class="s">'on'</i>, p &gt;= 100 * i / (STOPS - 1)));
+  });
 <i class="k">&lt;/script</i><i class="k">&gt;</i>
+</code></pre></div></details></article>
+<article id="example-driver-career"><h3><span lang="ru">Карьера машиниста</span><span lang="en">Career of a driver</span></h3><p><span lang="ru">Опыт за станции и километры, штраф за красный, пять званий, рекорды и страница с вкладками. Длинные составы открываются со званием. Всё сохраняется. Кнопка «Карьера», клавиша L, команда !rank.</span><span lang="en">Experience for stations and kilometres, a fine for a red signal, five ranks, records and a page with tabs. Longer trains open with the rank. Everything is saved. The button Career, the key L, the command !rank.</span></p><details><summary>server <small>server</small></summary><div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="c">-- Карьера машиниста: опыт за станции и километры, звания, рекорды.</i>
+<i class="c">-- Всё хранится в data и переживает перезапуск сервера</i>
+<i class="k">local</i> ranks = require(<i class="s">"ranks"</i>)
+<i class="k">local</i> people = data.get(<i class="s">"people"</i>, {})      <i class="c">-- [номер игрока] = { name, xp, stations, km, reds, seconds }</i>
+
+<i class="k">local</i> <i class="k">function</i> card(player)
+    <i class="k">local</i> id = tostring(player.id)
+    <i class="k">local</i> c = people[id]
+    <i class="k">if</i> <i class="k">not</i> c <i class="k">then</i>
+        c = { xp = <i class="n">0</i>, stations = <i class="n">0</i>, km = <i class="n">0</i>, reds = <i class="n">0</i>, seconds = <i class="n">0</i> }
+        people[id] = c
+    <i class="k">end</i>
+    c.name = player.name
+    <i class="k">return</i> c
+<i class="k">end</i>
+<i class="k">local</i> <i class="k">function</i> rankOf(xp)
+    <i class="k">local</i> best = <i class="n">1</i>
+    <i class="k">for</i> i, r <i class="k">in</i> ranks <i class="k">do</i>
+        <i class="k">if</i> xp &gt;= r.need <i class="k">then</i>
+            best = i
+        <i class="k">end</i>
+    <i class="k">end</i>
+    <i class="k">return</i> best
+<i class="k">end</i>
+<i class="k">local</i> <i class="k">function</i> add(player, xp)
+    <i class="k">local</i> c = card(player)
+    <i class="k">local</i> before = rankOf(c.xp)
+    c.xp = math.max(<i class="n">0</i>, c.xp + xp)
+    <i class="k">local</i> now = rankOf(c.xp)
+    <i class="k">if</i> now &gt; before <i class="k">then</i>
+        chat.announce(player.name .. <i class="s">": "</i> .. ranks[now].name)
+        net.send(player, <i class="s">"rank"</i>, now)
+    <i class="k">end</i>
+<i class="k">end</i>
+
+<i class="c">-- опыт</i>
+trains.arrived:connect(<i class="k">function</i>(train, station)
+    <i class="k">local</i> p = train.driver
+    <i class="k">if</i> p <i class="k">and</i> p.vars.last ~= station.id <i class="k">then</i>     <i class="c">-- дважды за одну станцию не платим</i>
+        p.vars.last = station.id
+        card(p).stations += <i class="n">1</i>
+        add(p, <i class="n">25</i>)
+    <i class="k">end</i>
+<i class="k">end</i>)
+trains.signalPassed:connect(<i class="k">function</i>(train, signal, red)
+    <i class="k">if</i> red <i class="k">and</i> train.driver <i class="k">then</i>
+        card(train.driver).reds += <i class="n">1</i>
+        add(train.driver, -<i class="n">100</i>)
+        train.driver:tell(<i class="s">"Проезд красного: минус 100 опыта"</i>)
+    <i class="k">end</i>
+<i class="k">end</i>)
+timer.Create(<i class="s">"way"</i>, <i class="n">1</i>, <i class="n">0</i>, <i class="k">function</i>()
+    <i class="k">for</i> _, p <i class="k">in</i> players.list() <i class="k">do</i>
+        <i class="k">local</i> t = p.driving
+        <i class="k">if</i> t <i class="k">and</i> t.speed &gt; <i class="n">3</i> <i class="k">then</i>
+            <i class="k">local</i> c = card(p)
+            c.km += t.speed / <i class="n">3600</i>
+            c.seconds += <i class="n">1</i>
+            p.vars.way = (p.vars.way <i class="k">or</i> <i class="n">0</i>) + t.speed / <i class="n">3600</i>
+            <i class="k">if</i> p.vars.way &gt;= <i class="n">1</i> <i class="k">then</i>             <i class="c">-- целый километр</i>
+                p.vars.way -= <i class="n">1</i>
+                add(p, <i class="n">10</i>)
+            <i class="k">end</i>
+        <i class="k">end</i>
+    <i class="k">end</i>
+<i class="k">end</i>)
+timer.Create(<i class="s">"save"</i>, <i class="n">30</i>, <i class="n">0</i>, <i class="k">function</i>() data.set(<i class="s">"people"</i>, people) <i class="k">end</i>)
+hook.Add(<i class="s">"ShutDown"</i>, <i class="s">"save"</i>, <i class="k">function</i>() data.set(<i class="s">"people"</i>, people) <i class="k">end</i>)
+
+<i class="c">-- длинные составы только тем, кто дорос</i>
+hook.Add(<i class="s">"CanSpawnTrain"</i>, <i class="s">"rank"</i>, <i class="k">function</i>(player, kind, cars)
+    <i class="k">local</i> r = ranks[rankOf(card(player).xp)]
+    <i class="k">if</i> cars &gt; r.cars <i class="k">and</i> <i class="k">not</i> player.isOwner <i class="k">then</i>
+        player:tell(r.name .. <i class="s">": не больше "</i> .. r.cars .. <i class="s">" вагонов"</i>)
+        <i class="k">return</i> <i class="k">false</i>
+    <i class="k">end</i>
+<i class="k">end</i>)
+
+<i class="c">-- страница</i>
+net.handle(<i class="s">"profile"</i>, <i class="k">function</i>(player)
+    <i class="k">local</i> top = {}
+    <i class="k">for</i> _, c <i class="k">in</i> people <i class="k">do</i>
+        table.insert(top, { name = c.name, xp = c.xp, rank = rankOf(c.xp), stations = c.stations, km = c.km })
+    <i class="k">end</i>
+    table.sort(top, <i class="k">function</i>(a, b) <i class="k">return</i> a.xp &gt; b.xp <i class="k">end</i>)
+    <i class="k">return</i> { me = card(player), rank = rankOf(card(player).xp), ranks = ranks, top = table.move(top, <i class="n">1</i>, <i class="n">10</i>, <i class="n">1</i>, {}) }
+<i class="k">end</i>)
+chat.command(<i class="s">"rank"</i>, <i class="k">function</i>(player)
+    <i class="k">local</i> c = card(player)
+    player:tell(ranks[rankOf(c.xp)].name .. <i class="s">", "</i> .. c.xp)
+<i class="k">end</i>, <i class="s">"звание и опыт"</i>)
+</code></pre></div></details><details><summary>ranks <small>module</small></summary><div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="c">-- Звания: сколько опыта нужно и что даёт. Меняйте под свой сервер</i>
+<i class="k">return</i> {
+    { need = <i class="n">0</i>,    name = <i class="s">"Стажёр"</i>,           en = <i class="s">"Trainee"</i>,       cars = <i class="n">3</i> },
+    { need = <i class="n">300</i>,  name = <i class="s">"Помощник"</i>,         en = <i class="s">"Assistant"</i>,     cars = <i class="n">4</i> },
+    { need = <i class="n">1000</i>, name = <i class="s">"Машинист"</i>,         en = <i class="s">"Driver"</i>,        cars = <i class="n">6</i> },
+    { need = <i class="n">3000</i>, name = <i class="s">"Машинист 1 класса"</i>, en = <i class="s">"Driver, 1st class"</i>, cars = <i class="n">8</i> },
+    { need = <i class="n">8000</i>, name = <i class="s">"Наставник"</i>,        en = <i class="s">"Mentor"</i>,        cars = <i class="n">12</i> },
+}
+</code></pre></div></details><details><summary>client <small>client</small></summary><div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="c">-- Клиент: кнопка, страница и поздравление с новым званием</i>
+<i class="k">local</i> ru = screen.language == <i class="s">"ru"</i>
+<i class="k">local</i> page = gui.html({ file = <i class="s">"career.html"</i>, title = ru <i class="k">and</i> <i class="s">"Карьера"</i> <i class="k">or</i> <i class="s">"Career"</i>, size = Vector2.new(<i class="n">520</i>, <i class="n">440</i>), expose = { ru = ru } })
+page:close()
+<i class="k">local</i> <i class="k">function</i> toggle()
+    page:toggle()
+    <i class="k">if</i> page.visible <i class="k">then</i>
+        page:send(<i class="s">"show"</i>, net.request(<i class="s">"profile"</i>))
+    <i class="k">end</i>
+<i class="k">end</i>
+gui.screen():button({ text = ru <i class="k">and</i> <i class="s">"Карьера"</i> <i class="k">or</i> <i class="s">"Career"</i>, size = { <i class="n">96</i>, <i class="n">28</i> }, position = UDim2.new(<i class="n">1</i>, -<i class="n">4</i>, <i class="n">0.5</i>, <i class="n">80</i>), anchor = Vector2.new(<i class="n">1</i>, <i class="n">0</i>), clicked = toggle })
+input:bind(<i class="s">"L"</i>, toggle)
+
+net.on(<i class="s">"rank"</i>, <i class="k">function</i>()
+    page:open()
+    page:send(<i class="s">"show"</i>, net.request(<i class="s">"profile"</i>), <i class="k">true</i>)
+<i class="k">end</i>)
+</code></pre></div></details><details><summary>career.html <small>html</small></summary><div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="k">&lt;link</i> rel=<i class="s">"stylesheet"</i> href=<i class="s">"career.css"</i><i class="k">&gt;</i>
+<i class="k">&lt;header</i><i class="k">&gt;</i>
+  <i class="k">&lt;div</i> id=<i class="s">"badge"</i><i class="k">&gt;</i><i class="k">&lt;/div</i><i class="k">&gt;</i>
+  <i class="k">&lt;div</i> class=<i class="s">"who"</i><i class="k">&gt;</i>
+    <i class="k">&lt;h1</i> id=<i class="s">"rank"</i><i class="k">&gt;</i><i class="k">&lt;/h1</i><i class="k">&gt;</i>
+    <i class="k">&lt;div</i> class=<i class="s">"bar"</i><i class="k">&gt;</i><i class="k">&lt;div</i> id=<i class="s">"done"</i><i class="k">&gt;</i><i class="k">&lt;/div</i><i class="k">&gt;</i><i class="k">&lt;/div</i><i class="k">&gt;</i>
+    <i class="k">&lt;small</i> id=<i class="s">"next"</i><i class="k">&gt;</i><i class="k">&lt;/small</i><i class="k">&gt;</i>
+  <i class="k">&lt;/div</i><i class="k">&gt;</i>
+<i class="k">&lt;/header</i><i class="k">&gt;</i>
+<i class="k">&lt;nav</i> id=<i class="s">"tabs"</i><i class="k">&gt;</i><i class="k">&lt;/nav</i><i class="k">&gt;</i>
+<i class="k">&lt;main</i> id=<i class="s">"body"</i><i class="k">&gt;</i><i class="k">&lt;/main</i><i class="k">&gt;</i>
+<i class="k">&lt;script</i> src=<i class="s">"career.js"</i><i class="k">&gt;</i><i class="k">&lt;/script</i><i class="k">&gt;</i>
+</code></pre></div></details><details><summary>career.css <small>css</small></summary><div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>:root { <i class="k">--accent</i>: #1565c0; <i class="k">--line</i>: rgba(0, 0, 0, .14); }
+body { <i class="k">margin</i>: 0; <i class="k">font-family</i>: Montserrat; <i class="k">background</i>: #f7f8fa; <i class="k">color</i>: #1d2126; }
+header { <i class="k">display</i>: flex; <i class="k">align-items</i>: center; <i class="k">gap</i>: 16px; <i class="k">padding</i>: 16px 20px; <i class="k">background</i>: linear-gradient(120deg, #0d47a1, #1e88e5); <i class="k">color</i>: #fff; }
+#badge { <i class="k">width</i>: 56px; <i class="k">height</i>: 56px; <i class="k">line-height</i>: 56px; <i class="k">border-radius</i>: 50%; <i class="k">text-align</i>: center; <i class="k">font-size</i>: 26px; <i class="k">font-weight</i>: 800; <i class="k">color</i>: #0d47a1; <i class="k">background</i>: #fff; }
+.who { <i class="k">flex</i>: 1; }
+h1 { <i class="k">margin</i>: 0 0 6px; <i class="k">font-size</i>: 22px; <i class="k">font-weight</i>: 700; }
+.bar { <i class="k">height</i>: 8px; <i class="k">border-radius</i>: 4px; <i class="k">background</i>: rgba(255, 255, 255, .3); <i class="k">overflow</i>: hidden; }
+#done { <i class="k">width</i>: 0; <i class="k">height</i>: 100%; <i class="k">background</i>: #ffca28; <i class="k">transition</i>: width .8s ease-out; }
+header small { <i class="k">display</i>: block; <i class="k">margin-top</i>: 4px; <i class="k">color</i>: #dbe9fb; }
+nav { <i class="k">display</i>: flex; <i class="k">background</i>: #fff; <i class="k">border-bottom</i>: 1px solid var(--line); }
+nav button { <i class="k">flex</i>: 1; <i class="k">padding</i>: 12px 0; <i class="k">border</i>: 0; <i class="k">border-bottom</i>: 3px solid transparent; <i class="k">background</i>: none; <i class="k">font-weight</i>: 600; <i class="k">color</i>: #5f6872; }
+nav button.on { <i class="k">color</i>: var(--accent); <i class="k">border-bottom-color</i>: var(--accent); }
+main { <i class="k">padding</i>: 16px 20px; }
+.cards { <i class="k">display</i>: grid; <i class="k">grid-template-columns</i>: 1fr 1fr; <i class="k">gap</i>: 12px; }
+.card { <i class="k">padding</i>: 12px 16px; <i class="k">background</i>: #fff; <i class="k">border</i>: 1px solid var(--line); <i class="k">border-radius</i>: 8px; }
+.card b { <i class="k">display</i>: block; <i class="k">font-size</i>: 26px; }
+.card small, td small { <i class="k">color</i>: #5f6872; }
+table { <i class="k">width</i>: 100%; <i class="k">border-collapse</i>: collapse; <i class="k">background</i>: #fff; }
+td { <i class="k">padding</i>: 9px 10px; <i class="k">border-bottom</i>: 1px solid var(--line); }
+td.n { <i class="k">text-align</i>: right; <i class="k">font-weight</i>: 700; }
+tr.me td { <i class="k">background</i>: #e3f0fd; }
+.new { <i class="k">animation</i>: pop .5s ease-out 2; }
+<i class="k">@keyframes</i> pop { 0% { <i class="k">transform</i>: scale(1); } 50% { <i class="k">transform</i>: scale(1.25); } 100% { <i class="k">transform</i>: scale(1); } }
+</code></pre></div></details><details><summary>career.js <small>js</small></summary><div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="k">const</i> $ = id =&gt; document.getElementById(id);
+<i class="k">const</i> say = (a, b) =&gt; ru ? a : b;
+<i class="k">const</i> title = r =&gt; ru ? r.name : r.en;
+<i class="k">let</i> data = null, tab = <i class="s">'me'</i>;
+
+<i class="k">const</i> TABS = { me: say(<i class="s">'Обо мне'</i>, <i class="s">'About me'</i>), ranks: say(<i class="s">'Звания'</i>, <i class="s">'Ranks'</i>), top: say(<i class="s">'Рекорды'</i>, <i class="s">'Records'</i>) };
+<i class="k">for</i> (<i class="k">const</i> [id, text] <i class="k">of</i> Object.entries(TABS)) {
+  <i class="k">const</i> b = document.createElement(<i class="s">'button'</i>);
+  b.textContent = text;
+  b.dataset.id = id;
+  b.addEventListener(<i class="s">'click'</i>, () =&gt; { tab = id; draw(); });
+  $(<i class="s">'tabs'</i>).append(b);
+}
+
+<i class="c">// строит элемент: el('td', { class: 'n' }, 'текст', другойЭлемент)</i>
+<i class="k">function</i> el(tag, attrs = {}, ...kids) {
+  <i class="k">const</i> e = document.createElement(tag);
+  <i class="k">for</i> (<i class="k">const</i> [k, v] <i class="k">of</i> Object.entries(attrs)) e.setAttribute(k, v);
+  e.append(...kids.map(k =&gt; typeof k === <i class="s">'object'</i> ? k : String(k)));
+  <i class="k">return</i> e;
+}
+<i class="k">const</i> card = (value, text) =&gt; el(<i class="s">'div'</i>, { class: <i class="s">'card'</i> }, el(<i class="s">'b'</i>, {}, value), el(<i class="s">'small'</i>, {}, text));
+
+<i class="k">const</i> VIEW = {
+  me({ me }) {
+    <i class="k">const</i> hours = Math.floor(me.seconds / 3600), minutes = Math.floor(me.seconds % 3600 / 60);
+    <i class="k">return</i> el(<i class="s">'div'</i>, { class: <i class="s">'cards'</i> },
+      card(me.stations, say(<i class="s">'станций'</i>, <i class="s">'stations'</i>)),
+      card(me.km.toFixed(1), say(<i class="s">'километров'</i>, <i class="s">'kilometres'</i>)),
+      card(`${hours}:${String(minutes).padStart(2, <i class="s">'0'</i>)}`, say(<i class="s">'время в пути'</i>, <i class="s">'time on the way'</i>)),
+      card(me.reds, say(<i class="s">'проездов красного'</i>, <i class="s">'red signals passed'</i>)));
+  },
+  ranks({ ranks, rank }) {
+    <i class="k">return</i> el(<i class="s">'table'</i>, {}, ...ranks.map((r, i) =&gt; el(<i class="s">'tr'</i>, { class: i + 1 === rank ? <i class="s">'me'</i> : <i class="s">''</i> },
+      el(<i class="s">'td'</i>, {}, title(r)), el(<i class="s">'td'</i>, {}, el(<i class="s">'small'</i>, {}, say(<i class="s">'вагонов до '</i>, <i class="s">'cars up to '</i>) + r.cars)), el(<i class="s">'td'</i>, { class: <i class="s">'n'</i> }, r.need))));
+  },
+  top({ top, me, ranks }) {
+    <i class="k">return</i> el(<i class="s">'table'</i>, {}, ...top.map((p, i) =&gt; el(<i class="s">'tr'</i>, { class: p.name === me.name ? <i class="s">'me'</i> : <i class="s">''</i> },
+      el(<i class="s">'td'</i>, {}, i + 1), el(<i class="s">'td'</i>, {}, p.name), el(<i class="s">'td'</i>, {}, el(<i class="s">'small'</i>, {}, title(ranks[p.rank - 1]))), el(<i class="s">'td'</i>, { class: <i class="s">'n'</i> }, p.xp))));
+  },
+};
+
+<i class="k">function</i> draw() {
+  <i class="k">for</i> (<i class="k">const</i> b <i class="k">of</i> $(<i class="s">'tabs'</i>).children) b.classList.toggle(<i class="s">'on'</i>, b.dataset.id === tab);
+  if (data) $(<i class="s">'body'</i>).replaceChildren(VIEW[tab](data));
+}
+
+page.on(<i class="s">'show'</i>, (d, fresh) =&gt; {
+  if (!d) <i class="k">return</i>;
+  data = d;
+  <i class="k">const</i> now = d.ranks[d.rank - 1], next = d.ranks[d.rank];
+  $(<i class="s">'badge'</i>).textContent = d.rank;
+  $(<i class="s">'badge'</i>).classList.toggle(<i class="s">'new'</i>, Boolean(fresh));
+  $(<i class="s">'rank'</i>).textContent = title(now);
+  $(<i class="s">'done'</i>).style.width = (next ? 100 * (d.me.xp - now.need) / (next.need - now.need) : 100) + <i class="s">'%'</i>;
+  $(<i class="s">'next'</i>).textContent = next ? `${say(<i class="s">'Опыт'</i>, <i class="s">'Experience'</i>)}: ${d.me.xp} / ${next.need}` : `${say(<i class="s">'Опыт'</i>, <i class="s">'Experience'</i>)}: ${d.me.xp}`;
+  draw();
+});
+draw();
+</code></pre></div></details></article>
+<article id="example-live-line-map"><h3><span lang="ru">Живая схема линии</span><span lang="en">Live map of the line</span></h3><p><span lang="ru">Схема вашей карты с поездами, которые едут по ней в настоящем времени. Нажатие на станцию переносит туда, на поезд показывает машиниста. Подходит любой карте. Клавиша M.</span><span lang="en">A map of your line with the trains moving along it in real time. Press a station to go there, a train to see its driver. Fits any map. The key M.</span></p><details><summary>server <small>server</small></summary><div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="c">-- Живая схема: где стоят и едут поезда. Подходит любой карте</i>
+<i class="k">local</i> watching = {}
+
+<i class="k">local</i> <i class="k">function</i> report()
+    <i class="k">local</i> list = {}
+    <i class="k">for</i> _, t <i class="k">in</i> trains.list() <i class="k">do</i>
+        <i class="k">local</i> station, distance = t:nextStation()
+        <i class="k">if</i> t.station <i class="k">or</i> station <i class="k">then</i>
+            table.insert(list, {
+                id = t.id, name = t.name, driver = t.driver <i class="k">and</i> t.driver.name, speed = math.floor(t.speed),
+                at = t.station <i class="k">and</i> t.station.id, next = station <i class="k">and</i> station.id, distance = distance,
+            })
+        <i class="k">end</i>
+    <i class="k">end</i>
+    <i class="k">return</i> list
+<i class="k">end</i>
+
+net.handle(<i class="s">"line"</i>, <i class="k">function</i>()
+    <i class="k">local</i> list = {}
+    <i class="k">for</i> _, s <i class="k">in</i> stations.line() <i class="k">do</i>
+        table.insert(list, { id = s.id, name = s.name, en = s.nameEn, waiting = s.waiting })
+    <i class="k">end</i>
+    <i class="k">return</i> list
+<i class="k">end</i>)
+net.on(<i class="s">"watch"</i>, <i class="k">function</i>(player, on) watching[player.id] = on <i class="k">and</i> player <i class="k">or</i> <i class="k">nil</i> <i class="k">end</i>)
+players.left:connect(<i class="k">function</i>(player) watching[player.id] = <i class="k">nil</i> <i class="k">end</i>)
+
+net.handle(<i class="s">"go"</i>, <i class="k">function</i>(player, id)
+    <i class="k">local</i> s = stations.get(id)
+    <i class="k">if</i> <i class="k">not</i> s <i class="k">or</i> player.driving <i class="k">then</i>
+        <i class="k">return</i> <i class="k">false</i>
+    <i class="k">end</i>
+    player:teleport(s)
+    <i class="k">return</i> <i class="k">true</i>
+<i class="k">end</i>)
+
+timer.Create(<i class="s">"map"</i>, <i class="n">1</i>, <i class="n">0</i>, <i class="k">function</i>()
+    <i class="k">if</i> next(watching) <i class="k">then</i>
+        <i class="k">local</i> list = report()
+        <i class="k">for</i> _, player <i class="k">in</i> watching <i class="k">do</i>
+            net.send(player, <i class="s">"trains"</i>, list)
+        <i class="k">end</i>
+    <i class="k">end</i>
+<i class="k">end</i>)
+</code></pre></div></details><details><summary>client <small>client</small></summary><div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="k">local</i> ru = screen.language == <i class="s">"ru"</i>
+<i class="k">local</i> page = gui.html({
+    file = <i class="s">"map.html"</i>, title = ru <i class="k">and</i> <i class="s">"Схема линии"</i> <i class="k">or</i> <i class="s">"The line"</i>, size = Vector2.new(<i class="n">420</i>, <i class="n">460</i>),
+    expose = { ru = ru },
+    closed = <i class="k">function</i>() net.send(<i class="s">"watch"</i>, <i class="k">false</i>) <i class="k">end</i>,
+})
+page:close()
+<i class="k">local</i> <i class="k">function</i> toggle()
+    page:toggle()
+    net.send(<i class="s">"watch"</i>, page.visible)
+<i class="k">end</i>
+gui.screen():button({ text = ru <i class="k">and</i> <i class="s">"Схема"</i> <i class="k">or</i> <i class="s">"Map"</i>, size = { <i class="n">96</i>, <i class="n">28</i> }, position = UDim2.new(<i class="n">1</i>, -<i class="n">4</i>, <i class="n">0.5</i>, <i class="n">112</i>), anchor = Vector2.new(<i class="n">1</i>, <i class="n">0</i>), clicked = toggle })
+input:bind(<i class="s">"M"</i>, toggle)
+</code></pre></div></details><details><summary>map.html <small>html</small></summary><div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="k">&lt;style</i><i class="k">&gt;</i>
+  :root { --line: #e53935; }
+  body { margin: 0; font-family: Montserrat; background: #fff; color: #1d2126; }
+  #line { position: relative; margin: 20px 16px 20px 74px; }
+  #rail { position: absolute; left: 7px; width: 6px; border-radius: 3px; background: var(--line); }
+  .station { position: absolute; left: 0; right: 0; height: 32px; display: flex; align-items: center; gap: 14px; cursor: pointer; border-radius: 4px; }
+  .station:hover { background: #f1f3f5; }
+  .station i { width: 20px; height: 20px; box-sizing: border-box; border: 5px solid var(--line); border-radius: 50%; background: #fff; }
+  .station b { font-weight: 600; }
+  .station small { margin-left: auto; padding-right: 8px; color: #6b747e; }
+  .train { position: absolute; left: -58px; width: 50px; height: 22px; line-height: 22px; border-radius: 4px; text-align: center;
+           font-size: 13px; font-weight: 700; color: #fff; background: #1565c0; transition: top 1s linear; }
+  .train.driven { background: #2e7d32; }
+  #tip { position: sticky; bottom: 0; margin: 0; padding: 10px 16px; border-top: 1px solid #dfe3e8; background: #fff; color: #6b747e; min-height: 20px; }
+<i class="k">&lt;/style</i><i class="k">&gt;</i>
+<i class="k">&lt;div</i> id=<i class="s">"line"</i><i class="k">&gt;</i><i class="k">&lt;div</i> id=<i class="s">"rail"</i><i class="k">&gt;</i><i class="k">&lt;/div</i><i class="k">&gt;</i><i class="k">&lt;/div</i><i class="k">&gt;</i>
+<i class="k">&lt;p</i> id=<i class="s">"tip"</i><i class="k">&gt;</i><i class="k">&lt;/p</i><i class="k">&gt;</i>
+<i class="k">&lt;script</i> type=<i class="s">"module"</i><i class="k">&gt;</i>
+  <i class="k">const</i> STEP = 44, box = document.getElementById(<i class="s">'line'</i>), tip = document.getElementById(<i class="s">'tip'</i>);
+  <i class="k">const</i> say = (a, b) =&gt; ru ? a : b;
+  <i class="k">const</i> place = new Map(), marks = new Map();
+  tip.textContent = say(<i class="s">'Нажмите на станцию, чтобы попасть на неё.'</i>, <i class="s">'Press a station to go there.'</i>);
+
+  <i class="k">const</i> line = <i class="k">await</i> net.request(<i class="s">'line'</i>) ?? [];
+  box.style.height = (line.length - 1) * STEP + 32 + <i class="s">'px'</i>;
+  <i class="k">const</i> rail = document.getElementById(<i class="s">'rail'</i>);
+  rail.style.top = <i class="s">'16px'</i>;
+  rail.style.height = (line.length - 1) * STEP + <i class="s">'px'</i>;
+  line.forEach((s, i) =&gt; {
+    place.set(s.id, i);
+    <i class="k">const</i> e = document.createElement(<i class="s">'div'</i>);
+    e.className = <i class="s">'station'</i>;
+    e.style.top = i * STEP + <i class="s">'px'</i>;
+    e.append(document.createElement(<i class="s">'i'</i>));
+    <i class="k">const</i> name = document.createElement(<i class="s">'b'</i>), people = document.createElement(<i class="s">'small'</i>);
+    name.textContent = ru ? s.name : s.en ?? s.name;
+    people.textContent = s.waiting ? say(<i class="s">'ждут '</i>, <i class="s">'waiting '</i>) + s.waiting : <i class="s">''</i>;
+    e.append(name, people);
+    e.addEventListener(<i class="s">'click'</i>, <i class="k">async</i> () =&gt; {
+      <i class="k">const</i> ok = <i class="k">await</i> net.request(<i class="s">'go'</i>, s.id);
+      tip.textContent = ok ? name.textContent : say(<i class="s">'Сначала выйдите из кабины.'</i>, <i class="s">'Leave the cab first.'</i>);
+    });
+    box.append(e);
+  });
+
+  <i class="c">// поезд между станциями: чем ближе следующая, тем ближе значок</i>
+  <i class="k">function</i> where(t) {
+    if (place.has(t.at)) <i class="k">return</i> place.get(t.at);
+    if (!place.has(t.next)) <i class="k">return</i> null;
+    <i class="k">const</i> next = place.get(t.next), before = marks.get(t.id)?.from ?? next;
+    <i class="k">const</i> side = Math.sign(next - before) || 1;
+    <i class="k">return</i> next - side * Math.min(0.85, (t.distance ?? 0) / 1500);
+  }
+  page.on(<i class="s">'trains'</i>, list =&gt; {
+    <i class="k">const</i> alive = new Set();
+    <i class="k">for</i> (<i class="k">const</i> t <i class="k">of</i> list) {
+      <i class="k">const</i> at = where(t);
+      if (at === null) continue;
+      alive.add(t.id);
+      <i class="k">let</i> m = marks.get(t.id);
+      if (!m) {
+        m = { e: document.createElement(<i class="s">'div'</i>) };
+        m.e.addEventListener(<i class="s">'click'</i>, () =&gt; { tip.textContent = m.text; });
+        box.append(m.e);
+        marks.set(t.id, m);
+      }
+      if (place.has(t.at)) m.from = place.get(t.at);
+      m.e.className = t.driver ? <i class="s">'train driven'</i> : <i class="s">'train'</i>;
+      m.e.textContent = t.speed;
+      m.e.style.top = at * STEP + 5 + <i class="s">'px'</i>;
+      m.text = `${t.name}, ${t.speed} ${say(<i class="s">'км/ч'</i>, <i class="s">'km/h'</i>)}${t.driver ? <i class="s">', '</i> + t.driver : <i class="s">''</i>}`;
+    }
+    <i class="k">for</i> (<i class="k">const</i> [id, m] <i class="k">of</i> marks) {
+      if (!alive.has(id)) { m.e.remove(); marks.delete(id); }
+    }
+  });
+<i class="k">&lt;/script</i><i class="k">&gt;</i>
+</code></pre></div></details></article>
+<article id="example-weather-as-outside"><h3><span lang="ru">Погода как на улице</span><span lang="en">Weather as outside</span></h3><p><span lang="ru">Берёт из интернета погоду и время настоящего города и ставит их на карте. Город меняется настройками !city_lat и !city_lon. Сначала разрешите проекту сайт api.open-meteo.com.</span><span lang="en">Takes the weather and the time of a real city from the internet and sets them on the map. The city is changed by the settings !city_lat and !city_lon. Allow the site api.open-meteo.com for the project first.</span></p><details><summary>server <small>server</small></summary><div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="c">-- Погода и время как в настоящем городе.</i>
+<i class="c">-- Владельцу: откройте у проекта «Интернет» и разрешите https://api.open-meteo.com</i>
+<i class="k">local</i> lat = cvar.create(<i class="s">"city_lat"</i>, <i class="n">55.75</i>, <i class="s">"широта города"</i>)
+<i class="k">local</i> lon = cvar.create(<i class="s">"city_lon"</i>, <i class="n">37.62</i>, <i class="s">"долгота города"</i>)
+<i class="k">local</i> URL = <i class="s">"https://api.open-meteo.com/v1/forecast?"</i>
+
+<i class="c">-- коды погоды WMO -&gt; погода игры</i>
+<i class="k">local</i> <i class="k">function</i> kindOf(code)
+    <i class="k">if</i> code == <i class="n">0</i> <i class="k">then</i> <i class="k">return</i> <i class="s">"clear"</i>
+    <i class="k">elseif</i> code &lt;= <i class="n">2</i> <i class="k">then</i> <i class="k">return</i> <i class="s">"cloudy"</i>
+    <i class="k">elseif</i> code == <i class="n">3</i> <i class="k">then</i> <i class="k">return</i> <i class="s">"overcast"</i>
+    <i class="k">elseif</i> code &lt;= <i class="n">48</i> <i class="k">then</i> <i class="k">return</i> <i class="s">"fog"</i>
+    <i class="k">elseif</i> code &lt;= <i class="n">67</i> <i class="k">then</i> <i class="k">return</i> <i class="s">"rain"</i>
+    <i class="k">elseif</i> code &lt;= <i class="n">77</i> <i class="k">then</i> <i class="k">return</i> <i class="s">"snow"</i>
+    <i class="k">elseif</i> code &lt;= <i class="n">82</i> <i class="k">then</i> <i class="k">return</i> <i class="s">"rain"</i>
+    <i class="k">elseif</i> code &lt;= <i class="n">86</i> <i class="k">then</i> <i class="k">return</i> <i class="s">"blizzard"</i>
+    <i class="k">end</i>
+    <i class="k">return</i> <i class="s">"storm"</i>
+<i class="k">end</i>
+
+<i class="k">local</i> <i class="k">function</i> update()
+    <i class="k">local</i> ok, r = pcall(http.get, URL .. http.query({
+        latitude = lat.value, longitude = lon.value, current = <i class="s">"temperature_2m,weather_code"</i>, timezone = <i class="s">"auto"</i>,
+    }))
+    <i class="k">if</i> <i class="k">not</i> ok <i class="k">or</i> <i class="k">not</i> r.ok <i class="k">then</i>
+        print(<i class="s">"погода не пришла"</i>, ok <i class="k">and</i> r.status <i class="k">or</i> r)
+        <i class="k">return</i>
+    <i class="k">end</i>
+    <i class="k">local</i> now = json.decode(r.body).current        <i class="c">-- { time = "2026-12-30T17:05", temperature_2m = -6.1, weather_code = 71 }</i>
+    <i class="k">local</i> hour, minute = string.match(now.time, <i class="s">"T(%d+):(%d+)"</i>)
+    weather.kind = kindOf(now.weather_code)
+    clock.hour = tonumber(hour) + tonumber(minute) / <i class="n">60</i>
+    state.set(<i class="s">"temperature"</i>, math.round(now.temperature_2m))
+    print(<i class="s">"погода"</i>, weather.kind, now.temperature_2m)
+<i class="k">end</i>
+
+lat.changed:connect(update)
+lon.changed:connect(update)
+<i class="k">while</i> <i class="k">true</i> <i class="k">do</i>
+    update()
+    task.wait(<i class="n">600</i>)      <i class="c">-- раз в десять минут</i>
+<i class="k">end</i>
+</code></pre></div></details><details><summary>client <small>client</small></summary><div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="c">-- Градусы в углу экрана</i>
+<i class="k">local</i> box = gui.screen():text({ position = UDim2.new(<i class="n">1</i>, -<i class="n">12</i>, <i class="n">0</i>, <i class="n">60</i>), anchor = Vector2.new(<i class="n">1</i>, <i class="n">0</i>), size = { <i class="n">90</i>, <i class="n">30</i> }, align = <i class="s">"right"</i>,
+    font = <i class="s">"Montserrat"</i>, weight = <i class="n">700</i>, textSize = <i class="n">22</i>, textColor = Color3.new(<i class="n">1</i>, <i class="n">1</i>, <i class="n">1</i>), text = <i class="s">""</i>, alpha = <i class="n">1</i> })
+<i class="k">local</i> <i class="k">function</i> show()
+    <i class="k">local</i> t = state.get(<i class="s">"temperature"</i>)
+    <i class="k">if</i> t <i class="k">then</i>
+        box.text = (t &gt; <i class="n">0</i> <i class="k">and</i> <i class="s">"+"</i> <i class="k">or</i> <i class="s">""</i>) .. t .. <i class="s">"°"</i>
+    <i class="k">end</i>
+<i class="k">end</i>
+state.changed:connect(show)
+show()
+</code></pre></div></details></article>
+<article id="example-repair-shift"><h3><span lang="ru">Ремонтная смена</span><span lang="en">Repair shift</span></h3><p><span lang="ru">На станциях ломается оборудование: найдите его по метке и почините, пока не вышло время. Свои сущности, свет, подсказки, общий счёт.</span><span lang="en">Equipment breaks at the stations: find it by the mark and repair it before the time is over. Own entities, light, prompts, a saved score.</span></p><details><summary>server <small>server</small></summary><div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="c">-- Ремонтная смена: на станциях ломается оборудование, его надо найти и починить за время.</i>
+<i class="c">-- Показывает свои сущности, предметы в мире, зоны ожидания и общий счёт</i>
+<i class="k">local</i> EVERY = cvar.create(<i class="s">"repair_every"</i>, <i class="n">45</i>, <i class="s">"раз во сколько секунд что-то ломается"</i>)
+<i class="k">local</i> MOST = <i class="n">5</i>                       <i class="c">-- столько поломок сразу</i>
+<i class="k">local</i> TIME = <i class="n">180</i>                     <i class="c">-- секунд на починку</i>
+<i class="k">local</i> score = data.get(<i class="s">"score"</i>, {})  <i class="c">-- [номер игрока] = { name, count }</i>
+
+<i class="k">local</i> <i class="k">function</i> report()
+    <i class="k">local</i> list = {}
+    <i class="k">for</i> _, e <i class="k">in</i> ents.FindByClass(<i class="s">"breakdown"</i>) <i class="k">do</i>
+        table.insert(list, { station = e.station, left = e.left, position = e.part.position })
+    <i class="k">end</i>
+    net.sendAll(<i class="s">"list"</i>, list)
+    <i class="k">return</i> list
+<i class="k">end</i>
+
+ents.Register(<i class="s">"breakdown"</i>, {
+    Look = { size = Vector3.new(<i class="n">2.4</i>, <i class="n">3.6</i>, <i class="n">1</i>), color = Color3.fromRGB(<i class="n">70</i>, <i class="n">74</i>, <i class="n">80</i>), material = <i class="s">"Metal"</i>,
+             prompt = <i class="s">"Починить"</i>, light = <i class="k">true</i>, lightColor = Color3.fromRGB(<i class="n">255</i>, <i class="n">60</i>, <i class="n">40</i>), lightPower = <i class="n">3</i> },
+    Initialize = <i class="k">function</i>(self)
+        self.left = TIME
+        self.fixing = <i class="k">false</i>
+    <i class="k">end</i>,
+    Think = <i class="k">function</i>(self)           <i class="c">-- мигает и считает время</i>
+        self.left -= <i class="n">1</i>
+        self.part.light = <i class="k">not</i> self.part.light
+        <i class="k">if</i> self.left &lt;= <i class="n">0</i> <i class="k">then</i>
+            chat.announce(<i class="s">"Не успели починить: "</i> .. self.station)
+            self:Remove()
+        <i class="k">end</i>
+        self:NextThink(<i class="n">1</i>)
+    <i class="k">end</i>,
+    Use = <i class="k">function</i>(self, player)
+        <i class="k">if</i> self.fixing <i class="k">then</i>
+            <i class="k">return</i>
+        <i class="k">end</i>
+        self.fixing = <i class="k">true</i>
+        self.part.prompt = <i class="s">"Чинит "</i> .. player.name
+        <i class="k">for</i> i = <i class="n">1</i>, <i class="n">4</i> <i class="k">do</i>              <i class="c">-- четыре секунды рядом, иначе всё сначала</i>
+            task.wait(<i class="n">1</i>)
+            <i class="k">if</i> <i class="k">not</i> IsValid(self) <i class="k">then</i>
+                <i class="k">return</i>
+            <i class="k">end</i>
+            <i class="k">if</i> <i class="k">not</i> player.here <i class="k">or</i> (player.position - self.part.position).Magnitude &gt; <i class="n">12</i> <i class="k">then</i>
+                self.fixing = <i class="k">false</i>
+                self.part.prompt = <i class="s">"Починить"</i>
+                <i class="k">return</i>
+            <i class="k">end</i>
+        <i class="k">end</i>
+        <i class="k">local</i> id = tostring(player.id)
+        <i class="k">local</i> s = score[id] <i class="k">or</i> { count = <i class="n">0</i> }
+        s.name, s.count = player.name, s.count + <i class="n">1</i>
+        score[id] = s
+        data.set(<i class="s">"score"</i>, score)
+        player:tell(<i class="s">"Готово. Починено: "</i> .. s.count)
+        self:Remove()
+    <i class="k">end</i>,
+    OnRemove = <i class="k">function</i>() task.defer(report) <i class="k">end</i>,
+})
+
+<i class="k">local</i> <i class="k">function</i> breakOne()
+    <i class="k">local</i> line = stations.line()
+    <i class="k">if</i> #line == <i class="n">0</i> <i class="k">or</i> #ents.FindByClass(<i class="s">"breakdown"</i>) &gt;= MOST <i class="k">then</i>
+        <i class="k">return</i>
+    <i class="k">end</i>
+    <i class="k">local</i> s = line[math.random(#line)]
+    <i class="k">local</i> e = ents.Create(<i class="s">"breakdown"</i>, { position = s.position + Vector3.new(math.random(-<i class="n">6</i>, <i class="n">6</i>), <i class="n">1.8</i>, math.random(-<i class="n">6</i>, <i class="n">6</i>)) })
+    e.station = s.name
+    chat.announce(<i class="s">"Поломка на станции "</i> .. s.name)
+    report()
+<i class="k">end</i>
+
+net.handle(<i class="s">"list"</i>, report)
+<i class="k">while</i> <i class="k">true</i> <i class="k">do</i>
+    breakOne()
+    task.wait(math.max(<i class="n">10</i>, EVERY.value))
+<i class="k">end</i>
+</code></pre></div></details><details><summary>client <small>client</small></summary><div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="c">-- Список поломок и метка до ближайшей</i>
+<i class="k">local</i> list = net.request(<i class="s">"list"</i>) <i class="k">or</i> {}
+net.on(<i class="s">"list"</i>, <i class="k">function</i>(l) list = l <i class="k">end</i>)
+
+hook.Add(<i class="s">"HUDPaint"</i>, <i class="s">"repair"</i>, <i class="k">function</i>()
+    <i class="k">local</i> me = player.position
+    <i class="k">if</i> #list == <i class="n">0</i> <i class="k">or</i> <i class="k">not</i> me <i class="k">then</i>
+        <i class="k">return</i>
+    <i class="k">end</i>
+    draw.rect(<i class="n">12</i>, <i class="n">90</i>, <i class="n">240</i>, <i class="n">24</i> + #list * <i class="n">22</i>, Color3.new(<i class="n">0</i>, <i class="n">0</i>, <i class="n">0</i>), <i class="n">0.35</i>, <i class="n">6</i>)
+    draw.text(<i class="s">"Поломки"</i>, <i class="n">22</i>, <i class="n">95</i>, { size = <i class="n">18</i>, bold = <i class="k">true</i> })
+    <i class="k">for</i> i, b <i class="k">in</i> list <i class="k">do</i>
+        <i class="k">local</i> far = math.floor((b.position - me).Magnitude / <i class="n">3.57</i>)
+        draw.text(b.station .. <i class="s">", "</i> .. far .. <i class="s">" м"</i>, <i class="n">22</i>, <i class="n">95</i> + i * <i class="n">22</i>, { size = <i class="n">17</i> })
+        <i class="k">local</i> at, seen = screen:point(b.position + Vector3.new(<i class="n">0</i>, <i class="n">3</i>, <i class="n">0</i>))
+        <i class="k">if</i> seen <i class="k">and</i> far &lt; <i class="n">150</i> <i class="k">then</i>
+            draw.circle(at.X, at.Y, <i class="n">7</i>, Color3.fromRGB(<i class="n">255</i>, <i class="n">80</i>, <i class="n">60</i>))
+            draw.text(far .. <i class="s">" м"</i>, at.X, at.Y + <i class="n">10</i>, { size = <i class="n">16</i>, align = <i class="s">"center"</i>, outline = <i class="k">true</i> })
+        <i class="k">end</i>
+    <i class="k">end</i>
+<i class="k">end</i>)
 </code></pre></div></details></article>
 </section>
 <section id="api" class="card"><h2><a href="#api">JSON API</a></h2>
@@ -1537,7 +2195,7 @@ const docs = await r.json();
 for (const s of docs.sections) console.log(s.id, s.title.ru, s.ru.length);</code></pre></div>
 <p><span lang="ru">Поле version меняется вместе с содержанием. Поле format сменится, только если изменится устройство JSON.</span><span lang="en">The field version changes with the contents. The field format changes only if the structure of the JSON does.</span></p>
 </section>
-<footer class="dim" style="padding: 8px 24px"><p><span lang="ru">Обновлено</span><span lang="en">Updated</span> 2026-12-30, 5206ecaab9d7</p></footer>
+<footer class="dim" style="padding: 8px 24px"><p><span lang="ru">Обновлено</span><span lang="en">Updated</span> 2026-12-30, 861e34d3634d</p></footer>
 </main>
 </div>
 <div id="snack" role="status"></div>

@@ -41,4 +41,4 @@ Repaint without changing how it is built:
 
 The same from JavaScript: lua.interface.hide("hud").
 
-What cannot be hidden: the note "Server scripts" with its button that brings the usual interface back, the editor of the scripts for those who may use it, and the windows of Roblox itself. On a phone do not hide mobile unless you made buttons of your own: nobody can walk without them.
+What cannot be hidden: the list of the running scripts (the key F7 or /scripts in the chat), where a player switches their windows off and gets the usual interface back, the editor of the scripts for those who may use it, and the windows of Roblox itself. On a phone do not hide mobile unless you made buttons of your own: nobody can walk without them.

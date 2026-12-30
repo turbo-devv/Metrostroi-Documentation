@@ -1,0 +1,38 @@
+:root { --panel: rgba(18, 20, 24, .88); --text: #f1f3f5; --dim: #a4abb3; --accent: #e53935; --good: #66bb6a; --warn: #ffb74d; }
+body { margin: 0; font-family: Montserrat; color: var(--text); }
+button { border: 0; border-radius: 6px; background: rgba(255, 255, 255, .1); color: var(--text); font-weight: 600; }
+button:hover { background: var(--accent); }
+
+#top { position: absolute; right: 16px; top: 12px; display: flex; align-items: center; gap: 12px;
+       padding: 8px 8px 8px 16px; background: var(--panel); border-radius: 8px; }
+#time { font-size: 20px; }
+#top button { padding: 8px 14px; }
+
+#desk { position: absolute; left: 50%; bottom: 20px; width: 460px; transform: translate(-50%, 0);
+        display: flex; align-items: center; gap: 20px; box-sizing: border-box; padding: 12px 20px 12px 12px;
+        background: var(--panel); border-radius: 12px; }
+#desk[hidden] { display: none; }
+#info { flex: 1; }
+#next { font-size: 22px; font-weight: 700; margin: 2px 0 8px; }
+small { color: var(--dim); }
+.line { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .14); overflow: hidden; }
+#way { width: 0; height: 100%; background: var(--accent); transition: width .5s linear; }
+.row { display: flex; justify-content: space-between; margin-top: 8px; gap: 8px; }
+.lamp { flex: 1; padding: 4px 8px; border-radius: 4px; text-align: center; font-size: 14px; font-weight: 600;
+        background: rgba(255, 255, 255, .08); color: var(--dim); transition: background .2s, color .2s; }
+.lamp.good { background: var(--good); color: #0c1a0d; }
+.lamp.bad { background: var(--accent); color: #fff; }
+.lamp.warn { background: var(--warn); color: #221500; }
+
+nav { position: absolute; left: 0; top: 0; bottom: 0; width: 280px; padding: 64px 16px 16px; box-sizing: border-box;
+      background: var(--panel); overflow: auto; animation: slide .2s ease-out; }
+nav h2 { margin: 0 0 16px; font-size: 26px; }
+nav h3 { margin: 20px 0 8px; font-size: 14px; color: var(--dim); }
+nav button { display: block; width: 100%; margin-bottom: 6px; padding: 12px 14px; text-align: left; font-size: 16px; }
+nav button.here { color: var(--accent); }
+@keyframes slide { from { transform: translate(-280px, 0); } to { transform: translate(0, 0); } }
+
+@media (max-width: 760px) {
+  #desk { width: 330px; padding: 8px 12px 8px 8px; gap: 10px; bottom: 8px; }
+  #next { font-size: 17px; }
+}

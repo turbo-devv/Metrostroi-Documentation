@@ -1,0 +1,26 @@
+{
+ "format": 1,
+ "version": "861e34d3634d",
+ "updated": "2026-12-30",
+ "id": "repair-shift",
+ "name": {
+  "ru": "Ремонтная смена",
+  "en": "Repair shift"
+ },
+ "about": {
+  "ru": "На станциях ломается оборудование: найдите его по метке и почините, пока не вышло время. Свои сущности, свет, подсказки, общий счёт.",
+  "en": "Equipment breaks at the stations: find it by the mark and repair it before the time is over. Own entities, light, prompts, a saved score."
+ },
+ "files": [
+  {
+   "name": "server",
+   "kind": "server",
+   "text": "-- Ремонтная смена: на станциях ломается оборудование, его надо найти и починить за время.\n-- Показывает свои сущности, предметы в мире, зоны ожидания и общий счёт\nlocal EVERY = cvar.create(\"repair_every\", 45, \"раз во сколько секунд что-то ломается\")\nlocal MOST = 5                       -- столько поломок сразу\nlocal TIME = 180                     -- секунд на починку\nlocal score = data.get(\"score\", {})  -- [номер игрока] = { name, count }\n\nlocal function report()\n    local list = {}\n    for _, e in ents.FindByClass(\"breakdown\") do\n        table.insert(list, { station = e.station, left = e.left, position = e.part.position })\n    end\n    net.sendAll(\"list\", list)\n    return list\nend\n\nents.Register(\"breakdown\", {\n    Look = { size = Vector3.new(2.4, 3.6, 1), color = Color3.fromRGB(70, 74, 80), material = \"Metal\",\n             prompt = \"Починить\", light = true, lightColor = Color3.fromRGB(255, 60, 40), lightPower = 3 },\n    Initialize = function(self)\n        self.left = TIME\n        self.fixing = false\n    end,\n    Think = function(self)           -- мигает и считает время\n        self.left -= 1\n        self.part.light = not self.part.light\n        if self.left <= 0 then\n            chat.announce(\"Не успели починить: \" .. self.station)\n            self:Remove()\n        end\n        self:NextThink(1)\n    end,\n    Use = function(self, player)\n        if self.fixing then\n            return\n        end\n        self.fixing = true\n        self.part.prompt = \"Чинит \" .. player.name\n        for i = 1, 4 do              -- четыре секунды рядом, иначе всё сначала\n            task.wait(1)\n            if not IsValid(self) then\n                return\n            end\n            if not player.here or (player.position - self.part.position).Magnitude > 12 then\n                self.fixing = false\n                self.part.prompt = \"Починить\"\n                return\n            end\n        end\n        local id = tostring(player.id)\n        local s = score[id] or { count = 0 }\n        s.name, s.count = player.name, s.count + 1\n        score[id] = s\n        data.set(\"score\", score)\n        player:tell(\"Готово. Починено: \" .. s.count)\n        self:Remove()\n    end,\n    OnRemove = function() task.defer(report) end,\n})\n\nlocal function breakOne()\n    local line = stations.line()\n    if #line == 0 or #ents.FindByClass(\"breakdown\") >= MOST then\n        return\n    end\n    local s = line[math.random(#line)]\n    local e = ents.Create(\"breakdown\", { position = s.position + Vector3.new(math.random(-6, 6), 1.8, math.random(-6, 6)) })\n    e.station = s.name\n    chat.announce(\"Поломка на станции \" .. s.name)\n    report()\nend\n\nnet.handle(\"list\", report)\nwhile true do\n    breakOne()\n    task.wait(math.max(10, EVERY.value))\nend\n"
+  },
+  {
+   "name": "client",
+   "kind": "client",
+   "text": "-- Список поломок и метка до ближайшей\nlocal list = net.request(\"list\") or {}\nnet.on(\"list\", function(l) list = l end)\n\nhook.Add(\"HUDPaint\", \"repair\", function()\n    local me = player.position\n    if #list == 0 or not me then\n        return\n    end\n    draw.rect(12, 90, 240, 24 + #list * 22, Color3.new(0, 0, 0), 0.35, 6)\n    draw.text(\"Поломки\", 22, 95, { size = 18, bold = true })\n    for i, b in list do\n        local far = math.floor((b.position - me).Magnitude / 3.57)\n        draw.text(b.station .. \", \" .. far .. \" м\", 22, 95 + i * 22, { size = 17 })\n        local at, seen = screen:point(b.position + Vector3.new(0, 3, 0))\n        if seen and far < 150 then\n            draw.circle(at.X, at.Y, 7, Color3.fromRGB(255, 80, 60))\n            draw.text(far .. \" м\", at.X, at.Y + 10, { size = 16, align = \"center\", outline = true })\n        end\n    end\nend)\n"
+  }
+ ]
+}

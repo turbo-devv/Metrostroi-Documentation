@@ -1,0 +1,27 @@
+{
+  "name": {
+    "ru": "Живая схема линии",
+    "en": "Live map of the line"
+  },
+  "about": {
+    "ru": "Схема вашей карты с поездами, которые едут по ней в настоящем времени. Нажатие на станцию переносит туда, на поезд показывает машиниста. Подходит любой карте. Клавиша M.",
+    "en": "A map of your line with the trains moving along it in real time. Press a station to go there, a train to see its driver. Fits any map. The key M."
+  },
+  "files": [
+    {
+      "name": "server",
+      "kind": "server",
+      "path": "server.lua"
+    },
+    {
+      "name": "client",
+      "kind": "client",
+      "path": "client.lua"
+    },
+    {
+      "name": "map.html",
+      "kind": "html",
+      "path": "map.html"
+    }
+  ]
+}

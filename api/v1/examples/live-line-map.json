@@ -1,0 +1,31 @@
+{
+ "format": 1,
+ "version": "861e34d3634d",
+ "updated": "2026-12-30",
+ "id": "live-line-map",
+ "name": {
+  "ru": "Живая схема линии",
+  "en": "Live map of the line"
+ },
+ "about": {
+  "ru": "Схема вашей карты с поездами, которые едут по ней в настоящем времени. Нажатие на станцию переносит туда, на поезд показывает машиниста. Подходит любой карте. Клавиша M.",
+  "en": "A map of your line with the trains moving along it in real time. Press a station to go there, a train to see its driver. Fits any map. The key M."
+ },
+ "files": [
+  {
+   "name": "server",
+   "kind": "server",
+   "text": "-- Живая схема: где стоят и едут поезда. Подходит любой карте\nlocal watching = {}\n\nlocal function report()\n    local list = {}\n    for _, t in trains.list() do\n        local station, distance = t:nextStation()\n        if t.station or station then\n            table.insert(list, {\n                id = t.id, name = t.name, driver = t.driver and t.driver.name, speed = math.floor(t.speed),\n                at = t.station and t.station.id, next = station and station.id, distance = distance,\n            })\n        end\n    end\n    return list\nend\n\nnet.handle(\"line\", function()\n    local list = {}\n    for _, s in stations.line() do\n        table.insert(list, { id = s.id, name = s.name, en = s.nameEn, waiting = s.waiting })\n    end\n    return list\nend)\nnet.on(\"watch\", function(player, on) watching[player.id] = on and player or nil end)\nplayers.left:connect(function(player) watching[player.id] = nil end)\n\nnet.handle(\"go\", function(player, id)\n    local s = stations.get(id)\n    if not s or player.driving then\n        return false\n    end\n    player:teleport(s)\n    return true\nend)\n\ntimer.Create(\"map\", 1, 0, function()\n    if next(watching) then\n        local list = report()\n        for _, player in watching do\n            net.send(player, \"trains\", list)\n        end\n    end\nend)\n"
+  },
+  {
+   "name": "client",
+   "kind": "client",
+   "text": "local ru = screen.language == \"ru\"\nlocal page = gui.html({\n    file = \"map.html\", title = ru and \"Схема линии\" or \"The line\", size = Vector2.new(420, 460),\n    expose = { ru = ru },\n    closed = function() net.send(\"watch\", false) end,\n})\npage:close()\nlocal function toggle()\n    page:toggle()\n    net.send(\"watch\", page.visible)\nend\ngui.screen():button({ text = ru and \"Схема\" or \"Map\", size = { 96, 28 }, position = UDim2.new(1, -4, 0.5, 112), anchor = Vector2.new(1, 0), clicked = toggle })\ninput:bind(\"M\", toggle)\n"
+  },
+  {
+   "name": "map.html",
+   "kind": "html",
+   "text": "<style>\n  :root { --line: #e53935; }\n  body { margin: 0; font-family: Montserrat; background: #fff; color: #1d2126; }\n  #line { position: relative; margin: 20px 16px 20px 74px; }\n  #rail { position: absolute; left: 7px; width: 6px; border-radius: 3px; background: var(--line); }\n  .station { position: absolute; left: 0; right: 0; height: 32px; display: flex; align-items: center; gap: 14px; cursor: pointer; border-radius: 4px; }\n  .station:hover { background: #f1f3f5; }\n  .station i { width: 20px; height: 20px; box-sizing: border-box; border: 5px solid var(--line); border-radius: 50%; background: #fff; }\n  .station b { font-weight: 600; }\n  .station small { margin-left: auto; padding-right: 8px; color: #6b747e; }\n  .train { position: absolute; left: -58px; width: 50px; height: 22px; line-height: 22px; border-radius: 4px; text-align: center;\n           font-size: 13px; font-weight: 700; color: #fff; background: #1565c0; transition: top 1s linear; }\n  .train.driven { background: #2e7d32; }\n  #tip { position: sticky; bottom: 0; margin: 0; padding: 10px 16px; border-top: 1px solid #dfe3e8; background: #fff; color: #6b747e; min-height: 20px; }\n</style>\n<div id=\"line\"><div id=\"rail\"></div></div>\n<p id=\"tip\"></p>\n<script type=\"module\">\n  const STEP = 44, box = document.getElementById('line'), tip = document.getElementById('tip');\n  const say = (a, b) => ru ? a : b;\n  const place = new Map(), marks = new Map();\n  tip.textContent = say('Нажмите на станцию, чтобы попасть на неё.', 'Press a station to go there.');\n\n  const line = await net.request('line') ?? [];\n  box.style.height = (line.length - 1) * STEP + 32 + 'px';\n  const rail = document.getElementById('rail');\n  rail.style.top = '16px';\n  rail.style.height = (line.length - 1) * STEP + 'px';\n  line.forEach((s, i) => {\n    place.set(s.id, i);\n    const e = document.createElement('div');\n    e.className = 'station';\n    e.style.top = i * STEP + 'px';\n    e.append(document.createElement('i'));\n    const name = document.createElement('b'), people = document.createElement('small');\n    name.textContent = ru ? s.name : s.en ?? s.name;\n    people.textContent = s.waiting ? say('ждут ', 'waiting ') + s.waiting : '';\n    e.append(name, people);\n    e.addEventListener('click', async () => {\n      const ok = await net.request('go', s.id);\n      tip.textContent = ok ? name.textContent : say('Сначала выйдите из кабины.', 'Leave the cab first.');\n    });\n    box.append(e);\n  });\n\n  // поезд между станциями: чем ближе следующая, тем ближе значок\n  function where(t) {\n    if (place.has(t.at)) return place.get(t.at);\n    if (!place.has(t.next)) return null;\n    const next = place.get(t.next), before = marks.get(t.id)?.from ?? next;\n    const side = Math.sign(next - before) || 1;\n    return next - side * Math.min(0.85, (t.distance ?? 0) / 1500);\n  }\n  page.on('trains', list => {\n    const alive = new Set();\n    for (const t of list) {\n      const at = where(t);\n      if (at === null) continue;\n      alive.add(t.id);\n      let m = marks.get(t.id);\n      if (!m) {\n        m = { e: document.createElement('div') };\n        m.e.addEventListener('click', () => { tip.textContent = m.text; });\n        box.append(m.e);\n        marks.set(t.id, m);\n      }\n      if (place.has(t.at)) m.from = place.get(t.at);\n      m.e.className = t.driver ? 'train driven' : 'train';\n      m.e.textContent = t.speed;\n      m.e.style.top = at * STEP + 5 + 'px';\n      m.text = `${t.name}, ${t.speed} ${say('км/ч', 'km/h')}${t.driver ? ', ' + t.driver : ''}`;\n    }\n    for (const [id, m] of marks) {\n      if (!alive.has(id)) { m.e.remove(); marks.delete(id); }\n    }\n  });\n</script>\n"
+  }
+ ]
+}

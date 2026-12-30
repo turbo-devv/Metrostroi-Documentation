@@ -1,0 +1,42 @@
+{
+  "name": {
+    "ru": "Карьера машиниста",
+    "en": "Career of a driver"
+  },
+  "about": {
+    "ru": "Опыт за станции и километры, штраф за красный, пять званий, рекорды и страница с вкладками. Длинные составы открываются со званием. Всё сохраняется. Кнопка «Карьера», клавиша L, команда !rank.",
+    "en": "Experience for stations and kilometres, a fine for a red signal, five ranks, records and a page with tabs. Longer trains open with the rank. Everything is saved. The button Career, the key L, the command !rank."
+  },
+  "files": [
+    {
+      "name": "server",
+      "kind": "server",
+      "path": "server.lua"
+    },
+    {
+      "name": "ranks",
+      "kind": "module",
+      "path": "ranks.lua"
+    },
+    {
+      "name": "client",
+      "kind": "client",
+      "path": "client.lua"
+    },
+    {
+      "name": "career.html",
+      "kind": "html",
+      "path": "career.html"
+    },
+    {
+      "name": "career.css",
+      "kind": "css",
+      "path": "career.css"
+    },
+    {
+      "name": "career.js",
+      "kind": "js",
+      "path": "career.js"
+    }
+  ]
+}

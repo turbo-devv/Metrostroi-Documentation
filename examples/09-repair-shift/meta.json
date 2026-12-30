@@ -1,0 +1,22 @@
+{
+  "name": {
+    "ru": "Ремонтная смена",
+    "en": "Repair shift"
+  },
+  "about": {
+    "ru": "На станциях ломается оборудование: найдите его по метке и почините, пока не вышло время. Свои сущности, свет, подсказки, общий счёт.",
+    "en": "Equipment breaks at the stations: find it by the mark and repair it before the time is over. Own entities, light, prompts, a saved score."
+  },
+  "files": [
+    {
+      "name": "server",
+      "kind": "server",
+      "path": "server.lua"
+    },
+    {
+      "name": "client",
+      "kind": "client",
+      "path": "client.lua"
+    }
+  ]
+}

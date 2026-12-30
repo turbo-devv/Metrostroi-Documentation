@@ -1,0 +1,26 @@
+{
+ "format": 1,
+ "version": "861e34d3634d",
+ "updated": "2026-12-30",
+ "id": "weather-as-outside",
+ "name": {
+  "ru": "Погода как на улице",
+  "en": "Weather as outside"
+ },
+ "about": {
+  "ru": "Берёт из интернета погоду и время настоящего города и ставит их на карте. Город меняется настройками !city_lat и !city_lon. Сначала разрешите проекту сайт api.open-meteo.com.",
+  "en": "Takes the weather and the time of a real city from the internet and sets them on the map. The city is changed by the settings !city_lat and !city_lon. Allow the site api.open-meteo.com for the project first."
+ },
+ "files": [
+  {
+   "name": "server",
+   "kind": "server",
+   "text": "-- Погода и время как в настоящем городе.\n-- Владельцу: откройте у проекта «Интернет» и разрешите https://api.open-meteo.com\nlocal lat = cvar.create(\"city_lat\", 55.75, \"широта города\")\nlocal lon = cvar.create(\"city_lon\", 37.62, \"долгота города\")\nlocal URL = \"https://api.open-meteo.com/v1/forecast?\"\n\n-- коды погоды WMO -> погода игры\nlocal function kindOf(code)\n    if code == 0 then return \"clear\"\n    elseif code <= 2 then return \"cloudy\"\n    elseif code == 3 then return \"overcast\"\n    elseif code <= 48 then return \"fog\"\n    elseif code <= 67 then return \"rain\"\n    elseif code <= 77 then return \"snow\"\n    elseif code <= 82 then return \"rain\"\n    elseif code <= 86 then return \"blizzard\"\n    end\n    return \"storm\"\nend\n\nlocal function update()\n    local ok, r = pcall(http.get, URL .. http.query({\n        latitude = lat.value, longitude = lon.value, current = \"temperature_2m,weather_code\", timezone = \"auto\",\n    }))\n    if not ok or not r.ok then\n        print(\"погода не пришла\", ok and r.status or r)\n        return\n    end\n    local now = json.decode(r.body).current        -- { time = \"2026-12-30T17:05\", temperature_2m = -6.1, weather_code = 71 }\n    local hour, minute = string.match(now.time, \"T(%d+):(%d+)\")\n    weather.kind = kindOf(now.weather_code)\n    clock.hour = tonumber(hour) + tonumber(minute) / 60\n    state.set(\"temperature\", math.round(now.temperature_2m))\n    print(\"погода\", weather.kind, now.temperature_2m)\nend\n\nlat.changed:connect(update)\nlon.changed:connect(update)\nwhile true do\n    update()\n    task.wait(600)      -- раз в десять минут\nend\n"
+  },
+  {
+   "name": "client",
+   "kind": "client",
+   "text": "-- Градусы в углу экрана\nlocal box = gui.screen():text({ position = UDim2.new(1, -12, 0, 60), anchor = Vector2.new(1, 0), size = { 90, 30 }, align = \"right\",\n    font = \"Montserrat\", weight = 700, textSize = 22, textColor = Color3.new(1, 1, 1), text = \"\", alpha = 1 })\nlocal function show()\n    local t = state.get(\"temperature\")\n    if t then\n        box.text = (t > 0 and \"+\" or \"\") .. t .. \"°\"\n    end\nend\nstate.changed:connect(show)\nshow()\n"
+  }
+ ]
+}

@@ -1,22 +1,27 @@
-<style>
-  body { margin: 0; font-family: Montserrat; color: #f0f0f0; }
-  nav { position: absolute; left: 0; top: 0; bottom: 0; width: 240px; padding: 70px 16px 16px;
-        box-sizing: border-box; background: rgba(20, 22, 26, .92); }
-  h2 { margin: 0 0 14px; font-weight: 800; }
-  button { display: block; width: 100%; margin-bottom: 8px; padding: 12px; text-align: left;
-           background: #2c3138; color: #f0f0f0; border: 0; border-radius: 4px; font-size: 16px; }
-  button:hover { background: #c8102e; }
-</style>
-<nav><h2 id="title"></h2></nav>
+<link rel="stylesheet" href="style.css">
+<nav>
+  <h2 id="title"></h2>
+  <div id="items"></div>
+  <h3 id="other"></h3>
+  <div id="maps"></div>
+</nav>
 <script>
-  const items = ru
-    ? { spawn: 'Новый состав', teleport: 'Телепорт', settings: 'Настройки', maps: 'Карты', close: 'Закрыть' }
-    : { spawn: 'New train', teleport: 'Teleport', settings: 'Settings', maps: 'Maps', close: 'Close' };
-  document.getElementById('title').textContent = ru ? 'Меню' : 'Menu';
-  for (const [id, text] of Object.entries(items)) {
+  const items = {
+    spawn: ru ? 'Новый состав' : 'New train',
+    teleport: ru ? 'Телепорт' : 'Teleport',
+    settings: ru ? 'Настройки' : 'Settings',
+    keys: ru ? 'Клавиши' : 'Keys',
+    close: ru ? 'Закрыть' : 'Close',
+  };
+  function add(where, text, click, here) {
     const b = document.createElement('button');
     b.textContent = text;
-    b.addEventListener('click', () => page.send(id));
-    document.querySelector('nav').append(b);
+    b.classList.toggle('here', Boolean(here));
+    b.addEventListener('click', click);
+    document.getElementById(where).append(b);
   }
+  document.getElementById('title').textContent = ru ? 'Меню' : 'Menu';
+  document.getElementById('other').textContent = ru ? 'Карты' : 'Maps';
+  for (const [id, text] of Object.entries(items)) add('items', text, () => page.send(id));
+  for (const m of maps()) add('maps', m.title, () => page.send('map', m.id), m.here);
 </script>

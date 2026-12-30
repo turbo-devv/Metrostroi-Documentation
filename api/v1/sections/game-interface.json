@@ -1,6 +1,6 @@
 {
  "format": 1,
- "version": "5206ecaab9d7",
+ "version": "861e34d3634d",
  "updated": "2026-12-30",
  "id": "game-interface",
  "number": 13,
@@ -56,7 +56,7 @@
    },
    {
     "type": "text",
-    "text": "Спрятать нельзя: надпись «Скрипты сервера» с кнопкой возврата обычного интерфейса, редактор скриптов у тех, кому он разрешён, и окна самого Roblox. На телефоне не прячьте mobile, если не сделали свои кнопки: без них нельзя ходить."
+    "text": "Спрятать нельзя: список запущенных скриптов (клавиша F7 или /scripts в чате), где игрок отключает окна скриптов и возвращает обычный интерфейс, редактор скриптов у тех, кому он разрешён, и окна самого Roblox. На телефоне не прячьте mobile, если не сделали свои кнопки: без них нельзя ходить."
    }
   ],
   "en": [
@@ -106,7 +106,7 @@
    },
    {
     "type": "text",
-    "text": "What cannot be hidden: the note \"Server scripts\" with its button that brings the usual interface back, the editor of the scripts for those who may use it, and the windows of Roblox itself. On a phone do not hide mobile unless you made buttons of your own: nobody can walk without them."
+    "text": "What cannot be hidden: the list of the running scripts (the key F7 or /scripts in the chat), where a player switches their windows off and gets the usual interface back, the editor of the scripts for those who may use it, and the windows of Roblox itself. On a phone do not hide mobile unless you made buttons of your own: nobody can walk without them."
    }
   ]
  }

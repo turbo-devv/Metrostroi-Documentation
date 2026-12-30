@@ -1,0 +1,22 @@
+{
+  "name": {
+    "ru": "Погода как на улице",
+    "en": "Weather as outside"
+  },
+  "about": {
+    "ru": "Берёт из интернета погоду и время настоящего города и ставит их на карте. Город меняется настройками !city_lat и !city_lon. Сначала разрешите проекту сайт api.open-meteo.com.",
+    "en": "Takes the weather and the time of a real city from the internet and sets them on the map. The city is changed by the settings !city_lat and !city_lon. Allow the site api.open-meteo.com for the project first."
+  },
+  "files": [
+    {
+      "name": "server",
+      "kind": "server",
+      "path": "server.lua"
+    },
+    {
+      "name": "client",
+      "kind": "client",
+      "path": "client.lua"
+    }
+  ]
+}

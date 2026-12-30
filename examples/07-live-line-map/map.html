@@ -1,0 +1,77 @@
+<style>
+  :root { --line: #e53935; }
+  body { margin: 0; font-family: Montserrat; background: #fff; color: #1d2126; }
+  #line { position: relative; margin: 20px 16px 20px 74px; }
+  #rail { position: absolute; left: 7px; width: 6px; border-radius: 3px; background: var(--line); }
+  .station { position: absolute; left: 0; right: 0; height: 32px; display: flex; align-items: center; gap: 14px; cursor: pointer; border-radius: 4px; }
+  .station:hover { background: #f1f3f5; }
+  .station i { width: 20px; height: 20px; box-sizing: border-box; border: 5px solid var(--line); border-radius: 50%; background: #fff; }
+  .station b { font-weight: 600; }
+  .station small { margin-left: auto; padding-right: 8px; color: #6b747e; }
+  .train { position: absolute; left: -58px; width: 50px; height: 22px; line-height: 22px; border-radius: 4px; text-align: center;
+           font-size: 13px; font-weight: 700; color: #fff; background: #1565c0; transition: top 1s linear; }
+  .train.driven { background: #2e7d32; }
+  #tip { position: sticky; bottom: 0; margin: 0; padding: 10px 16px; border-top: 1px solid #dfe3e8; background: #fff; color: #6b747e; min-height: 20px; }
+</style>
+<div id="line"><div id="rail"></div></div>
+<p id="tip"></p>
+<script type="module">
+  const STEP = 44, box = document.getElementById('line'), tip = document.getElementById('tip');
+  const say = (a, b) => ru ? a : b;
+  const place = new Map(), marks = new Map();
+  tip.textContent = say('Нажмите на станцию, чтобы попасть на неё.', 'Press a station to go there.');
+
+  const line = await net.request('line') ?? [];
+  box.style.height = (line.length - 1) * STEP + 32 + 'px';
+  const rail = document.getElementById('rail');
+  rail.style.top = '16px';
+  rail.style.height = (line.length - 1) * STEP + 'px';
+  line.forEach((s, i) => {
+    place.set(s.id, i);
+    const e = document.createElement('div');
+    e.className = 'station';
+    e.style.top = i * STEP + 'px';
+    e.append(document.createElement('i'));
+    const name = document.createElement('b'), people = document.createElement('small');
+    name.textContent = ru ? s.name : s.en ?? s.name;
+    people.textContent = s.waiting ? say('ждут ', 'waiting ') + s.waiting : '';
+    e.append(name, people);
+    e.addEventListener('click', async () => {
+      const ok = await net.request('go', s.id);
+      tip.textContent = ok ? name.textContent : say('Сначала выйдите из кабины.', 'Leave the cab first.');
+    });
+    box.append(e);
+  });
+
+  // поезд между станциями: чем ближе следующая, тем ближе значок
+  function where(t) {
+    if (place.has(t.at)) return place.get(t.at);
+    if (!place.has(t.next)) return null;
+    const next = place.get(t.next), before = marks.get(t.id)?.from ?? next;
+    const side = Math.sign(next - before) || 1;
+    return next - side * Math.min(0.85, (t.distance ?? 0) / 1500);
+  }
+  page.on('trains', list => {
+    const alive = new Set();
+    for (const t of list) {
+      const at = where(t);
+      if (at === null) continue;
+      alive.add(t.id);
+      let m = marks.get(t.id);
+      if (!m) {
+        m = { e: document.createElement('div') };
+        m.e.addEventListener('click', () => { tip.textContent = m.text; });
+        box.append(m.e);
+        marks.set(t.id, m);
+      }
+      if (place.has(t.at)) m.from = place.get(t.at);
+      m.e.className = t.driver ? 'train driven' : 'train';
+      m.e.textContent = t.speed;
+      m.e.style.top = at * STEP + 5 + 'px';
+      m.text = `${t.name}, ${t.speed} ${say('км/ч', 'km/h')}${t.driver ? ', ' + t.driver : ''}`;
+    }
+    for (const [id, m] of marks) {
+      if (!alive.has(id)) { m.e.remove(); marks.delete(id); }
+    }
+  });
+</script>
