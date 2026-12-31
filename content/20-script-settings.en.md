@@ -41,7 +41,7 @@ Fields that all settings have:
 Kinds of settings:
 
 - title: a heading that divides the window into parts. It has no value
-- toggle: yes or no. In the script it is true or false. The default is required here
+- toggle: yes or no. In the script it is true or false. Without a default it is false
 - number: a number. With min and max it is a slider, step is the step. Without a default it is min, without min it is 0
 - text: a string. max: how many characters can be typed, 1 to 1000, 200 if it is not given. Without a default it is empty
 - choice: one of the list options, up to 30 of them. Each is a string, a number or { value, name }. The script gets value. Without a default it is the first one
@@ -99,7 +99,7 @@ If the project does not start, look at the console: the game writes the number o
 - a key is repeated or has a space, a hyphen or letters that are not Latin
 - there is no name or it is longer than 60 characters
 - max is not greater than min
-- a toggle has no default, or the default does not fit: a text for a number, a colour without #, a value that is not in options
+- the default does not fit: a text for a number, a colour without #, a value that is not in options
 
 One file holds up to 60 items, headings count too. An addon with a mistake in settings.json cannot be sent to the Workshop.
 

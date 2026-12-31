@@ -1,6 +1,6 @@
 {
  "format": 1,
- "version": "43ba32a3d45b",
+ "version": "6bb6c116c2cc",
  "updated": "2026-12-31",
  "id": "script-settings",
  "number": 20,
@@ -57,7 +57,7 @@
    },
    {
     "type": "text",
-    "text": "- title: заголовок, чтобы разбить окно на части. Значения нет\n- toggle: да или нет. В скрипте это true или false. Здесь default обязателен\n- number: число. С min и max это ползунок, step задаёт шаг. Без default берётся min, а без него 0\n- text: строка. max: сколько знаков можно ввести, от 1 до 1000, без него 200. Без default пустая\n- choice: выбор из списка options, до 30 штук. Каждый вариант: строка, число или { value, name }. Скрипт получает value. Без default берётся первый\n- color: цвет строкой \"#RRGGBB\". Без default белый"
+    "text": "- title: заголовок, чтобы разбить окно на части. Значения нет\n- toggle: да или нет. В скрипте это true или false. Без default будет false\n- number: число. С min и max это ползунок, step задаёт шаг. Без default берётся min, а без него 0\n- text: строка. max: сколько знаков можно ввести, от 1 до 1000, без него 200. Без default пустая\n- choice: выбор из списка options, до 30 штук. Каждый вариант: строка, число или { value, name }. Скрипт получает value. Без default берётся первый\n- color: цвет строкой \"#RRGGBB\". Без default белый"
    },
    {
     "type": "text",
@@ -130,7 +130,7 @@
    },
    {
     "type": "text",
-    "text": "- это не JSON: лишняя запятая после последней строки, комментарий или кавычки не те\n- key повторяется или в нём русские буквы, пробел, дефис\n- нет name или он длиннее 60 знаков\n- max не больше min\n- у toggle нет default или default не подходит: текст вместо числа, цвет без #, варианта нет в options"
+    "text": "- это не JSON: лишняя запятая после последней строки, комментарий или кавычки не те\n- key повторяется или в нём русские буквы, пробел, дефис\n- нет name или он длиннее 60 знаков\n- max не больше min\n- default не подходит: текст вместо числа, цвет без #, варианта нет в options"
    },
    {
     "type": "text",
@@ -189,7 +189,7 @@
    },
    {
     "type": "text",
-    "text": "- title: a heading that divides the window into parts. It has no value\n- toggle: yes or no. In the script it is true or false. The default is required here\n- number: a number. With min and max it is a slider, step is the step. Without a default it is min, without min it is 0\n- text: a string. max: how many characters can be typed, 1 to 1000, 200 if it is not given. Without a default it is empty\n- choice: one of the list options, up to 30 of them. Each is a string, a number or { value, name }. The script gets value. Without a default it is the first one\n- color: a colour as a string \"#RRGGBB\". Without a default it is white"
+    "text": "- title: a heading that divides the window into parts. It has no value\n- toggle: yes or no. In the script it is true or false. Without a default it is false\n- number: a number. With min and max it is a slider, step is the step. Without a default it is min, without min it is 0\n- text: a string. max: how many characters can be typed, 1 to 1000, 200 if it is not given. Without a default it is empty\n- choice: one of the list options, up to 30 of them. Each is a string, a number or { value, name }. The script gets value. Without a default it is the first one\n- color: a colour as a string \"#RRGGBB\". Without a default it is white"
    },
    {
     "type": "text",
@@ -262,7 +262,7 @@
    },
    {
     "type": "text",
-    "text": "- it is not JSON: a comma after the last line, a comment or wrong quotes\n- a key is repeated or has a space, a hyphen or letters that are not Latin\n- there is no name or it is longer than 60 characters\n- max is not greater than min\n- a toggle has no default, or the default does not fit: a text for a number, a colour without #, a value that is not in options"
+    "text": "- it is not JSON: a comma after the last line, a comment or wrong quotes\n- a key is repeated or has a space, a hyphen or letters that are not Latin\n- there is no name or it is longer than 60 characters\n- max is not greater than min\n- the default does not fit: a text for a number, a colour without #, a value that is not in options"
    },
    {
     "type": "text",
