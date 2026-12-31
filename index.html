@@ -630,59 +630,119 @@ print(speed.value)
 speed.changed:connect(<i class="k">function</i>(v) print(<i class="s">"now"</i>, v) <i class="k">end</i>)</code></pre></div>
 <p>A setting is kept. Anybody can see it: !max_speed, those with the right to scripts change it: !max_speed 80. Names of commands in Latin letters. chat.announce(text) writes to all.</p>
 <p>When a command has the name of a command of the game (!speed, !kick), the one of the script works on this server. Settings in a window instead of the chat: see the part Settings of a script.</p></div></section>
-<section id="script-settings" class="card"><div lang="ru"><h2><a href="#script-settings">Настройки скрипта</a></h2><p>Автор описывает настройки в файле settings.json, а владелец сервера меняет их в готовом окне: переключатели, ползунки, списки, цвета и тексты. Код для этого править не нужно. Окно открывается кнопкой «Настройки» в редакторе скриптов и во вкладке «Установленное» Воркшопа.</p>
+<section id="script-settings" class="card"><div lang="ru"><h2><a href="#script-settings">Настройки скрипта</a></h2><p>Автор описывает настройки в файле settings.json, а владелец сервера меняет их в готовом окне: переключатели, ползунки, списки, цвета и тексты. Код для этого править не нужно, окно игра рисует сама.</p>
+<p>Как сделать:</p>
+<p>1. Добавьте в проект файл с именем settings.json, вид «текст».</p>
+<p>2. Опишите в нём настройки списком, как в примере ниже.</p>
+<p>3. В скрипте читайте их через settings.get("имя").</p>
+<p>4. Запустите проект и нажмите «Настройки» в редакторе скриптов. То же окно есть во вкладке «Установленное» Воркшопа.</p>
+<p>Пример settings.json:</p>
 <div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>[
   { <i class="s">"type"</i>: <i class="s">"title"</i>, <i class="s">"name"</i>: { <i class="s">"ru"</i>: <i class="s">"Скорость"</i>, <i class="s">"en"</i>: <i class="s">"Speed"</i> } },
   { <i class="s">"key"</i>: <i class="s">"on"</i>, <i class="s">"type"</i>: <i class="s">"toggle"</i>, <i class="s">"name"</i>: { <i class="s">"ru"</i>: <i class="s">"Ограничивать"</i>, <i class="s">"en"</i>: <i class="s">"Limit it"</i> }, <i class="s">"default"</i>: <i class="k">true</i> },
-  { <i class="s">"key"</i>: <i class="s">"max"</i>, <i class="s">"type"</i>: <i class="s">"number"</i>, <i class="s">"name"</i>: <i class="s">"Max"</i>, <i class="s">"default"</i>: <i class="n">60</i>, <i class="s">"min"</i>: <i class="n">20</i>, <i class="s">"max"</i>: <i class="n">90</i>, <i class="s">"step"</i>: <i class="n">5</i>, <i class="s">"needs"</i>: <i class="s">"on"</i> },
-  { <i class="s">"key"</i>: <i class="s">"hello"</i>, <i class="s">"type"</i>: <i class="s">"text"</i>, <i class="s">"name"</i>: <i class="s">"Hello"</i>, <i class="s">"default"</i>: <i class="s">"Добро пожаловать"</i>, <i class="s">"max"</i>: <i class="n">100</i> },
-  { <i class="s">"key"</i>: <i class="s">"place"</i>, <i class="s">"type"</i>: <i class="s">"choice"</i>, <i class="s">"name"</i>: <i class="s">"Place"</i>, <i class="s">"default"</i>: <i class="s">"left"</i>,
-    <i class="s">"options"</i>: [ <i class="s">"left"</i>, { <i class="s">"value"</i>: <i class="s">"right"</i>, <i class="s">"name"</i>: { <i class="s">"ru"</i>: <i class="s">"справа"</i>, <i class="s">"en"</i>: <i class="s">"right"</i> } } ] },
-  { <i class="s">"key"</i>: <i class="s">"color"</i>, <i class="s">"type"</i>: <i class="s">"color"</i>, <i class="s">"name"</i>: <i class="s">"Color"</i>, <i class="s">"default"</i>: <i class="s">"#E53935"</i> }
+  { <i class="s">"key"</i>: <i class="s">"max"</i>, <i class="s">"type"</i>: <i class="s">"number"</i>, <i class="s">"name"</i>: { <i class="s">"ru"</i>: <i class="s">"Не больше, км/ч"</i>, <i class="s">"en"</i>: <i class="s">"At most, km/h"</i> },
+    <i class="s">"default"</i>: <i class="n">60</i>, <i class="s">"min"</i>: <i class="n">20</i>, <i class="s">"max"</i>: <i class="n">90</i>, <i class="s">"step"</i>: <i class="n">5</i>, <i class="s">"needs"</i>: <i class="s">"on"</i> },
+  { <i class="s">"key"</i>: <i class="s">"hello"</i>, <i class="s">"type"</i>: <i class="s">"text"</i>, <i class="s">"name"</i>: { <i class="s">"ru"</i>: <i class="s">"Приветствие"</i>, <i class="s">"en"</i>: <i class="s">"Greeting"</i> }, <i class="s">"default"</i>: <i class="s">"Добро пожаловать"</i>, <i class="s">"max"</i>: <i class="n">100</i> },
+  { <i class="s">"key"</i>: <i class="s">"place"</i>, <i class="s">"type"</i>: <i class="s">"choice"</i>, <i class="s">"name"</i>: { <i class="s">"ru"</i>: <i class="s">"Место"</i>, <i class="s">"en"</i>: <i class="s">"Place"</i> }, <i class="s">"default"</i>: <i class="s">"left"</i>,
+    <i class="s">"options"</i>: [
+      { <i class="s">"value"</i>: <i class="s">"left"</i>, <i class="s">"name"</i>: { <i class="s">"ru"</i>: <i class="s">"слева"</i>, <i class="s">"en"</i>: <i class="s">"left"</i> } },
+      { <i class="s">"value"</i>: <i class="s">"right"</i>, <i class="s">"name"</i>: { <i class="s">"ru"</i>: <i class="s">"справа"</i>, <i class="s">"en"</i>: <i class="s">"right"</i> } }
+    ] },
+  { <i class="s">"key"</i>: <i class="s">"color"</i>, <i class="s">"type"</i>: <i class="s">"color"</i>, <i class="s">"name"</i>: { <i class="s">"ru"</i>: <i class="s">"Цвет"</i>, <i class="s">"en"</i>: <i class="s">"Colour"</i> }, <i class="s">"default"</i>: <i class="s">"#E53935"</i> }
 ]</code></pre></div>
-<p>Поля каждой настройки:</p>
-<p>type: title (заголовок, без key), toggle (да или нет), number (с min и max это ползунок, step задаёт шаг), text (max: сколько знаков, до 1000), choice (options: до 30 строк, чисел или { value, name }), color ("#RRGGBB").</p>
-<p>key: имя для скрипта, латинские буквы, цифры и _. name: подпись, одна строка или { ru, en }. about: пояснение мелким шрифтом. default: значение по умолчанию. needs: показывать, только пока включён этот toggle. private: true: значение не уходит на клиенты.</p>
-<p>В скрипте, на сервере и на клиенте:</p>
-<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>print(settings.get(<i class="s">"max"</i>))              <i class="c">-- что сейчас выбрано</i>
-<i class="k">for</i> key, value <i class="k">in</i> settings.all() <i class="k">do</i> print(key, value) <i class="k">end</i>
-
-settings.changed:connect(<i class="k">function</i>(key, value)   <i class="c">-- владелец что-то поменял, скрипт уже работает</i>
+<p>Поля, общие для всех настроек:</p>
+<p>- type: вид настройки, обязательно, список ниже<br>- key: имя для скрипта, обязательно (кроме title). Латинские буквы, цифры и _, до 40 знаков, без повторов<br>- name: подпись в окне, обязательно, до 60 знаков. Одна строка или { ru, en }<br>- about: пояснение мелким шрифтом, до 300 знаков, тоже строка или { ru, en }<br>- default: значение, пока владелец ничего не выбрал<br>- needs: key переключателя. Настройка видна, только пока он включён<br>- private: true, если значение нельзя отправлять игрокам</p>
+<p>Виды настроек:</p>
+<p>- title: заголовок, чтобы разбить окно на части. Значения нет<br>- toggle: да или нет. В скрипте это true или false. Здесь default обязателен<br>- number: число. С min и max это ползунок, step задаёт шаг. Без default берётся min, а без него 0<br>- text: строка. max: сколько знаков можно ввести, от 1 до 1000, без него 200. Без default пустая<br>- choice: выбор из списка options, до 30 штук. Каждый вариант: строка, число или { value, name }. Скрипт получает value. Без default берётся первый<br>- color: цвет строкой "#RRGGBB". Без default белый</p>
+<p>Прочитать в скрипте, одинаково на сервере и на клиенте:</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>print(settings.get(<i class="s">"max"</i>))                       <i class="c">-- 60</i>
+<i class="k">for</i> key, value <i class="k">in</i> settings.all() <i class="k">do</i>
+    print(key, value)
+<i class="k">end</i>
+<i class="k">local</i> color = Color3.fromHex(settings.get(<i class="s">"color"</i>))   <i class="c">-- строка "#E53935" в цвет</i></code></pre></div>
+<p>Изменения приходят сразу, перезапускать скрипт не нужно. Если вы читаете settings.get там, где значение используется, делать больше ничего не надо. Если что-то построено заранее, ловите событие:</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>settings.changed:connect(<i class="k">function</i>(key, value)
     <i class="k">if</i> key == <i class="s">"color"</i> <i class="k">then</i>
         panel.color = Color3.fromHex(value)
     <i class="k">end</i>
 <i class="k">end</i>)</code></pre></div>
-<p>Только на сервере скрипт может поменять настройку сам, значение сохранится:</p>
-<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>settings.set(<i class="s">"max"</i>, <i class="n">70</i>)</code></pre></div>
-<p>Изменения приходят сразу, перезапускать скрипт не нужно. На экране загрузки в loading.html настройки лежат в переменной settings: settings.color.</p>
-<p>Если у под-сервера включены свои настройки, у него и свои значения. При обновлении дополнения из Воркшопа выбранные значения остаются. Не меняйте key между версиями: по нему значение и находится.</p>
-<p>Чем это отличается от cvar: cvar меняют командой в чате, settings меняют в окне. Для дополнений Воркшопа используйте settings.</p></div><div lang="en"><h2><a href="#script-settings">Settings of a script</a></h2><p>The author describes the settings in the file settings.json, the owner of a server changes them in a ready window: switches, sliders, lists, colours and texts. Nobody has to edit the code for that. The window opens with the button Settings in the script editor and on the tab Installed of the Workshop.</p>
+<p>Скрипт может поменять настройку сам. Только на сервере, значение сохранится, владелец увидит его в окне:</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>concommand.Add(<i class="s">"faster"</i>, <i class="k">function</i>(player)
+    <i class="k">if</i> player.isOwner <i class="k">then</i>
+        settings.set(<i class="s">"max"</i>, settings.get(<i class="s">"max"</i>) + <i class="n">5</i>)
+    <i class="k">end</i>
+<i class="k">end</i>, <i class="s">"adds 5 km/h"</i>)</code></pre></div>
+<p>Число само округляется до step и не выходит за min и max. Остальное должно подходить к виду настройки, иначе будет ошибка. Менять можно не чаще 5 раз в секунду, поэтому счётчики и прогресс игроков храните в data, а не здесь.</p>
+<p>Скрытые настройки. Клиентский код и значения настроек уходят игрокам. Ключ к своему сайту или секретное слово помечайте private:</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>{ <i class="s">"key"</i>: <i class="s">"token"</i>, <i class="s">"type"</i>: <i class="s">"text"</i>, <i class="s">"name"</i>: <i class="s">"Token"</i>, <i class="s">"private"</i>: <i class="k">true</i> }</code></pre></div>
+<p>На сервере settings.get("token") вернёт значение, на клиенте такой настройки нет: get выдаст ошибку, а all её не покажет.</p>
+<p>Экран загрузки. В loading.html настройки лежат в готовой переменной settings, private там тоже нет:</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="k">&lt;script</i><i class="k">&gt;</i>
+  document.body.style.background = settings.color;
+<i class="k">&lt;/script</i><i class="k">&gt;</i></code></pre></div>
+<p>Кто меняет и где хранится. Менять может владелец сервера и тот, кому он дал право на скрипты. Значения лежат на сервере, где стоит скрипт. Если у под-сервера включены свои настройки, у него и свои значения. Тексты проходят через фильтр Roblox. Кнопка сброса возвращает всё к default.</p>
+<p>Обновления. При обновлении дополнения из Воркшопа выбранные значения остаются: игра находит их по key. Поэтому:</p>
+<p>- не меняйте key между версиями, name и about менять можно<br>- новые настройки добавляйте с подходящим default, у всех сначала будет он<br>- если старое значение больше не подходит (убран вариант из options, другой type), вместо него действует default</p>
+<p>Если проект не запускается, посмотрите консоль: игра пишет номер настройки и что в ней не так. Частые причины:</p>
+<p>- это не JSON: лишняя запятая после последней строки, комментарий или кавычки не те<br>- key повторяется или в нём русские буквы, пробел, дефис<br>- нет name или он длиннее 60 знаков<br>- max не больше min<br>- у toggle нет default или default не подходит: текст вместо числа, цвет без #, варианта нет в options</p>
+<p>В одном файле до 60 строк списка, заголовки тоже считаются. Дополнение с ошибкой в settings.json в Воркшоп не отправить.</p>
+<p>Чем это отличается от cvar: cvar меняют командой в чате, settings меняют в окне. Для дополнений Воркшопа используйте settings. Готовый проект целиком: пример «Приветствие с настройками».</p></div><div lang="en"><h2><a href="#script-settings">Settings of a script</a></h2><p>The author describes the settings in the file settings.json, the owner of a server changes them in a ready window: switches, sliders, lists, colours and texts. Nobody has to edit the code for that, the game draws the window itself.</p>
+<p>How to make them:</p>
+<p>1. Add a file named settings.json to the project, its kind is text.</p>
+<p>2. Describe the settings in it as a list, like in the example below.</p>
+<p>3. Read them in the script with settings.get("name").</p>
+<p>4. Run the project and press Settings in the script editor. The same window is on the tab Installed of the Workshop.</p>
+<p>An example of settings.json:</p>
 <div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>[
   { <i class="s">"type"</i>: <i class="s">"title"</i>, <i class="s">"name"</i>: { <i class="s">"ru"</i>: <i class="s">"Скорость"</i>, <i class="s">"en"</i>: <i class="s">"Speed"</i> } },
   { <i class="s">"key"</i>: <i class="s">"on"</i>, <i class="s">"type"</i>: <i class="s">"toggle"</i>, <i class="s">"name"</i>: { <i class="s">"ru"</i>: <i class="s">"Ограничивать"</i>, <i class="s">"en"</i>: <i class="s">"Limit it"</i> }, <i class="s">"default"</i>: <i class="k">true</i> },
-  { <i class="s">"key"</i>: <i class="s">"max"</i>, <i class="s">"type"</i>: <i class="s">"number"</i>, <i class="s">"name"</i>: <i class="s">"Max"</i>, <i class="s">"default"</i>: <i class="n">60</i>, <i class="s">"min"</i>: <i class="n">20</i>, <i class="s">"max"</i>: <i class="n">90</i>, <i class="s">"step"</i>: <i class="n">5</i>, <i class="s">"needs"</i>: <i class="s">"on"</i> },
-  { <i class="s">"key"</i>: <i class="s">"hello"</i>, <i class="s">"type"</i>: <i class="s">"text"</i>, <i class="s">"name"</i>: <i class="s">"Hello"</i>, <i class="s">"default"</i>: <i class="s">"Welcome"</i>, <i class="s">"max"</i>: <i class="n">100</i> },
-  { <i class="s">"key"</i>: <i class="s">"place"</i>, <i class="s">"type"</i>: <i class="s">"choice"</i>, <i class="s">"name"</i>: <i class="s">"Place"</i>, <i class="s">"default"</i>: <i class="s">"left"</i>,
-    <i class="s">"options"</i>: [ <i class="s">"left"</i>, { <i class="s">"value"</i>: <i class="s">"right"</i>, <i class="s">"name"</i>: { <i class="s">"ru"</i>: <i class="s">"справа"</i>, <i class="s">"en"</i>: <i class="s">"right"</i> } } ] },
-  { <i class="s">"key"</i>: <i class="s">"color"</i>, <i class="s">"type"</i>: <i class="s">"color"</i>, <i class="s">"name"</i>: <i class="s">"Color"</i>, <i class="s">"default"</i>: <i class="s">"#E53935"</i> }
+  { <i class="s">"key"</i>: <i class="s">"max"</i>, <i class="s">"type"</i>: <i class="s">"number"</i>, <i class="s">"name"</i>: { <i class="s">"ru"</i>: <i class="s">"Не больше, км/ч"</i>, <i class="s">"en"</i>: <i class="s">"At most, km/h"</i> },
+    <i class="s">"default"</i>: <i class="n">60</i>, <i class="s">"min"</i>: <i class="n">20</i>, <i class="s">"max"</i>: <i class="n">90</i>, <i class="s">"step"</i>: <i class="n">5</i>, <i class="s">"needs"</i>: <i class="s">"on"</i> },
+  { <i class="s">"key"</i>: <i class="s">"hello"</i>, <i class="s">"type"</i>: <i class="s">"text"</i>, <i class="s">"name"</i>: { <i class="s">"ru"</i>: <i class="s">"Приветствие"</i>, <i class="s">"en"</i>: <i class="s">"Greeting"</i> }, <i class="s">"default"</i>: <i class="s">"Welcome"</i>, <i class="s">"max"</i>: <i class="n">100</i> },
+  { <i class="s">"key"</i>: <i class="s">"place"</i>, <i class="s">"type"</i>: <i class="s">"choice"</i>, <i class="s">"name"</i>: { <i class="s">"ru"</i>: <i class="s">"Место"</i>, <i class="s">"en"</i>: <i class="s">"Place"</i> }, <i class="s">"default"</i>: <i class="s">"left"</i>,
+    <i class="s">"options"</i>: [
+      { <i class="s">"value"</i>: <i class="s">"left"</i>, <i class="s">"name"</i>: { <i class="s">"ru"</i>: <i class="s">"слева"</i>, <i class="s">"en"</i>: <i class="s">"left"</i> } },
+      { <i class="s">"value"</i>: <i class="s">"right"</i>, <i class="s">"name"</i>: { <i class="s">"ru"</i>: <i class="s">"справа"</i>, <i class="s">"en"</i>: <i class="s">"right"</i> } }
+    ] },
+  { <i class="s">"key"</i>: <i class="s">"color"</i>, <i class="s">"type"</i>: <i class="s">"color"</i>, <i class="s">"name"</i>: { <i class="s">"ru"</i>: <i class="s">"Цвет"</i>, <i class="s">"en"</i>: <i class="s">"Colour"</i> }, <i class="s">"default"</i>: <i class="s">"#E53935"</i> }
 ]</code></pre></div>
-<p>The fields of a setting:</p>
-<p>type: title (a heading, no key), toggle (yes or no), number (with min and max it is a slider, step is the step), text (max: how many characters, up to 1000), choice (options: up to 30 strings, numbers or { value, name }), color ("#RRGGBB").</p>
-<p>key: the name for the script, latin letters, digits and _. name: the caption, one string or { ru, en }. about: an explanation in small letters. default: the value at first. needs: shown only while this toggle is on. private: true: the value is not sent to the clients.</p>
-<p>In a script, on the server and on a client:</p>
-<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>print(settings.get(<i class="s">"max"</i>))              <i class="c">-- what is chosen now</i>
-<i class="k">for</i> key, value <i class="k">in</i> settings.all() <i class="k">do</i> print(key, value) <i class="k">end</i>
-
-settings.changed:connect(<i class="k">function</i>(key, value)   <i class="c">-- the owner changed something while the script runs</i>
+<p>Fields that all settings have:</p>
+<p>- type: the kind of the setting, required, the list is below<br>- key: the name for the script, required (but not for title). Latin letters, digits and _, up to 40 characters, no repeats<br>- name: the caption in the window, required, up to 60 characters. One string or { ru, en }<br>- about: an explanation in small letters, up to 300 characters, a string or { ru, en } too<br>- default: the value until the owner chooses one<br>- needs: the key of a toggle. The setting is shown only while it is on<br>- private: true when the value must not be sent to the players</p>
+<p>Kinds of settings:</p>
+<p>- title: a heading that divides the window into parts. It has no value<br>- toggle: yes or no. In the script it is true or false. The default is required here<br>- number: a number. With min and max it is a slider, step is the step. Without a default it is min, without min it is 0<br>- text: a string. max: how many characters can be typed, 1 to 1000, 200 if it is not given. Without a default it is empty<br>- choice: one of the list options, up to 30 of them. Each is a string, a number or { value, name }. The script gets value. Without a default it is the first one<br>- color: a colour as a string "#RRGGBB". Without a default it is white</p>
+<p>Reading in a script, the same on the server and on a client:</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>print(settings.get(<i class="s">"max"</i>))                       <i class="c">-- 60</i>
+<i class="k">for</i> key, value <i class="k">in</i> settings.all() <i class="k">do</i>
+    print(key, value)
+<i class="k">end</i>
+<i class="k">local</i> color = Color3.fromHex(settings.get(<i class="s">"color"</i>))   <i class="c">-- the string "#E53935" to a colour</i></code></pre></div>
+<p>Changes come at once, the script need not be started again. If you call settings.get where the value is used, nothing else is needed. If something was built beforehand, listen to the event:</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>settings.changed:connect(<i class="k">function</i>(key, value)
     <i class="k">if</i> key == <i class="s">"color"</i> <i class="k">then</i>
         panel.color = Color3.fromHex(value)
     <i class="k">end</i>
 <i class="k">end</i>)</code></pre></div>
-<p>Only on the server a script may change a setting itself, the value is kept:</p>
-<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>settings.set(<i class="s">"max"</i>, <i class="n">70</i>)</code></pre></div>
-<p>Changes come at once, the script need not be started again. On the loading screen the settings are in the variable settings of loading.html: settings.color.</p>
-<p>A sub-server with settings of its own has values of its own too. When an addon of the Workshop is updated, the chosen values stay. Do not change a key between versions: the value is found by it.</p>
-<p>How it differs from cvar: a cvar is changed by a command in the chat, settings are changed in a window. Use settings for addons of the Workshop.</p></div></section>
+<p>A script may change a setting itself. Only on the server, the value is kept and the owner sees it in the window:</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>concommand.Add(<i class="s">"faster"</i>, <i class="k">function</i>(player)
+    <i class="k">if</i> player.isOwner <i class="k">then</i>
+        settings.set(<i class="s">"max"</i>, settings.get(<i class="s">"max"</i>) + <i class="n">5</i>)
+    <i class="k">end</i>
+<i class="k">end</i>, <i class="s">"adds 5 km/h"</i>)</code></pre></div>
+<p>A number is rounded to step and stays between min and max. Anything else must fit the kind of the setting, or there is an error. It can be changed at most 5 times a second, so keep counters and the progress of players in data, not here.</p>
+<p>Hidden settings. The code of a client and the values of the settings are sent to the players. Mark a key to your site or a secret word as private:</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>{ <i class="s">"key"</i>: <i class="s">"token"</i>, <i class="s">"type"</i>: <i class="s">"text"</i>, <i class="s">"name"</i>: <i class="s">"Token"</i>, <i class="s">"private"</i>: <i class="k">true</i> }</code></pre></div>
+<p>On the server settings.get("token") returns the value. A client has no such setting: get gives an error and all does not list it.</p>
+<p>The loading screen. In loading.html the settings are in the ready variable settings, again without the private ones:</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="k">&lt;script</i><i class="k">&gt;</i>
+  document.body.style.background = settings.color;
+<i class="k">&lt;/script</i><i class="k">&gt;</i></code></pre></div>
+<p>Who changes them and where they are kept. The owner of the server and those given the right to scripts can change them. The values belong to the server where the script is. A sub-server with settings of its own has values of its own too. Texts go through the filter of Roblox. The reset button brings everything back to default.</p>
+<p>Updates. When an addon of the Workshop is updated, the chosen values stay: the game finds them by key. So:</p>
+<p>- do not change a key between versions, name and about may change<br>- give new settings a sensible default, everybody starts with it<br>- when an old value does not fit any more (an option was removed, another type), the default is used instead of it</p>
+<p>If the project does not start, look at the console: the game writes the number of the setting and what is wrong with it. Common reasons:</p>
+<p>- it is not JSON: a comma after the last line, a comment or wrong quotes<br>- a key is repeated or has a space, a hyphen or letters that are not Latin<br>- there is no name or it is longer than 60 characters<br>- max is not greater than min<br>- a toggle has no default, or the default does not fit: a text for a number, a colour without #, a value that is not in options</p>
+<p>One file holds up to 60 items, headings count too. An addon with a mistake in settings.json cannot be sent to the Workshop.</p>
+<p>How it differs from cvar: a cvar is changed by a command in the chat, settings are changed in a window. Use settings for addons of the Workshop. A whole ready project: the example Greeting with settings.</p></div></section>
 <section id="the-internet" class="card"><div lang="ru"><h2><a href="#the-internet">Интернет</a></h2><p>Только на сервере и только сайты, которые разрешил владелец сервера: проект, кнопка «Интернет». Проект покажет там адреса, найденные в коде.</p>
 <div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="k">local</i> ok, r = pcall(http.request, {
     url = <i class="s">"https://api.site.com/scores"</i>, method = <i class="s">"POST"</i>,
@@ -2315,7 +2375,7 @@ const docs = await r.json();
 for (const s of docs.sections) console.log(s.id, s.title.ru, s.ru.length);</code></pre></div>
 <p><span lang="ru">Поле version меняется вместе с содержанием. Поле format сменится, только если изменится устройство JSON.</span><span lang="en">The field version changes with the contents. The field format changes only if the structure of the JSON does.</span></p>
 </section>
-<footer class="dim" style="padding: 8px 24px"><p><span lang="ru">Обновлено</span><span lang="en">Updated</span> 2026-12-30, fd4e4b023ffb</p></footer>
+<footer class="dim" style="padding: 8px 24px"><p><span lang="ru">Обновлено</span><span lang="en">Updated</span> 2026-12-31, 43ba32a3d45b</p></footer>
 </main>
 </div>
 <div id="snack" role="status"></div>
