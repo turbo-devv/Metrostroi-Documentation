@@ -100,8 +100,10 @@ details .code { margin: 0; border-width: 1px 0 0; border-radius: 0; } details pr
 <li><a href="#the-network"><span lang="ru">Сеть</span><span lang="en">The network</span></a></li>
 <li><a href="#what-is-kept"><span lang="ru">Память</span><span lang="en">What is kept</span></a></li>
 <li><a href="#commands-settings"><span lang="ru">Команды, настройки</span><span lang="en">Commands, settings</span></a></li>
+<li><a href="#script-settings"><span lang="ru">Настройки скрипта</span><span lang="en">Settings of a script</span></a></li>
 <li><a href="#the-internet"><span lang="ru">Интернет</span><span lang="en">The internet</span></a></li>
 <li><a href="#sound"><span lang="ru">Звук</span><span lang="en">Sound</span></a></li>
+<li><a href="#workshop"><span lang="ru">Воркшоп</span><span lang="en">The Workshop</span></a></li>
 <li><a href="#limits"><span lang="ru">Пределы</span><span lang="en">Limits</span></a></li>
 <li class="gap"><a href="#examples"><span lang="ru">Примеры</span><span lang="en">Examples</span></a></li>
 <li><a href="#api">JSON API</a></li>
@@ -231,7 +233,7 @@ power.rail = <i class="k">false</i>           <i class="c">-- power.stations, po
 passengers.density = <i class="n">150</i>     <i class="c">-- percent; passengers.rush</i>
 timetable.interval = <i class="n">120</i>     <i class="c">-- seconds between trains</i></code></pre></div></div></section>
 <section id="players" class="card"><div lang="ru"><h2><a href="#players">Игроки</a></h2><p>players.list(), players.get(имя или номер). Игрок: id, name, displayName, here, position, health, maxHealth, driving, train, trains, isOwner, rank, language, phone, item, items, vars (таблица для своих значений).</p>
-<p>Менять (сервер): health, maxHealth, walkSpeed, jumpHeight, frozen, muted.</p>
+<p>Менять (сервер): health, maxHealth, walkSpeed, jumpHeight, size (1: обычный размер, от 0.2 до 5), frozen, muted.</p>
 <p>Действия: p:tell(текст), p:damage(n), p:teleport(станция, место, поезд или игрок), p:launch(Vector3), p:enterCab(поезд), p:exitCab(), p:respawn(), p:kick(причина), p:give(предмет), p:take(предмет), p:can(право). Права сервера: server.permissions(). Владельца выгнать нельзя.</p>
 <p>Свои роли удобно хранить в data:</p>
 <div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="k">local</i> roles = data.get(<i class="s">"roles"</i>, {})
@@ -244,7 +246,7 @@ hook.Add(<i class="s">"CanDrive"</i>, <i class="s">"roles"</i>, <i class="k">fun
         <i class="k">return</i> <i class="k">false</i>
     <i class="k">end</i>
 <i class="k">end</i>)</code></pre></div></div><div lang="en"><h2><a href="#players">Players</a></h2><p>players.list(), players.get(name or id). A player: id, name, displayName, here, position, health, maxHealth, driving, train, trains, isOwner, rank, language, phone, item, items, vars (a table for values of yours).</p>
-<p>To set (server): health, maxHealth, walkSpeed, jumpHeight, frozen, muted.</p>
+<p>To set (server): health, maxHealth, walkSpeed, jumpHeight, size (1 is usual, from 0.2 to 5), frozen, muted.</p>
 <p>Actions: p:tell(text), p:damage(n), p:teleport(station, place, train or player), p:launch(Vector3), p:enterCab(train), p:exitCab(), p:respawn(), p:kick(reason), p:give(item), p:take(item), p:can(right). The rights of the server: server.permissions(). The owner cannot be kicked.</p>
 <p>Roles of your own are kept in data:</p>
 <div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="k">local</i> roles = data.get(<i class="s">"roles"</i>, {})
@@ -506,7 +508,7 @@ interface.style(<i class="s">"settings"</i>, <i class="k">nil</i>)      <i class
   document.getElementById(<i class="s">'name'</i>).textContent = map;      <i class="c">// название карты</i>
   page.on(<i class="s">'progress'</i>, p =&gt; document.getElementById(<i class="s">'done'</i>).style.width = p + <i class="s">'%'</i>);
 <i class="k">&lt;/script</i><i class="k">&gt;</i></code></pre></div>
-<p>В это время карты ещё нет, поэтому здесь работают только HTML, CSS и JavaScript: map (название), page.on("progress") (проценты от 0 до 100), таймеры, анимации, картинки по номеру ассета. Нет net, lua.trains и сайтов. Внизу игра пишет, чей это экран. Если на странице ошибка, останется обычный экран загрузки.</p>
+<p>В это время карты ещё нет, поэтому здесь работают только HTML, CSS и JavaScript: map (название), settings (значения из settings.json), ru (true у русского игрока), page.on("progress") (проценты от 0 до 100), таймеры, анимации, картинки по номеру ассета. Нет net, lua.trains и сайтов. Внизу игра пишет, чей это экран. Если на странице ошибка, останется обычный экран загрузки.</p>
 <p>Самый первый экран, до входа на сервер и списка карт, заменить нельзя: сервер ещё ничего не прислал.</p></div><div lang="en"><h2><a href="#loading-screen">The loading screen</a></h2><p>Put a file loading.html into a project and switch on its "Autostart". The page takes the place of the black screen while the map loads for a player. If several projects have such a file, one of them is taken.</p>
 <div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="c">&lt;!-- loading.html --&gt;</i>
 <i class="k">&lt;style</i><i class="k">&gt;</i>
@@ -521,7 +523,7 @@ interface.style(<i class="s">"settings"</i>, <i class="k">nil</i>)      <i class
   document.getElementById(<i class="s">'name'</i>).textContent = map;      <i class="c">// the name of the map</i>
   page.on(<i class="s">'progress'</i>, p =&gt; document.getElementById(<i class="s">'done'</i>).style.width = p + <i class="s">'%'</i>);
 <i class="k">&lt;/script</i><i class="k">&gt;</i></code></pre></div>
-<p>There is no map yet at that time, so only HTML, CSS and JavaScript work here: map (its name), page.on("progress") (percent from 0 to 100), timers, animations, pictures by the number of the asset. No net, no lua.trains, no sites. The game writes at the bottom whose screen it is. If the page has an error, the usual loading screen stays.</p>
+<p>There is no map yet at that time, so only HTML, CSS and JavaScript work here: map (its name), settings (the values of settings.json), ru (true for a Russian player), page.on("progress") (percent from 0 to 100), timers, animations, pictures by the number of the asset. No net, no lua.trains, no sites. The game writes at the bottom whose screen it is. If the page has an error, the usual loading screen stays.</p>
 <p>The very first screen, before the server and the list of maps, cannot be replaced: the server has not sent anything yet.</p></div></section>
 <section id="fonts" class="card"><div lang="ru"><h2><a href="#fonts">Шрифты</a></h2><p>В CSS и в окнах Lua работают все шрифты Roblox по имени, любая жирность от 100 до 900 и курсив:</p>
 <div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>h1 { <i class="k">font-family</i>: Oswald, sans-serif; <i class="k">font-weight</i>: 700; }
@@ -618,14 +620,69 @@ print(table.concat(data.keys(), <i class="s">", "</i>))</code></pre></div>
 <i class="k">local</i> speed = cvar.create(<i class="s">"max_speed"</i>, <i class="n">60</i>, <i class="s">"km/h, the fastest"</i>)
 print(speed.value)
 speed.changed:connect(<i class="k">function</i>(v) print(<i class="s">"now"</i>, v) <i class="k">end</i>)</code></pre></div>
-<p>Настройка сохраняется. Посмотреть её может каждый: !max_speed, поменять те, у кого есть право на скрипты: !max_speed 80. Имена команд латинскими буквами. chat.announce(текст) пишет всем.</p></div><div lang="en"><h2><a href="#commands-settings">Commands, settings</a></h2><div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>concommand.Add(<i class="s">"restart_round"</i>, <i class="k">function</i>(player, args)   <i class="c">-- the console F6 and !restart_round in the chat</i>
+<p>Настройка сохраняется. Посмотреть её может каждый: !max_speed, поменять те, у кого есть право на скрипты: !max_speed 80. Имена команд латинскими буквами. chat.announce(текст) пишет всем.</p>
+<p>Если имя команды совпадает с командой игры (!speed, !kick), на этом сервере работает команда скрипта. Настройки в окне, а не в чате: смотрите раздел «Настройки скрипта».</p></div><div lang="en"><h2><a href="#commands-settings">Commands, settings</a></h2><div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>concommand.Add(<i class="s">"restart_round"</i>, <i class="k">function</i>(player, args)   <i class="c">-- the console F6 and !restart_round in the chat</i>
     <i class="k">if</i> player.isOwner <i class="k">then</i> print(<i class="s">"restart"</i>, args[<i class="n">1</i>]) <i class="k">end</i>
 <i class="k">end</i>, <i class="s">"restarts the round"</i>)
 
 <i class="k">local</i> speed = cvar.create(<i class="s">"max_speed"</i>, <i class="n">60</i>, <i class="s">"km/h, the fastest"</i>)
 print(speed.value)
 speed.changed:connect(<i class="k">function</i>(v) print(<i class="s">"now"</i>, v) <i class="k">end</i>)</code></pre></div>
-<p>A setting is kept. Anybody can see it: !max_speed, those with the right to scripts change it: !max_speed 80. Names of commands in Latin letters. chat.announce(text) writes to all.</p></div></section>
+<p>A setting is kept. Anybody can see it: !max_speed, those with the right to scripts change it: !max_speed 80. Names of commands in Latin letters. chat.announce(text) writes to all.</p>
+<p>When a command has the name of a command of the game (!speed, !kick), the one of the script works on this server. Settings in a window instead of the chat: see the part Settings of a script.</p></div></section>
+<section id="script-settings" class="card"><div lang="ru"><h2><a href="#script-settings">Настройки скрипта</a></h2><p>Автор описывает настройки в файле settings.json, а владелец сервера меняет их в готовом окне: переключатели, ползунки, списки, цвета и тексты. Код для этого править не нужно. Окно открывается кнопкой «Настройки» в редакторе скриптов и во вкладке «Установленное» Воркшопа.</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>[
+  { <i class="s">"type"</i>: <i class="s">"title"</i>, <i class="s">"name"</i>: { <i class="s">"ru"</i>: <i class="s">"Скорость"</i>, <i class="s">"en"</i>: <i class="s">"Speed"</i> } },
+  { <i class="s">"key"</i>: <i class="s">"on"</i>, <i class="s">"type"</i>: <i class="s">"toggle"</i>, <i class="s">"name"</i>: { <i class="s">"ru"</i>: <i class="s">"Ограничивать"</i>, <i class="s">"en"</i>: <i class="s">"Limit it"</i> }, <i class="s">"default"</i>: <i class="k">true</i> },
+  { <i class="s">"key"</i>: <i class="s">"max"</i>, <i class="s">"type"</i>: <i class="s">"number"</i>, <i class="s">"name"</i>: <i class="s">"Max"</i>, <i class="s">"default"</i>: <i class="n">60</i>, <i class="s">"min"</i>: <i class="n">20</i>, <i class="s">"max"</i>: <i class="n">90</i>, <i class="s">"step"</i>: <i class="n">5</i>, <i class="s">"needs"</i>: <i class="s">"on"</i> },
+  { <i class="s">"key"</i>: <i class="s">"hello"</i>, <i class="s">"type"</i>: <i class="s">"text"</i>, <i class="s">"name"</i>: <i class="s">"Hello"</i>, <i class="s">"default"</i>: <i class="s">"Добро пожаловать"</i>, <i class="s">"max"</i>: <i class="n">100</i> },
+  { <i class="s">"key"</i>: <i class="s">"place"</i>, <i class="s">"type"</i>: <i class="s">"choice"</i>, <i class="s">"name"</i>: <i class="s">"Place"</i>, <i class="s">"default"</i>: <i class="s">"left"</i>,
+    <i class="s">"options"</i>: [ <i class="s">"left"</i>, { <i class="s">"value"</i>: <i class="s">"right"</i>, <i class="s">"name"</i>: { <i class="s">"ru"</i>: <i class="s">"справа"</i>, <i class="s">"en"</i>: <i class="s">"right"</i> } } ] },
+  { <i class="s">"key"</i>: <i class="s">"color"</i>, <i class="s">"type"</i>: <i class="s">"color"</i>, <i class="s">"name"</i>: <i class="s">"Color"</i>, <i class="s">"default"</i>: <i class="s">"#E53935"</i> }
+]</code></pre></div>
+<p>Поля каждой настройки:</p>
+<p>type: title (заголовок, без key), toggle (да или нет), number (с min и max это ползунок, step задаёт шаг), text (max: сколько знаков, до 1000), choice (options: до 30 строк, чисел или { value, name }), color ("#RRGGBB").</p>
+<p>key: имя для скрипта, латинские буквы, цифры и _. name: подпись, одна строка или { ru, en }. about: пояснение мелким шрифтом. default: значение по умолчанию. needs: показывать, только пока включён этот toggle. private: true: значение не уходит на клиенты.</p>
+<p>В скрипте, на сервере и на клиенте:</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>print(settings.get(<i class="s">"max"</i>))              <i class="c">-- что сейчас выбрано</i>
+<i class="k">for</i> key, value <i class="k">in</i> settings.all() <i class="k">do</i> print(key, value) <i class="k">end</i>
+
+settings.changed:connect(<i class="k">function</i>(key, value)   <i class="c">-- владелец что-то поменял, скрипт уже работает</i>
+    <i class="k">if</i> key == <i class="s">"color"</i> <i class="k">then</i>
+        panel.color = Color3.fromHex(value)
+    <i class="k">end</i>
+<i class="k">end</i>)</code></pre></div>
+<p>Только на сервере скрипт может поменять настройку сам, значение сохранится:</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>settings.set(<i class="s">"max"</i>, <i class="n">70</i>)</code></pre></div>
+<p>Изменения приходят сразу, перезапускать скрипт не нужно. На экране загрузки в loading.html настройки лежат в переменной settings: settings.color.</p>
+<p>Если у под-сервера включены свои настройки, у него и свои значения. При обновлении дополнения из Воркшопа выбранные значения остаются. Не меняйте key между версиями: по нему значение и находится.</p>
+<p>Чем это отличается от cvar: cvar меняют командой в чате, settings меняют в окне. Для дополнений Воркшопа используйте settings.</p></div><div lang="en"><h2><a href="#script-settings">Settings of a script</a></h2><p>The author describes the settings in the file settings.json, the owner of a server changes them in a ready window: switches, sliders, lists, colours and texts. Nobody has to edit the code for that. The window opens with the button Settings in the script editor and on the tab Installed of the Workshop.</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>[
+  { <i class="s">"type"</i>: <i class="s">"title"</i>, <i class="s">"name"</i>: { <i class="s">"ru"</i>: <i class="s">"Скорость"</i>, <i class="s">"en"</i>: <i class="s">"Speed"</i> } },
+  { <i class="s">"key"</i>: <i class="s">"on"</i>, <i class="s">"type"</i>: <i class="s">"toggle"</i>, <i class="s">"name"</i>: { <i class="s">"ru"</i>: <i class="s">"Ограничивать"</i>, <i class="s">"en"</i>: <i class="s">"Limit it"</i> }, <i class="s">"default"</i>: <i class="k">true</i> },
+  { <i class="s">"key"</i>: <i class="s">"max"</i>, <i class="s">"type"</i>: <i class="s">"number"</i>, <i class="s">"name"</i>: <i class="s">"Max"</i>, <i class="s">"default"</i>: <i class="n">60</i>, <i class="s">"min"</i>: <i class="n">20</i>, <i class="s">"max"</i>: <i class="n">90</i>, <i class="s">"step"</i>: <i class="n">5</i>, <i class="s">"needs"</i>: <i class="s">"on"</i> },
+  { <i class="s">"key"</i>: <i class="s">"hello"</i>, <i class="s">"type"</i>: <i class="s">"text"</i>, <i class="s">"name"</i>: <i class="s">"Hello"</i>, <i class="s">"default"</i>: <i class="s">"Welcome"</i>, <i class="s">"max"</i>: <i class="n">100</i> },
+  { <i class="s">"key"</i>: <i class="s">"place"</i>, <i class="s">"type"</i>: <i class="s">"choice"</i>, <i class="s">"name"</i>: <i class="s">"Place"</i>, <i class="s">"default"</i>: <i class="s">"left"</i>,
+    <i class="s">"options"</i>: [ <i class="s">"left"</i>, { <i class="s">"value"</i>: <i class="s">"right"</i>, <i class="s">"name"</i>: { <i class="s">"ru"</i>: <i class="s">"справа"</i>, <i class="s">"en"</i>: <i class="s">"right"</i> } } ] },
+  { <i class="s">"key"</i>: <i class="s">"color"</i>, <i class="s">"type"</i>: <i class="s">"color"</i>, <i class="s">"name"</i>: <i class="s">"Color"</i>, <i class="s">"default"</i>: <i class="s">"#E53935"</i> }
+]</code></pre></div>
+<p>The fields of a setting:</p>
+<p>type: title (a heading, no key), toggle (yes or no), number (with min and max it is a slider, step is the step), text (max: how many characters, up to 1000), choice (options: up to 30 strings, numbers or { value, name }), color ("#RRGGBB").</p>
+<p>key: the name for the script, latin letters, digits and _. name: the caption, one string or { ru, en }. about: an explanation in small letters. default: the value at first. needs: shown only while this toggle is on. private: true: the value is not sent to the clients.</p>
+<p>In a script, on the server and on a client:</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>print(settings.get(<i class="s">"max"</i>))              <i class="c">-- what is chosen now</i>
+<i class="k">for</i> key, value <i class="k">in</i> settings.all() <i class="k">do</i> print(key, value) <i class="k">end</i>
+
+settings.changed:connect(<i class="k">function</i>(key, value)   <i class="c">-- the owner changed something while the script runs</i>
+    <i class="k">if</i> key == <i class="s">"color"</i> <i class="k">then</i>
+        panel.color = Color3.fromHex(value)
+    <i class="k">end</i>
+<i class="k">end</i>)</code></pre></div>
+<p>Only on the server a script may change a setting itself, the value is kept:</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>settings.set(<i class="s">"max"</i>, <i class="n">70</i>)</code></pre></div>
+<p>Changes come at once, the script need not be started again. On the loading screen the settings are in the variable settings of loading.html: settings.color.</p>
+<p>A sub-server with settings of its own has values of its own too. When an addon of the Workshop is updated, the chosen values stay. Do not change a key between versions: the value is found by it.</p>
+<p>How it differs from cvar: a cvar is changed by a command in the chat, settings are changed in a window. Use settings for addons of the Workshop.</p></div></section>
 <section id="the-internet" class="card"><div lang="ru"><h2><a href="#the-internet">Интернет</a></h2><p>Только на сервере и только сайты, которые разрешил владелец сервера: проект, кнопка «Интернет». Проект покажет там адреса, найденные в коде.</p>
 <div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="k">local</i> ok, r = pcall(http.request, {
     url = <i class="s">"https://api.site.com/scores"</i>, method = <i class="s">"POST"</i>,
@@ -666,6 +723,29 @@ sound.play(sound.list(<i class="s">"door"</i>)[<i class="n">1</i>], <i class="n"
 <div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>print(table.concat(sound.list(<i class="s">"door"</i>), <i class="s">"\n"</i>))
 sound.play(sound.list(<i class="s">"door"</i>)[<i class="n">1</i>], <i class="n">1</i>)              <i class="c">-- to all; on a client to him alone</i>
 sound.play(sound.list(<i class="s">"door"</i>)[<i class="n">1</i>], <i class="n">1</i>, player)      <i class="c">-- server: to one player</i></code></pre></div></div></section>
+<section id="workshop" class="card"><div lang="ru"><h2><a href="#workshop">Воркшоп</a></h2><p>Кнопка «Воркшоп» стоит в списке карт между редактором карт и серверами. Там лежат скрипты и карты для серверов: поиск, категории, страница с картинками и описанием, установка одной кнопкой.</p>
+<p>Установить можно только на свой сервер или на тот, где вы совладелец. Всё, что стоит на сервере, видно во вкладке «Установленное»: там настройки, включение, обновление и удаление. Дополнение из Воркшопа не правится в редакторе, у него есть настройки. При обновлении настройки и сохранённые данные остаются.</p>
+<p>Как опубликовать своё:</p>
+<p>1. Напишите скрипт в редакторе на своём сервере или сделайте карту в редакторе карт.</p>
+<p>2. Воркшоп, «Мои работы», «Опубликовать скрипт» или «Опубликовать карту». Выберите проект, название, категорию, описание, иконку и до 6 снимков.</p>
+<p>3. «Отправить на проверку». Каждую работу и каждую новую версию сначала лично смотрит владелец игры: код, карту, картинки и тексты. До одобрения её никто не видит.</p>
+<p>4. Ответ придёт уведомлением. Если работу отклонили, причина написана, сама работа остаётся у вас: исправьте и отправьте снова.</p>
+<p>Картинки задаются номером: Roblox не даёт загружать файлы прямо из игры. Загрузите картинку на create.roblox.com и вставьте её ID.</p>
+<p>Кто может установить: все, только выбранные игроки (до 50), по паролю или по одноразовому коду. Код действует один раз, показывается только при создании. Это можно менять без новой проверки.</p>
+<p>Пределы: 20 работ на автора, на проверке сразу не больше 5, до 30 неиспользованных кодов.</p>
+<p>Чтобы работу одобрили быстрее: опишите, что она делает и на какие сайты обращается, не прячьте код, не берите чужое без разрешения, вынесите всё, что захочется менять, в settings.json. Вход в сервис, пароли и продажа за деньги не пройдут.</p>
+<p>Серверы. Владелец может назначить совладельца (до 5) в окне сервера, вкладка «Роли». Совладелец управляет скриптами, картами, ролями и игроками как владелец. Он не может удалить или передать сервер и назначать других совладельцев. Давайте это только тем, кому доверяете полностью: скрипт управляет всем сервером. Под-серверы (№2, №3 и далее, до 9) живут под одним названием, у каждого общие или свои настройки и свой пароль.</p></div><div lang="en"><h2><a href="#workshop">The Workshop</a></h2><p>The button Workshop stands in the list of maps between the map editor and the servers. It has scripts and maps for servers: a search, categories, a page with pictures and a description, one button to install.</p>
+<p>You can install only on your own server or on one you co-own. Everything a server has is on the tab Installed: settings, on and off, updates and removal. An addon of the Workshop is not edited in the editor, it has settings. Its settings and what it kept stay after an update.</p>
+<p>How to publish your own:</p>
+<p>1. Write a script in the editor on your server or make a map in the map editor.</p>
+<p>2. Workshop, My works, Publish a script or Publish a map. Choose the project, the name, the category, the description, an icon and up to 6 shots.</p>
+<p>3. Send for the review. An owner of the game looks at every work and every new version personally first: the code, the map, the pictures and the texts. Nobody sees it before it is approved.</p>
+<p>4. The answer comes as a notice. When a work is refused, the reason is written and the work stays yours: correct it and send it again.</p>
+<p>Pictures are given by a number: Roblox does not let a game upload files. Upload the picture at create.roblox.com and paste its ID.</p>
+<p>Who may install it: everybody, only chosen players (up to 50), by a password or by a one-time code. A code works once and is shown only when it is made. This can be changed without a new review.</p>
+<p>Limits: 20 works for an author, at most 5 waiting for the review at once, up to 30 unused codes.</p>
+<p>To be approved sooner: describe what it does and which sites it talks to, do not hide code, do not take the work of others without permission, put everything one may want to change into settings.json. Sign-ins, passwords and selling for money will not pass.</p>
+<p>Servers. The owner may name co-owners (up to 5) in the window of the server, the tab Roles. A co-owner governs scripts, maps, roles and players as the owner does. They cannot delete or hand over the server or name other co-owners. Give it only to those you trust completely: a script governs the whole server. Sub-servers (#2, #3 and on, up to 9) live under one name, each with the common settings or its own and with its own password.</p></div></section>
 <section id="limits" class="card"><div lang="ru"><h2><a href="#limits">Пределы</a></h2><p>До 30 проектов по 40 файлов, 8 работают сразу. Скрипты вместе получают 4 мс каждого кадра сервера и 3 мс у игрока: долгий цикл не вешает игру, а идёт медленнее. Память проекта 150 МБ на сервере, 80 МБ на клиенте, при превышении он останавливается. До 1500 потоков, строка до миллиона знаков.</p>
 <p>Писать и запускать скрипты может владелец и те, кому он дал право «скрипты». Давайте его только тем, кому доверяете: скрипт управляет всем сервером. Игроки видят, что на сервере есть скрипты, чьи они, с какими сайтами говорят, и могут скрыть их окна у себя.</p>
 <p>Нельзя просить пароли и личные данные, изображать окна Roblox, продавать что-либо за деньги, показывать запрещённое правилами Roblox: отвечает тот, кто запустил скрипт.</p></div><div lang="en"><h2><a href="#limits">Limits</a></h2><p>Up to 30 projects of 40 files, 8 run at once. All scripts together get 4 ms of every frame of the server and 3 ms on a client: a long loop does not hang the game, it goes slower. The memory of a project is 150 MB on the server, 80 MB on a client, above that it is stopped. Up to 1500 threads, a string up to a million characters.</p>
@@ -2179,6 +2259,36 @@ hook.Add(<i class="s">"HUDPaint"</i>, <i class="s">"repair"</i>, <i class="k">fu
     <i class="k">end</i>
 <i class="k">end</i>)
 </code></pre></div></details></article>
+<article id="example-greeting-with-settings"><h3><span lang="ru">Приветствие с настройками</span><span lang="en">Greeting with settings</span></h3><p><span lang="ru">Полоса с приветствием при входе. Показывает, как устроен settings.json: переключатель, текст, ползунок, цвет и список. Запустите проект, нажмите «Настройки» и меняйте на ходу.</span><span lang="en">A bar with a greeting for those who enter. Shows how settings.json works: a switch, a text, a slider, a colour and a list. Run the project, press Settings and change them while it runs.</span></p><details><summary>client <small>client</small></summary><div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="c">-- Полоса с приветствием. Всё, что можно менять, лежит в settings.json: кнопка «Настройки» в списке проектов</i>
+<i class="k">local</i> untilTime = <i class="n">0</i>
+<i class="k">local</i> <i class="k">function</i> hello()
+    <i class="k">if</i> settings.get(<i class="s">"on"</i>) <i class="k">then</i>
+        untilTime = os.clock() + settings.get(<i class="s">"seconds"</i>)
+    <i class="k">end</i>
+<i class="k">end</i>
+hello()
+settings.changed:connect(hello)      <i class="c">-- владелец что-то поменял: показываем ещё раз, уже по-новому</i>
+
+hook.Add(<i class="s">"HUDPaint"</i>, <i class="s">"hello"</i>, <i class="k">function</i>()
+    <i class="k">if</i> os.clock() &gt; untilTime <i class="k">then</i> <i class="k">return</i> <i class="k">end</i>
+    <i class="k">local</i> w, h = screen.size.X, screen.size.Y
+    <i class="k">local</i> text = settings.get(<i class="s">"text"</i>)
+    <i class="k">local</i> size = draw.textSize(text, <i class="n">24</i>)
+    <i class="k">local</i> y = settings.get(<i class="s">"place"</i>) == <i class="s">"top"</i> <i class="k">and</i> <i class="n">70</i> <i class="k">or</i> h - <i class="n">120</i>
+    draw.rect(w / <i class="n">2</i> - size.X / <i class="n">2</i> - <i class="n">20</i>, y, size.X + <i class="n">40</i>, <i class="n">44</i>, Color3.fromRGB(<i class="n">24</i>, <i class="n">26</i>, <i class="n">29</i>), <i class="n">0.1</i>, <i class="n">8</i>)
+    draw.rect(w / <i class="n">2</i> - size.X / <i class="n">2</i> - <i class="n">20</i>, y + <i class="n">40</i>, size.X + <i class="n">40</i>, <i class="n">4</i>, Color3.fromHex(settings.get(<i class="s">"color"</i>)))
+    draw.text(text, w / <i class="n">2</i>, y + <i class="n">8</i>, { size = <i class="n">24</i>, align = <i class="s">"center"</i> })
+<i class="k">end</i>)
+</code></pre></div></details><details><summary>settings.json <small>text</small></summary><div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>[
+  { <i class="s">"type"</i>: <i class="s">"title"</i>, <i class="s">"name"</i>: { <i class="s">"ru"</i>: <i class="s">"Приветствие"</i>, <i class="s">"en"</i>: <i class="s">"Greeting"</i> } },
+  { <i class="s">"key"</i>: <i class="s">"on"</i>, <i class="s">"type"</i>: <i class="s">"toggle"</i>, <i class="s">"name"</i>: { <i class="s">"ru"</i>: <i class="s">"Здороваться"</i>, <i class="s">"en"</i>: <i class="s">"Say hello"</i> }, <i class="s">"default"</i>: <i class="k">true</i> },
+  { <i class="s">"key"</i>: <i class="s">"text"</i>, <i class="s">"type"</i>: <i class="s">"text"</i>, <i class="s">"name"</i>: { <i class="s">"ru"</i>: <i class="s">"Текст"</i>, <i class="s">"en"</i>: <i class="s">"Text"</i> }, <i class="s">"default"</i>: <i class="s">"Добро пожаловать!"</i>, <i class="s">"max"</i>: <i class="n">100</i>, <i class="s">"needs"</i>: <i class="s">"on"</i> },
+  { <i class="s">"key"</i>: <i class="s">"seconds"</i>, <i class="s">"type"</i>: <i class="s">"number"</i>, <i class="s">"name"</i>: { <i class="s">"ru"</i>: <i class="s">"Сколько секунд показывать"</i>, <i class="s">"en"</i>: <i class="s">"Seconds on the screen"</i> }, <i class="s">"default"</i>: <i class="n">6</i>, <i class="s">"min"</i>: <i class="n">2</i>, <i class="s">"max"</i>: <i class="n">20</i>, <i class="s">"step"</i>: <i class="n">1</i>, <i class="s">"needs"</i>: <i class="s">"on"</i> },
+  { <i class="s">"key"</i>: <i class="s">"color"</i>, <i class="s">"type"</i>: <i class="s">"color"</i>, <i class="s">"name"</i>: { <i class="s">"ru"</i>: <i class="s">"Цвет полосы"</i>, <i class="s">"en"</i>: <i class="s">"Colour of the bar"</i> }, <i class="s">"default"</i>: <i class="s">"#E53935"</i>, <i class="s">"needs"</i>: <i class="s">"on"</i> },
+  { <i class="s">"key"</i>: <i class="s">"place"</i>, <i class="s">"type"</i>: <i class="s">"choice"</i>, <i class="s">"name"</i>: { <i class="s">"ru"</i>: <i class="s">"Место"</i>, <i class="s">"en"</i>: <i class="s">"Place"</i> }, <i class="s">"default"</i>: <i class="s">"top"</i>, <i class="s">"needs"</i>: <i class="s">"on"</i>,
+    <i class="s">"options"</i>: [ { <i class="s">"value"</i>: <i class="s">"top"</i>, <i class="s">"name"</i>: { <i class="s">"ru"</i>: <i class="s">"вверху"</i>, <i class="s">"en"</i>: <i class="s">"top"</i> } }, { <i class="s">"value"</i>: <i class="s">"bottom"</i>, <i class="s">"name"</i>: { <i class="s">"ru"</i>: <i class="s">"внизу"</i>, <i class="s">"en"</i>: <i class="s">"bottom"</i> } } ] }
+]
+</code></pre></div></details></article>
 </section>
 <section id="api" class="card"><h2><a href="#api">JSON API</a></h2>
 <div lang="ru"><p>Всё, что есть на этой странице, отдаётся и в JSON. Ключ не нужен, запросы с других сайтов разрешены. Игра берёт справку и примеры отсюда же.</p></div>
@@ -2195,7 +2305,7 @@ const docs = await r.json();
 for (const s of docs.sections) console.log(s.id, s.title.ru, s.ru.length);</code></pre></div>
 <p><span lang="ru">Поле version меняется вместе с содержанием. Поле format сменится, только если изменится устройство JSON.</span><span lang="en">The field version changes with the contents. The field format changes only if the structure of the JSON does.</span></p>
 </section>
-<footer class="dim" style="padding: 8px 24px"><p><span lang="ru">Обновлено</span><span lang="en">Updated</span> 2026-12-30, 861e34d3634d</p></footer>
+<footer class="dim" style="padding: 8px 24px"><p><span lang="ru">Обновлено</span><span lang="en">Updated</span> 2026-12-30, 844f0d8ccd3e</p></footer>
 </main>
 </div>
 <div id="snack" role="status"></div>

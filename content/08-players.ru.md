@@ -2,7 +2,7 @@
 
 players.list(), players.get(имя или номер). Игрок: id, name, displayName, here, position, health, maxHealth, driving, train, trains, isOwner, rank, language, phone, item, items, vars (таблица для своих значений).
 
-Менять (сервер): health, maxHealth, walkSpeed, jumpHeight, frozen, muted.
+Менять (сервер): health, maxHealth, walkSpeed, jumpHeight, size (1: обычный размер, от 0.2 до 5), frozen, muted.
 
 Действия: p:tell(текст), p:damage(n), p:teleport(станция, место, поезд или игрок), p:launch(Vector3), p:enterCab(поезд), p:exitCab(), p:respawn(), p:kick(причина), p:give(предмет), p:take(предмет), p:can(право). Права сервера: server.permissions(). Владельца выгнать нельзя.
 

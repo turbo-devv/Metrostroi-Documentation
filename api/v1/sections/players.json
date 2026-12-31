@@ -1,6 +1,6 @@
 {
  "format": 1,
- "version": "861e34d3634d",
+ "version": "844f0d8ccd3e",
  "updated": "2026-12-30",
  "id": "players",
  "number": 8,
@@ -16,7 +16,7 @@
    },
    {
     "type": "text",
-    "text": "Менять (сервер): health, maxHealth, walkSpeed, jumpHeight, frozen, muted."
+    "text": "Менять (сервер): health, maxHealth, walkSpeed, jumpHeight, size (1: обычный размер, от 0.2 до 5), frozen, muted."
    },
    {
     "type": "text",
@@ -39,7 +39,7 @@
    },
    {
     "type": "text",
-    "text": "To set (server): health, maxHealth, walkSpeed, jumpHeight, frozen, muted."
+    "text": "To set (server): health, maxHealth, walkSpeed, jumpHeight, size (1 is usual, from 0.2 to 5), frozen, muted."
    },
    {
     "type": "text",

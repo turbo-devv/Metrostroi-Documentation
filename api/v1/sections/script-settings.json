@@ -1,0 +1,119 @@
+{
+ "format": 1,
+ "version": "844f0d8ccd3e",
+ "updated": "2026-12-30",
+ "id": "script-settings",
+ "number": 20,
+ "title": {
+  "ru": "Настройки скрипта",
+  "en": "Settings of a script"
+ },
+ "blocks": {
+  "ru": [
+   {
+    "type": "text",
+    "text": "Автор описывает настройки в файле settings.json, а владелец сервера меняет их в готовом окне: переключатели, ползунки, списки, цвета и тексты. Код для этого править не нужно. Окно открывается кнопкой «Настройки» в редакторе скриптов и во вкладке «Установленное» Воркшопа."
+   },
+   {
+    "type": "code",
+    "text": "[\n  { \"type\": \"title\", \"name\": { \"ru\": \"Скорость\", \"en\": \"Speed\" } },\n  { \"key\": \"on\", \"type\": \"toggle\", \"name\": { \"ru\": \"Ограничивать\", \"en\": \"Limit it\" }, \"default\": true },\n  { \"key\": \"max\", \"type\": \"number\", \"name\": \"Max\", \"default\": 60, \"min\": 20, \"max\": 90, \"step\": 5, \"needs\": \"on\" },\n  { \"key\": \"hello\", \"type\": \"text\", \"name\": \"Hello\", \"default\": \"Добро пожаловать\", \"max\": 100 },\n  { \"key\": \"place\", \"type\": \"choice\", \"name\": \"Place\", \"default\": \"left\",\n    \"options\": [ \"left\", { \"value\": \"right\", \"name\": { \"ru\": \"справа\", \"en\": \"right\" } } ] },\n  { \"key\": \"color\", \"type\": \"color\", \"name\": \"Color\", \"default\": \"#E53935\" }\n]",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "Поля каждой настройки:"
+   },
+   {
+    "type": "text",
+    "text": "type: title (заголовок, без key), toggle (да или нет), number (с min и max это ползунок, step задаёт шаг), text (max: сколько знаков, до 1000), choice (options: до 30 строк, чисел или { value, name }), color (\"#RRGGBB\")."
+   },
+   {
+    "type": "text",
+    "text": "key: имя для скрипта, латинские буквы, цифры и _. name: подпись, одна строка или { ru, en }. about: пояснение мелким шрифтом. default: значение по умолчанию. needs: показывать, только пока включён этот toggle. private: true: значение не уходит на клиенты."
+   },
+   {
+    "type": "text",
+    "text": "В скрипте, на сервере и на клиенте:"
+   },
+   {
+    "type": "code",
+    "text": "print(settings.get(\"max\"))              -- что сейчас выбрано\nfor key, value in settings.all() do print(key, value) end\n\nsettings.changed:connect(function(key, value)   -- владелец что-то поменял, скрипт уже работает\n    if key == \"color\" then\n        panel.color = Color3.fromHex(value)\n    end\nend)",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "Только на сервере скрипт может поменять настройку сам, значение сохранится:"
+   },
+   {
+    "type": "code",
+    "text": "settings.set(\"max\", 70)",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "Изменения приходят сразу, перезапускать скрипт не нужно. На экране загрузки в loading.html настройки лежат в переменной settings: settings.color."
+   },
+   {
+    "type": "text",
+    "text": "Если у под-сервера включены свои настройки, у него и свои значения. При обновлении дополнения из Воркшопа выбранные значения остаются. Не меняйте key между версиями: по нему значение и находится."
+   },
+   {
+    "type": "text",
+    "text": "Чем это отличается от cvar: cvar меняют командой в чате, settings меняют в окне. Для дополнений Воркшопа используйте settings."
+   }
+  ],
+  "en": [
+   {
+    "type": "text",
+    "text": "The author describes the settings in the file settings.json, the owner of a server changes them in a ready window: switches, sliders, lists, colours and texts. Nobody has to edit the code for that. The window opens with the button Settings in the script editor and on the tab Installed of the Workshop."
+   },
+   {
+    "type": "code",
+    "text": "[\n  { \"type\": \"title\", \"name\": { \"ru\": \"Скорость\", \"en\": \"Speed\" } },\n  { \"key\": \"on\", \"type\": \"toggle\", \"name\": { \"ru\": \"Ограничивать\", \"en\": \"Limit it\" }, \"default\": true },\n  { \"key\": \"max\", \"type\": \"number\", \"name\": \"Max\", \"default\": 60, \"min\": 20, \"max\": 90, \"step\": 5, \"needs\": \"on\" },\n  { \"key\": \"hello\", \"type\": \"text\", \"name\": \"Hello\", \"default\": \"Welcome\", \"max\": 100 },\n  { \"key\": \"place\", \"type\": \"choice\", \"name\": \"Place\", \"default\": \"left\",\n    \"options\": [ \"left\", { \"value\": \"right\", \"name\": { \"ru\": \"справа\", \"en\": \"right\" } } ] },\n  { \"key\": \"color\", \"type\": \"color\", \"name\": \"Color\", \"default\": \"#E53935\" }\n]",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "The fields of a setting:"
+   },
+   {
+    "type": "text",
+    "text": "type: title (a heading, no key), toggle (yes or no), number (with min and max it is a slider, step is the step), text (max: how many characters, up to 1000), choice (options: up to 30 strings, numbers or { value, name }), color (\"#RRGGBB\")."
+   },
+   {
+    "type": "text",
+    "text": "key: the name for the script, latin letters, digits and _. name: the caption, one string or { ru, en }. about: an explanation in small letters. default: the value at first. needs: shown only while this toggle is on. private: true: the value is not sent to the clients."
+   },
+   {
+    "type": "text",
+    "text": "In a script, on the server and on a client:"
+   },
+   {
+    "type": "code",
+    "text": "print(settings.get(\"max\"))              -- what is chosen now\nfor key, value in settings.all() do print(key, value) end\n\nsettings.changed:connect(function(key, value)   -- the owner changed something while the script runs\n    if key == \"color\" then\n        panel.color = Color3.fromHex(value)\n    end\nend)",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "Only on the server a script may change a setting itself, the value is kept:"
+   },
+   {
+    "type": "code",
+    "text": "settings.set(\"max\", 70)",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "Changes come at once, the script need not be started again. On the loading screen the settings are in the variable settings of loading.html: settings.color."
+   },
+   {
+    "type": "text",
+    "text": "A sub-server with settings of its own has values of its own too. When an addon of the Workshop is updated, the chosen values stay. Do not change a key between versions: the value is found by it."
+   },
+   {
+    "type": "text",
+    "text": "How it differs from cvar: a cvar is changed by a command in the chat, settings are changed in a window. Use settings for addons of the Workshop."
+   }
+  ]
+ }
+}

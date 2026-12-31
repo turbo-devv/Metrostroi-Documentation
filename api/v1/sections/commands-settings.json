@@ -1,6 +1,6 @@
 {
  "format": 1,
- "version": "861e34d3634d",
+ "version": "844f0d8ccd3e",
  "updated": "2026-12-30",
  "id": "commands-settings",
  "number": 19,
@@ -18,6 +18,10 @@
    {
     "type": "text",
     "text": "Настройка сохраняется. Посмотреть её может каждый: !max_speed, поменять те, у кого есть право на скрипты: !max_speed 80. Имена команд латинскими буквами. chat.announce(текст) пишет всем."
+   },
+   {
+    "type": "text",
+    "text": "Если имя команды совпадает с командой игры (!speed, !kick), на этом сервере работает команда скрипта. Настройки в окне, а не в чате: смотрите раздел «Настройки скрипта»."
    }
   ],
   "en": [
@@ -29,6 +33,10 @@
    {
     "type": "text",
     "text": "A setting is kept. Anybody can see it: !max_speed, those with the right to scripts change it: !max_speed 80. Names of commands in Latin letters. chat.announce(text) writes to all."
+   },
+   {
+    "type": "text",
+    "text": "When a command has the name of a command of the game (!speed, !kick), the one of the script works on this server. Settings in a window instead of the chat: see the part Settings of a script."
    }
   ]
  }
