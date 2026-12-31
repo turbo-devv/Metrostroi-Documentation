@@ -9,3 +9,5 @@
     speed.changed:connect(function(v) print("now", v) end)
 
 A setting is kept. Anybody can see it: !max_speed, those with the right to scripts change it: !max_speed 80. Names of commands in Latin letters. chat.announce(text) writes to all.
+
+When a command has the name of a command of the game (!speed, !kick), the one of the script works on this server. Settings in a window instead of the chat: see the part Settings of a script.

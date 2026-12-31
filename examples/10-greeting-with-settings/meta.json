@@ -1,0 +1,11 @@
+{
+  "name": { "ru": "Приветствие с настройками", "en": "Greeting with settings" },
+  "about": {
+    "ru": "Полоса с приветствием при входе. Показывает, как устроен settings.json: переключатель, текст, ползунок, цвет и список. Запустите проект, нажмите «Настройки» и меняйте на ходу.",
+    "en": "A bar with a greeting for those who enter. Shows how settings.json works: a switch, a text, a slider, a colour and a list. Run the project, press Settings and change them while it runs."
+  },
+  "files": [
+    { "name": "client", "kind": "client", "path": "client.lua" },
+    { "name": "settings.json", "kind": "text", "path": "settings.json" }
+  ]
+}

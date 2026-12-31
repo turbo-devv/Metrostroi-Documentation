@@ -1,0 +1,9 @@
+[
+  { "type": "title", "name": { "ru": "Приветствие", "en": "Greeting" } },
+  { "key": "on", "type": "toggle", "name": { "ru": "Здороваться", "en": "Say hello" }, "default": true },
+  { "key": "text", "type": "text", "name": { "ru": "Текст", "en": "Text" }, "default": "Добро пожаловать!", "max": 100, "needs": "on" },
+  { "key": "seconds", "type": "number", "name": { "ru": "Сколько секунд показывать", "en": "Seconds on the screen" }, "default": 6, "min": 2, "max": 20, "step": 1, "needs": "on" },
+  { "key": "color", "type": "color", "name": { "ru": "Цвет полосы", "en": "Colour of the bar" }, "default": "#E53935", "needs": "on" },
+  { "key": "place", "type": "choice", "name": { "ru": "Место", "en": "Place" }, "default": "top", "needs": "on",
+    "options": [ { "value": "top", "name": { "ru": "вверху", "en": "top" } }, { "value": "bottom", "name": { "ru": "внизу", "en": "bottom" } } ] }
+]

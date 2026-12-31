@@ -1,7 +1,7 @@
 {
  "format": 1,
- "version": "861e34d3634d",
- "updated": "2026-12-30",
+ "version": "6bb6c116c2cc",
+ "updated": "2026-12-31",
  "id": "loading-screen",
  "number": 14,
  "title": {
@@ -21,7 +21,7 @@
    },
    {
     "type": "text",
-    "text": "В это время карты ещё нет, поэтому здесь работают только HTML, CSS и JavaScript: map (название), page.on(\"progress\") (проценты от 0 до 100), таймеры, анимации, картинки по номеру ассета. Нет net, lua.trains и сайтов. Внизу игра пишет, чей это экран. Если на странице ошибка, останется обычный экран загрузки."
+    "text": "В это время карты ещё нет, поэтому здесь работают только HTML, CSS и JavaScript: map (название), settings (значения из settings.json), ru (true у русского игрока), page.on(\"progress\") (проценты от 0 до 100), таймеры, анимации, картинки по номеру ассета. Нет net, lua.trains и сайтов. Внизу игра пишет, чей это экран. Если на странице ошибка, останется обычный экран загрузки."
    },
    {
     "type": "text",
@@ -40,7 +40,7 @@
    },
    {
     "type": "text",
-    "text": "There is no map yet at that time, so only HTML, CSS and JavaScript work here: map (its name), page.on(\"progress\") (percent from 0 to 100), timers, animations, pictures by the number of the asset. No net, no lua.trains, no sites. The game writes at the bottom whose screen it is. If the page has an error, the usual loading screen stays."
+    "text": "There is no map yet at that time, so only HTML, CSS and JavaScript work here: map (its name), settings (the values of settings.json), ru (true for a Russian player), page.on(\"progress\") (percent from 0 to 100), timers, animations, pictures by the number of the asset. No net, no lua.trains, no sites. The game writes at the bottom whose screen it is. If the page has an error, the usual loading screen stays."
    },
    {
     "type": "text",

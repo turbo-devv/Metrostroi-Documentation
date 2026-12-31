@@ -16,6 +16,6 @@ Put a file loading.html into a project and switch on its "Autostart". The page t
       page.on('progress', p => document.getElementById('done').style.width = p + '%');
     </script>
 
-There is no map yet at that time, so only HTML, CSS and JavaScript work here: map (its name), page.on("progress") (percent from 0 to 100), timers, animations, pictures by the number of the asset. No net, no lua.trains, no sites. The game writes at the bottom whose screen it is. If the page has an error, the usual loading screen stays.
+There is no map yet at that time, so only HTML, CSS and JavaScript work here: map (its name), settings (the values of settings.json), ru (true for a Russian player), page.on("progress") (percent from 0 to 100), timers, animations, pictures by the number of the asset. No net, no lua.trains, no sites. The game writes at the bottom whose screen it is. If the page has an error, the usual loading screen stays.
 
 The very first screen, before the server and the list of maps, cannot be replaced: the server has not sent anything yet.

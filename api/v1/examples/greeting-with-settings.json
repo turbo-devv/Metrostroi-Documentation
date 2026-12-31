@@ -1,0 +1,26 @@
+{
+ "format": 1,
+ "version": "6bb6c116c2cc",
+ "updated": "2026-12-31",
+ "id": "greeting-with-settings",
+ "name": {
+  "ru": "Приветствие с настройками",
+  "en": "Greeting with settings"
+ },
+ "about": {
+  "ru": "Полоса с приветствием при входе. Показывает, как устроен settings.json: переключатель, текст, ползунок, цвет и список. Запустите проект, нажмите «Настройки» и меняйте на ходу.",
+  "en": "A bar with a greeting for those who enter. Shows how settings.json works: a switch, a text, a slider, a colour and a list. Run the project, press Settings and change them while it runs."
+ },
+ "files": [
+  {
+   "name": "client",
+   "kind": "client",
+   "text": "-- Полоса с приветствием. Всё, что можно менять, лежит в settings.json: кнопка «Настройки» в списке проектов\nlocal untilTime = 0\nlocal function hello()\n    if settings.get(\"on\") then\n        untilTime = os.clock() + settings.get(\"seconds\")\n    end\nend\nhello()\nsettings.changed:connect(hello)      -- владелец что-то поменял: показываем ещё раз, уже по-новому\n\nhook.Add(\"HUDPaint\", \"hello\", function()\n    if os.clock() > untilTime then return end\n    local w, h = screen.size.X, screen.size.Y\n    local text = settings.get(\"text\")\n    local size = draw.textSize(text, 24)\n    local y = settings.get(\"place\") == \"top\" and 70 or h - 120\n    draw.rect(w / 2 - size.X / 2 - 20, y, size.X + 40, 44, Color3.fromRGB(24, 26, 29), 0.1, 8)\n    draw.rect(w / 2 - size.X / 2 - 20, y + 40, size.X + 40, 4, Color3.fromHex(settings.get(\"color\")))\n    draw.text(text, w / 2, y + 8, { size = 24, align = \"center\" })\nend)\n"
+  },
+  {
+   "name": "settings.json",
+   "kind": "text",
+   "text": "[\n  { \"type\": \"title\", \"name\": { \"ru\": \"Приветствие\", \"en\": \"Greeting\" } },\n  { \"key\": \"on\", \"type\": \"toggle\", \"name\": { \"ru\": \"Здороваться\", \"en\": \"Say hello\" }, \"default\": true },\n  { \"key\": \"text\", \"type\": \"text\", \"name\": { \"ru\": \"Текст\", \"en\": \"Text\" }, \"default\": \"Добро пожаловать!\", \"max\": 100, \"needs\": \"on\" },\n  { \"key\": \"seconds\", \"type\": \"number\", \"name\": { \"ru\": \"Сколько секунд показывать\", \"en\": \"Seconds on the screen\" }, \"default\": 6, \"min\": 2, \"max\": 20, \"step\": 1, \"needs\": \"on\" },\n  { \"key\": \"color\", \"type\": \"color\", \"name\": { \"ru\": \"Цвет полосы\", \"en\": \"Colour of the bar\" }, \"default\": \"#E53935\", \"needs\": \"on\" },\n  { \"key\": \"place\", \"type\": \"choice\", \"name\": { \"ru\": \"Место\", \"en\": \"Place\" }, \"default\": \"top\", \"needs\": \"on\",\n    \"options\": [ { \"value\": \"top\", \"name\": { \"ru\": \"вверху\", \"en\": \"top\" } }, { \"value\": \"bottom\", \"name\": { \"ru\": \"внизу\", \"en\": \"bottom\" } } ] }\n]\n"
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 {
  "format": 1,
- "version": "861e34d3634d",
- "updated": "2026-12-30",
+ "version": "6bb6c116c2cc",
+ "updated": "2026-12-31",
  "name": "Metrostroi Documentation",
  "url": "https://turbo-devv.github.io/Metrostroi-Documentation/",
  "languages": [
@@ -187,6 +187,15 @@
    "page": "https://turbo-devv.github.io/Metrostroi-Documentation/#commands-settings"
   },
   {
+   "id": "script-settings",
+   "title": {
+    "ru": "Настройки скрипта",
+    "en": "Settings of a script"
+   },
+   "url": "https://turbo-devv.github.io/Metrostroi-Documentation/api/v1/sections/script-settings.json",
+   "page": "https://turbo-devv.github.io/Metrostroi-Documentation/#script-settings"
+  },
+  {
    "id": "the-internet",
    "title": {
     "ru": "Интернет",
@@ -203,6 +212,15 @@
    },
    "url": "https://turbo-devv.github.io/Metrostroi-Documentation/api/v1/sections/sound.json",
    "page": "https://turbo-devv.github.io/Metrostroi-Documentation/#sound"
+  },
+  {
+   "id": "workshop",
+   "title": {
+    "ru": "Воркшоп",
+    "en": "The Workshop"
+   },
+   "url": "https://turbo-devv.github.io/Metrostroi-Documentation/api/v1/sections/workshop.json",
+   "page": "https://turbo-devv.github.io/Metrostroi-Documentation/#workshop"
   },
   {
    "id": "limits",
@@ -286,6 +304,14 @@
     "en": "Repair shift"
    },
    "url": "https://turbo-devv.github.io/Metrostroi-Documentation/api/v1/examples/repair-shift.json"
+  },
+  {
+   "id": "greeting-with-settings",
+   "name": {
+    "ru": "Приветствие с настройками",
+    "en": "Greeting with settings"
+   },
+   "url": "https://turbo-devv.github.io/Metrostroi-Documentation/api/v1/examples/greeting-with-settings.json"
   }
  ]
 }
