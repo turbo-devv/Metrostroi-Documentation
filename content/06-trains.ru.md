@@ -7,7 +7,7 @@ trains.list(), trains.get(номер), trains.types(). Поставить (се�
 
 Вместо station можно position (Vector3 у рельсов) и facing. owner = игрок отдаёт поезд ему. cold = true ставит обесточенный.
 
-Читать: id, type, name, exists, owner, driver, speed (км/ч), position, cframe, cars, cab, derailed, doorsLeft, doorsRight, doorsOpen, passengers, station, platform, direction, signal, signalDistance (м), signalRed, limit, controller, reverser, brake, route, sign, autopilot, traffic, timetable.
+Читать: id, type, name, exists, owner, driver, speed (км/ч), position, cframe, cars, cab, derailed, doorsLeft, doorsRight, doorsOpen, passengers, station, platform, direction, stopOffset (м от головы до знака остановки: больше 0, он впереди, меньше 0, поезд его проехал), signal, signalDistance (м), signalRed, limit, controller, reverser, brake, route, sign, autopilot, traffic, timetable.
 
 Менять (сервер): route, sign, keep (не убирать без хозяина), autopilot (есть у 81-760 и других поездов, на которых ездит трафик; у 81-717 нет, там будет ошибка).
 

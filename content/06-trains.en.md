@@ -7,7 +7,7 @@ trains.list(), trains.get(id), trains.types(). To place one (server, up to 12 fo
 
 Instead of station: position (a Vector3 near rails) and facing. owner = player gives it to him. cold = true places it without power.
 
-To read: id, type, name, exists, owner, driver, speed (km/h), position, cframe, cars, cab, derailed, doorsLeft, doorsRight, doorsOpen, passengers, station, platform, direction, signal, signalDistance (m), signalRed, limit, controller, reverser, brake, route, sign, autopilot, traffic, timetable.
+To read: id, type, name, exists, owner, driver, speed (km/h), position, cframe, cars, cab, derailed, doorsLeft, doorsRight, doorsOpen, passengers, station, platform, direction, stopOffset (m from the head to the stopping mark: above 0 it is ahead, below 0 the train went past it), signal, signalDistance (m), signalRed, limit, controller, reverser, brake, route, sign, autopilot, traffic, timetable.
 
 To set (server): route, sign, keep (stays without its owner), autopilot (the 81-760 and the other trains of the traffic have it; the 81-717 has none and gives an error).
 

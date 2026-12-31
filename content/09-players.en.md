@@ -1,6 +1,6 @@
 # Players
 
-players.list(), players.get(name or id). A player: id, name, displayName, here, position, health, maxHealth, driving, train, trains, isOwner, rank, language, phone, item, items, vars (a table for values of yours).
+players.list(), players.nameOf(number) (the name of somebody who is not here now, on the server, nil when Roblox did not answer), players.get(name or id). A player: id, name, displayName, here, position, health, maxHealth, driving, train, trains, isOwner, rank, language, phone, item, items, vars (a table for values of yours).
 
 To set (server): health, maxHealth, walkSpeed, jumpHeight, size (1 is usual, from 0.2 to 5), frozen, muted.
 
