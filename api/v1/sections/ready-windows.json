@@ -1,0 +1,69 @@
+{
+ "format": 1,
+ "version": "8105d9810bad",
+ "updated": "2026-12-31",
+ "id": "ready-windows",
+ "number": 27,
+ "title": {
+  "ru": "Готовые окна, меню и голосования",
+  "en": "Ready windows, menus and votes"
+ },
+ "blocks": {
+  "ru": [
+   {
+    "type": "text",
+    "text": "Клиентский скрипт для этого не нужен. ui.confirm, ui.menu, ui.ask, ui.form и vote ждут ответа и возвращают nil, если игрок закрыл окно или время вышло."
+   },
+   {
+    "type": "code",
+    "text": "-- server\nui.notify(player, \"Hello\", { title = \"News\", seconds = 5 })     -- nil instead of player: to all\nui.banner(nil, \"Start!\", { seconds = 3 })\nui.hud(player, \"score\", \"Score: 5\", { corner = \"topRight\" })    -- nil text removes it\nui.progress(player, \"work\", 0.4, \"Repair\")\nui.board(nil, \"top\", { title = \"Top\", columns = { \"Name\", \"km\" }, rows = { { \"Ann\", 12 } } })\nif ui.confirm(player, \"Begin?\") then\n    local what = ui.menu(player, \"What?\", { \"Tea\", \"Coffee\" })\n    local name = ui.ask(player, \"Name?\")\n    local form = ui.form(player, \"Order\", {\n        { key = \"n\", text = \"Count\", kind = \"number\", min = 1, max = 10 },\n        { key = \"hot\", text = \"Hot\", kind = \"check\", value = true },\n    })\nend\nlocal winner, counts = vote({ question = \"Next?\", options = { \"A\", \"B\" }, seconds = 20 })",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "corner: topLeft, top, topRight, left, right, bottomLeft, bottom, bottomRight. ui.clear(player) убирает всё."
+   },
+   {
+    "type": "text",
+    "text": "На клиенте те же функции без игрока, и ещё детали окон:"
+   },
+   {
+    "type": "code",
+    "text": "-- client\nlocal w = gui.window({ title = \"Panel\", size = UDim2.fromOffset(400, 300) })\nui.tabs(w, {\n    { \"List\", function(p) ui.table(p, { \"Name\", \"km\" }, { { \"Ann\", 5 }, { \"Bob\", 9 } }) end },\n    { \"Settings\", function(p)\n        ui.slider(p, { text = \"Volume\", min = 0, max = 10, step = 1, changed = print })\n        ui.check(p, \"Signals\", true, print)\n        ui.select(p, { \"One\", \"Two\" }, \"One\", print)\n        ui.number(p, \"Cars\", 5, { min = 1, max = 8 })\n        ui.chart(p, { 3, 5, 2, 8 }, { line = true })\n    end },\n})",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "Ещё ui.button, ui.label, ui.input, ui.bar, ui.line (строка)."
+   }
+  ],
+  "en": [
+   {
+    "type": "text",
+    "text": "No client script is needed for them. ui.confirm, ui.menu, ui.ask, ui.form and vote wait for the answer and return nil when the player closed the window or the time is over."
+   },
+   {
+    "type": "code",
+    "text": "-- server\nui.notify(player, \"Hello\", { title = \"News\", seconds = 5 })     -- nil instead of player: to all\nui.banner(nil, \"Start!\", { seconds = 3 })\nui.hud(player, \"score\", \"Score: 5\", { corner = \"topRight\" })    -- nil text removes it\nui.progress(player, \"work\", 0.4, \"Repair\")\nui.board(nil, \"top\", { title = \"Top\", columns = { \"Name\", \"km\" }, rows = { { \"Ann\", 12 } } })\nif ui.confirm(player, \"Begin?\") then\n    local what = ui.menu(player, \"What?\", { \"Tea\", \"Coffee\" })\n    local name = ui.ask(player, \"Name?\")\n    local form = ui.form(player, \"Order\", {\n        { key = \"n\", text = \"Count\", kind = \"number\", min = 1, max = 10 },\n        { key = \"hot\", text = \"Hot\", kind = \"check\", value = true },\n    })\nend\nlocal winner, counts = vote({ question = \"Next?\", options = { \"A\", \"B\" }, seconds = 20 })",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "corner: topLeft, top, topRight, left, right, bottomLeft, bottom, bottomRight. ui.clear(player) removes all of it."
+   },
+   {
+    "type": "text",
+    "text": "A client has the same functions without the player, and pieces of windows too:"
+   },
+   {
+    "type": "code",
+    "text": "-- client\nlocal w = gui.window({ title = \"Panel\", size = UDim2.fromOffset(400, 300) })\nui.tabs(w, {\n    { \"List\", function(p) ui.table(p, { \"Name\", \"km\" }, { { \"Ann\", 5 }, { \"Bob\", 9 } }) end },\n    { \"Settings\", function(p)\n        ui.slider(p, { text = \"Volume\", min = 0, max = 10, step = 1, changed = print })\n        ui.check(p, \"Signals\", true, print)\n        ui.select(p, { \"One\", \"Two\" }, \"One\", print)\n        ui.number(p, \"Cars\", 5, { min = 1, max = 8 })\n        ui.chart(p, { 3, 5, 2, 8 }, { line = true })\n    end },\n})",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "Also ui.button, ui.label, ui.input, ui.bar, ui.line (a row)."
+   }
+  ]
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "format": 1,
+ "version": "8105d9810bad",
+ "updated": "2026-12-31",
+ "id": "files-and-folders",
+ "number": 2,
+ "title": {
+  "ru": "Файлы и папки проекта",
+  "en": "Files and folders of a project"
+ },
+ "blocks": {
+  "ru": [
+   {
+    "type": "text",
+    "text": "Проект раскладывается по папкам. При создании файла выбирается окончание: .lua, .html, .css, .js, .json, .txt или .md. Папка пишется в имени: web/style.css."
+   },
+   {
+    "type": "code",
+    "text": "server/main.lua        client/main.lua        shared/util.lua\nweb/index.html         web/style.css          web/app.js\ndata/prices.json       server/secret.json     README.md\n\nlocal util = require(\"../shared/util\")            -- from the file that asks; \"/shared/util\" from the top\nlocal prices = files.json(\"/data/prices.json\")\nlocal text = files.read(\"/README.md\")\nfor _, name in files.list(\"data\") do print(name, files.size(\"/\" .. name)) end\nprint(files.exists(\"/data/x.json\"), #files.lines(\"/README.md\"))",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "Где работает .lua, решает первая папка: server, client или shared. Файлы из server/ игрокам не отправляются, даже .json."
+   },
+   {
+    "type": "text",
+    "text": "Редактор раскрашивает все эти языки и сразу подчёркивает ошибку с номером строки."
+   },
+   {
+    "type": "text",
+    "text": "Страница находит свои файлы как обычный сайт: в web/index.html хватит href=\"style.css\" и src=\"app.js\". fetch(\"/data/prices.json\") читает файл проекта."
+   }
+  ],
+  "en": [
+   {
+    "type": "text",
+    "text": "A project is laid out in folders. The ending is picked when a file is made: .lua, .html, .css, .js, .json, .txt or .md. The folder is written in the name: web/style.css."
+   },
+   {
+    "type": "code",
+    "text": "server/main.lua        client/main.lua        shared/util.lua\nweb/index.html         web/style.css          web/app.js\ndata/prices.json       server/secret.json     README.md\n\nlocal util = require(\"../shared/util\")            -- from the file that asks; \"/shared/util\" from the top\nlocal prices = files.json(\"/data/prices.json\")\nlocal text = files.read(\"/README.md\")\nfor _, name in files.list(\"data\") do print(name, files.size(\"/\" .. name)) end\nprint(files.exists(\"/data/x.json\"), #files.lines(\"/README.md\"))",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "The first folder decides where a .lua file works: server, client or shared. Files of server/ are not sent to the players, a .json too."
+   },
+   {
+    "type": "text",
+    "text": "The editor colours all these languages and marks a mistake with the number of its line at once."
+   },
+   {
+    "type": "text",
+    "text": "A page finds its files as a usual site does: in web/index.html href=\"style.css\" and src=\"app.js\" are enough. fetch(\"/data/prices.json\") reads a file of the project."
+   }
+  ]
+ }
+}

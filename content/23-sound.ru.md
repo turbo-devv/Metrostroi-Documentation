@@ -1,6 +1,6 @@
-# Sound
+# Звук
 
-Only sounds of the game. sound.list("part of a name") tells the names.
+Имя звука игры или номер звука Roblox. sound.list("часть имени") покажет имена игры.
 
     print(table.concat(sound.list("door"), "\n"))
     sound.play(sound.list("door")[1], 1)              -- to all; on a client to him alone

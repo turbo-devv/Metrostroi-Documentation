@@ -1,6 +1,6 @@
 {
  "format": 1,
- "version": "6bb6c116c2cc",
+ "version": "8105d9810bad",
  "updated": "2026-12-31",
  "name": "Metrostroi Documentation",
  "url": "https://turbo-devv.github.io/Metrostroi-Documentation/",
@@ -23,6 +23,15 @@
    },
    "url": "https://turbo-devv.github.io/Metrostroi-Documentation/api/v1/sections/the-start.json",
    "page": "https://turbo-devv.github.io/Metrostroi-Documentation/#the-start"
+  },
+  {
+   "id": "files-and-folders",
+   "title": {
+    "ru": "Файлы и папки проекта",
+    "en": "Files and folders of a project"
+   },
+   "url": "https://turbo-devv.github.io/Metrostroi-Documentation/api/v1/sections/files-and-folders.json",
+   "page": "https://turbo-devv.github.io/Metrostroi-Documentation/#files-and-folders"
   },
   {
    "id": "the-language",
@@ -221,6 +230,60 @@
    },
    "url": "https://turbo-devv.github.io/Metrostroi-Documentation/api/v1/sections/workshop.json",
    "page": "https://turbo-devv.github.io/Metrostroi-Documentation/#workshop"
+  },
+  {
+   "id": "things-by-id",
+   "title": {
+    "ru": "Меши, модели, видео и звуки по ID",
+    "en": "Meshes, models, video and sounds by ID"
+   },
+   "url": "https://turbo-devv.github.io/Metrostroi-Documentation/api/v1/sections/things-by-id.json",
+   "page": "https://turbo-devv.github.io/Metrostroi-Documentation/#things-by-id"
+  },
+  {
+   "id": "light-particles-people",
+   "title": {
+    "ru": "Свет, частицы, лучи, люди",
+    "en": "Light, particles, beams, people"
+   },
+   "url": "https://turbo-devv.github.io/Metrostroi-Documentation/api/v1/sections/light-particles-people.json",
+   "page": "https://turbo-devv.github.io/Metrostroi-Documentation/#light-particles-people"
+  },
+  {
+   "id": "ready-windows",
+   "title": {
+    "ru": "Готовые окна, меню и голосования",
+    "en": "Ready windows, menus and votes"
+   },
+   "url": "https://turbo-devv.github.io/Metrostroi-Documentation/api/v1/sections/ready-windows.json",
+   "page": "https://turbo-devv.github.io/Metrostroi-Documentation/#ready-windows"
+  },
+  {
+   "id": "camera-and-effects",
+   "title": {
+    "ru": "Камера и эффекты экрана",
+    "en": "The camera and effects of the screen"
+   },
+   "url": "https://turbo-devv.github.io/Metrostroi-Documentation/api/v1/sections/camera-and-effects.json",
+   "page": "https://turbo-devv.github.io/Metrostroi-Documentation/#camera-and-effects"
+  },
+  {
+   "id": "points-teams-rounds",
+   "title": {
+    "ru": "Очки, статистика, команды, раунды",
+    "en": "Points, statistics, teams, rounds"
+   },
+   "url": "https://turbo-devv.github.io/Metrostroi-Documentation/api/v1/sections/points-teams-rounds.json",
+   "page": "https://turbo-devv.github.io/Metrostroi-Documentation/#points-teams-rounds"
+  },
+  {
+   "id": "lua-library",
+   "title": {
+    "ru": "Библиотека Lua",
+    "en": "The Lua library"
+   },
+   "url": "https://turbo-devv.github.io/Metrostroi-Documentation/api/v1/sections/lua-library.json",
+   "page": "https://turbo-devv.github.io/Metrostroi-Documentation/#lua-library"
   },
   {
    "id": "limits",

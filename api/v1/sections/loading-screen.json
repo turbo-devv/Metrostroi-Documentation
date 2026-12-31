@@ -1,9 +1,9 @@
 {
  "format": 1,
- "version": "6bb6c116c2cc",
+ "version": "8105d9810bad",
  "updated": "2026-12-31",
  "id": "loading-screen",
- "number": 14,
+ "number": 15,
  "title": {
   "ru": "Экран загрузки",
   "en": "The loading screen"

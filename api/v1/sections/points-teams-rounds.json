@@ -1,0 +1,43 @@
+{
+ "format": 1,
+ "version": "8105d9810bad",
+ "updated": "2026-12-31",
+ "id": "points-teams-rounds",
+ "number": 29,
+ "title": {
+  "ru": "Очки, статистика, команды, раунды",
+  "en": "Points, statistics, teams, rounds"
+ },
+ "blocks": {
+  "ru": [
+   {
+    "type": "text",
+    "text": "На сервере. Очки, статистика, предметы и роли хранятся между заходами. Очки нельзя купить за Robux."
+   },
+   {
+    "type": "code",
+    "text": "economy.add(player, 50)    economy.take(player, 20)    economy.pay(a, b, 10)\nprint(economy.get(player), economy.top(10)[1].name)\n\nstats.add(player, \"km\", 5)    stats.best(player, \"speed\", 78)    stats.top(\"km\", 10)\n\ninventory.define(\"tea\", { name = \"Tea\", max = 5, use = function(player) player.health = 100 end })\ninventory.add(player, \"tea\", 2)    inventory.open(player)\n\nteams.create({ id = \"red\", name = \"Red\", color = colors.red, max = 10 })\nteams.join(player, \"red\")    teams.balance()    teams.tell(\"red\", \"Go!\")\n\nroles.give(player, \"inspector\")    roles.has(player, \"inspector\")\n\nrounds({ players = 2, wait = 10, length = 120,\n    start = function(r) ui.banner(nil, \"Round \" .. r.number) end,\n    tick = function(left, r) ui.hud(nil, \"t\", string.time(left)) end,\n    stop = function(r, why) print(why) end })\n\nbus.on(\"sold\", function(project, what) end)     -- other projects of the server\nbus.emit(\"sold\", \"tea\")",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "Статистика записывается раз в минуту и при выходе игрока. Ещё: players.near(место, радиус), players.nearest, players.random, players.count, players.byRank, trains.near, trains.count."
+   }
+  ],
+  "en": [
+   {
+    "type": "text",
+    "text": "On the server. Points, statistics, items and roles are kept between visits. Points cannot be bought for Robux."
+   },
+   {
+    "type": "code",
+    "text": "economy.add(player, 50)    economy.take(player, 20)    economy.pay(a, b, 10)\nprint(economy.get(player), economy.top(10)[1].name)\n\nstats.add(player, \"km\", 5)    stats.best(player, \"speed\", 78)    stats.top(\"km\", 10)\n\ninventory.define(\"tea\", { name = \"Tea\", max = 5, use = function(player) player.health = 100 end })\ninventory.add(player, \"tea\", 2)    inventory.open(player)\n\nteams.create({ id = \"red\", name = \"Red\", color = colors.red, max = 10 })\nteams.join(player, \"red\")    teams.balance()    teams.tell(\"red\", \"Go!\")\n\nroles.give(player, \"inspector\")    roles.has(player, \"inspector\")\n\nrounds({ players = 2, wait = 10, length = 120,\n    start = function(r) ui.banner(nil, \"Round \" .. r.number) end,\n    tick = function(left, r) ui.hud(nil, \"t\", string.time(left)) end,\n    stop = function(r, why) print(why) end })\n\nbus.on(\"sold\", function(project, what) end)     -- other projects of the server\nbus.emit(\"sold\", \"tea\")",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "Statistics are written once a minute and when a player leaves. Also: players.near(place, radius), players.nearest, players.random, players.count, players.byRank, trains.near, trains.count."
+   }
+  ]
+ }
+}

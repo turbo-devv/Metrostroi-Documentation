@@ -1,9 +1,9 @@
 {
  "format": 1,
- "version": "6bb6c116c2cc",
+ "version": "8105d9810bad",
  "updated": "2026-12-31",
  "id": "sound",
- "number": 22,
+ "number": 23,
  "title": {
   "ru": "Звук",
   "en": "Sound"
@@ -12,7 +12,7 @@
   "ru": [
    {
     "type": "text",
-    "text": "Звуки только из игры. sound.list(\"часть имени\") покажет имена."
+    "text": "Имя звука игры или номер звука Roblox. sound.list(\"часть имени\") покажет имена игры."
    },
    {
     "type": "code",
@@ -23,7 +23,7 @@
   "en": [
    {
     "type": "text",
-    "text": "Only sounds of the game. sound.list(\"part of a name\") tells the names."
+    "text": "The name of a sound of the game or the number of a Roblox sound. sound.list(\"part of a name\") tells the names of the game."
    },
    {
     "type": "code",

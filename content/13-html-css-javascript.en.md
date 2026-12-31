@@ -29,11 +29,19 @@ An interface can be a usual web page. Files of the project ending in .html, .css
     net.on('news', text => alert(text));
     console.log(lua.trains.list().length);      // the whole client API of Lua: lua.name
 
-HTML: headings, paragraphs, lists, tables, forms and all fields, select, details, dialog, progress, canvas, images. CSS: selectors, the cascade, variables, calc, flex, grid, tables, position, round corners, shadows, gradients, opacity, transform, transition, @keyframes, @media, :hover, ::before.
+HTML is read by the rules of browsers: tags left open, tables, entities. There are headings, lists, tables, forms with all the fields, select, details, dialog, popover, progress, template, canvas, pictures, SVG, video, audio, iframe, elements of your own (customElements) with shadow DOM.
 
-JavaScript: classes, arrow functions, async and await, generators, destructuring, modules with import and export from the files of the project, Promise, Map, Set, JSON, RegExp, Date, Proxy, timers, requestAnimationFrame, fetch, localStorage (until the player leaves the server), the DOM with events, FormData, canvas 2d.
+CSS: selectors, the cascade, variables, calc, flex, grid, position, round corners, shadows, gradients (linear, radial, conic), transform, transition, @keyframes, @media, :hover, ::before.
 
-This is not a browser but an engine of the game. There is no SVG, video, iframe, WebGL, libraries from other sites, text around a float. A link <a> leads only to a #place of the same page. Images only by the number of a Roblox asset: <img src="rbxassetid://123">. Canvas draws by rectangles, up to 2500 at a time.
+JavaScript: classes, async and await, generators, modules import and export from the files of the project, Promise, Map, Set, RegExp, Date, Proxy, BigInt, timers, fetch, localStorage (until the player leaves the server), the DOM with events, Range, TreeWalker, MutationObserver, IntersectionObserver, ResizeObserver, element.animate, FormData, canvas 2d, Path2D.
+
+    <video src="123456" controls autoplay muted></video>      <!-- the number of a video of Roblox -->
+    <audio src="123456" controls></audio>                     <!-- the number or the name of a sound of the game -->
+    <img src="icon.svg">  <img src="123456">                  <!-- a file of the project or the number of a picture -->
+    <svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="4" fill="red"/></svg>
+    <iframe src="other.html"></iframe>                        <!-- a file of the project or srcdoc -->
+
+It is not a browser: the engine of the game draws the page with elements of Roblox. So there is no WebGL, WebSocket, Worker and no libraries of other sites, text does not flow round a float, <a> leads only to a #place of the same page. An iframe does not show sites of the internet. Video, sound and pictures go only by a number of Roblox, an address of .mp4 or .png does not fit. The pixels of a canvas cannot be read, clip cuts by a rectangle, a conic gradient of a canvas is drawn as a linear one.
 
 fetch("data.json") reads a file of the project. fetch("https://...") goes through the server and works when the owner allowed the site and the server script said http.pages(true) or http.pages(function(player, request) return true end). Up to 10 requests a minute for a player, an answer up to 50 KB.
 

@@ -1,0 +1,91 @@
+{
+ "format": 1,
+ "version": "8105d9810bad",
+ "updated": "2026-12-31",
+ "id": "things-by-id",
+ "number": 25,
+ "title": {
+  "ru": "Меши, модели, видео и звуки по ID",
+  "en": "Meshes, models, video and sounds by ID"
+ },
+ "blocks": {
+  "ru": [
+   {
+    "type": "text",
+    "text": "Номер берётся из ссылки на ассет Roblox. Подходит число, \"123\" и \"rbxassetid://123\"."
+   },
+   {
+    "type": "code",
+    "text": "local m = world.mesh({ mesh = 123456, texture = 654321, position = pos, scale = 2 })\nlocal house = world.prefab({ model = 123456, position = pos, prompt = \"Open\" })\nhouse.loaded:connect(function() print(\"ready\") end)\nhouse.failed:connect(function() print(\"no such model\") end)\nlocal tv = world.screen({ video = 123456, position = pos, size = Vector3.new(16, 9, 0.2) })\nlocal s = world.sound({ sound = 123456, position = pos, effect = \"tunnel\", near = 20 })\ns:play()\nprint(assets.info(123456).name)",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "world.mesh: mesh, texture, size (или 0: свой размер), scale, color, material, reflect, alpha, collide, exact (столкновения по форме, а не по коробке), shadow, light, prompt, outline."
+   },
+   {
+    "type": "text",
+    "text": "world.prefab: целая модель, номер в model. Скрипты из неё удаляются, остаются детали, картинки, свет, частицы. До 3000 деталей в модели, до 30 разных моделей на сервере. Загружает её сервер, на клиенте доступны только уже загруженные."
+   },
+   {
+    "type": "text",
+    "text": "world.screen: image или video, playing, loop, volume, bright, fit (\"fit\", \"crop\", \"stretch\"), distance; play() и stop()."
+   },
+   {
+    "type": "text",
+    "text": "world.sound: sound принимает имя звука игры или номер. effect: \"tunnel\", \"hall\", \"radio\", \"far\", \"echo\"."
+   },
+   {
+    "type": "text",
+    "text": "События loaded, failed и ended видит клиентский скрипт. На сервере работают loaded и failed у prefab."
+   },
+   {
+    "type": "text",
+    "text": "На клиенте assets.preload({ 1, 2, 3 }, function(done, all) end) загружает заранее и возвращает номера, которые не загрузились."
+   },
+   {
+    "type": "text",
+    "text": "Чужие меши, модели и видео Roblox отдаёт не всегда: ассет должен быть открытым, или автор должен дать доступ этой игре. Если ассет закрыт, придёт failed или на месте предмета ничего не появится."
+   }
+  ],
+  "en": [
+   {
+    "type": "text",
+    "text": "The number is in the link of a Roblox asset. A number, \"123\" and \"rbxassetid://123\" all fit."
+   },
+   {
+    "type": "code",
+    "text": "local m = world.mesh({ mesh = 123456, texture = 654321, position = pos, scale = 2 })\nlocal house = world.prefab({ model = 123456, position = pos, prompt = \"Open\" })\nhouse.loaded:connect(function() print(\"ready\") end)\nhouse.failed:connect(function() print(\"no such model\") end)\nlocal tv = world.screen({ video = 123456, position = pos, size = Vector3.new(16, 9, 0.2) })\nlocal s = world.sound({ sound = 123456, position = pos, effect = \"tunnel\", near = 20 })\ns:play()\nprint(assets.info(123456).name)",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "world.mesh: mesh, texture, size (or 0: its own size), scale, color, material, reflect, alpha, collide, exact (collisions by the shape, not by the box), shadow, light, prompt, outline."
+   },
+   {
+    "type": "text",
+    "text": "world.prefab: a whole model, its number in model. Its scripts are removed; parts, pictures, lights and particles stay. Up to 3000 parts in a model, up to 30 different models on a server. The server loads it, a client can only use those loaded already."
+   },
+   {
+    "type": "text",
+    "text": "world.screen: image or video, playing, loop, volume, bright, fit (\"fit\", \"crop\", \"stretch\"), distance; play() and stop()."
+   },
+   {
+    "type": "text",
+    "text": "world.sound: sound takes the name of a sound of the game or a number. effect: \"tunnel\", \"hall\", \"radio\", \"far\", \"echo\"."
+   },
+   {
+    "type": "text",
+    "text": "The events loaded, failed and ended are seen by a client script. On the server loaded and failed work for a prefab."
+   },
+   {
+    "type": "text",
+    "text": "On a client assets.preload({ 1, 2, 3 }, function(done, all) end) loads ahead and returns the numbers that did not load."
+   },
+   {
+    "type": "text",
+    "text": "Roblox does not always give meshes, models and videos of other people: the asset must be open, or its author must let this game use it. When it is closed, failed comes or nothing appears."
+   }
+  ]
+ }
+}

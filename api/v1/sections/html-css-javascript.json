@@ -1,9 +1,9 @@
 {
  "format": 1,
- "version": "6bb6c116c2cc",
+ "version": "8105d9810bad",
  "updated": "2026-12-31",
  "id": "html-css-javascript",
- "number": 12,
+ "number": 13,
  "title": {
   "ru": "HTML, CSS, JavaScript",
   "en": "HTML, CSS, JavaScript"
@@ -21,15 +21,24 @@
    },
    {
     "type": "text",
-    "text": "HTML: заголовки, абзацы, списки, таблицы, формы и все поля, select, details, dialog, progress, canvas, картинки. CSS: селекторы, каскад, переменные, calc, flex, grid, таблицы, position, скругления, тени, градиенты, прозрачность, transform, transition, @keyframes, @media, :hover, ::before."
+    "text": "HTML разбирается по правилам браузеров: незакрытые теги, таблицы, сущности. Есть заголовки, списки, таблицы, формы со всеми полями, select, details, dialog, popover, progress, template, canvas, картинки, SVG, video, audio, iframe, свои элементы (customElements) с shadow DOM."
    },
    {
     "type": "text",
-    "text": "JavaScript: классы, стрелочные функции, async и await, генераторы, деструктуризация, модули import и export из файлов проекта, Promise, Map, Set, JSON, RegExp, Date, Proxy, таймеры, requestAnimationFrame, fetch, localStorage (до выхода игрока с сервера), DOM с событиями, FormData, canvas 2d."
+    "text": "CSS: селекторы, каскад, переменные, calc, flex, grid, position, скругления, тени, градиенты (linear, radial, conic), transform, transition, @keyframes, @media, :hover, ::before."
    },
    {
     "type": "text",
-    "text": "Это не браузер, а свой движок игры. Нет: SVG, видео, iframe, WebGL, библиотек с чужих сайтов, float с обтеканием. Ссылка <a> ведёт только на #место той же страницы. Картинки только по номеру ассета Roblox: <img src=\"rbxassetid://123\">. Canvas рисует фигуры прямоугольниками, до 2500 на кадр."
+    "text": "JavaScript: классы, async и await, генераторы, модули import и export из файлов проекта, Promise, Map, Set, RegExp, Date, Proxy, BigInt, таймеры, fetch, localStorage (до выхода игрока с сервера), DOM с событиями, Range, TreeWalker, MutationObserver, IntersectionObserver, ResizeObserver, element.animate, FormData, canvas 2d, Path2D."
+   },
+   {
+    "type": "code",
+    "text": "<video src=\"123456\" controls autoplay muted></video>      <!-- the number of a video of Roblox -->\n<audio src=\"123456\" controls></audio>                     <!-- the number or the name of a sound of the game -->\n<img src=\"icon.svg\">  <img src=\"123456\">                  <!-- a file of the project or the number of a picture -->\n<svg viewBox=\"0 0 10 10\"><circle cx=\"5\" cy=\"5\" r=\"4\" fill=\"red\"/></svg>\n<iframe src=\"other.html\"></iframe>                        <!-- a file of the project or srcdoc -->",
+    "language": "html"
+   },
+   {
+    "type": "text",
+    "text": "Это не браузер: страницу рисует движок игры из элементов Roblox. Поэтому нет WebGL, WebSocket, Worker и библиотек с чужих сайтов, float не обтекает текст, <a> ведёт только на #место той же страницы. iframe не показывает сайты из интернета. Видео, звук и картинки только по номеру Roblox, адрес .mp4 или .png не подойдёт. В canvas нельзя прочитать пиксели, clip обрезает по прямоугольнику, конический градиент рисуется линейным."
    },
    {
     "type": "text",
@@ -56,15 +65,24 @@
    },
    {
     "type": "text",
-    "text": "HTML: headings, paragraphs, lists, tables, forms and all fields, select, details, dialog, progress, canvas, images. CSS: selectors, the cascade, variables, calc, flex, grid, tables, position, round corners, shadows, gradients, opacity, transform, transition, @keyframes, @media, :hover, ::before."
+    "text": "HTML is read by the rules of browsers: tags left open, tables, entities. There are headings, lists, tables, forms with all the fields, select, details, dialog, popover, progress, template, canvas, pictures, SVG, video, audio, iframe, elements of your own (customElements) with shadow DOM."
    },
    {
     "type": "text",
-    "text": "JavaScript: classes, arrow functions, async and await, generators, destructuring, modules with import and export from the files of the project, Promise, Map, Set, JSON, RegExp, Date, Proxy, timers, requestAnimationFrame, fetch, localStorage (until the player leaves the server), the DOM with events, FormData, canvas 2d."
+    "text": "CSS: selectors, the cascade, variables, calc, flex, grid, position, round corners, shadows, gradients (linear, radial, conic), transform, transition, @keyframes, @media, :hover, ::before."
    },
    {
     "type": "text",
-    "text": "This is not a browser but an engine of the game. There is no SVG, video, iframe, WebGL, libraries from other sites, text around a float. A link <a> leads only to a #place of the same page. Images only by the number of a Roblox asset: <img src=\"rbxassetid://123\">. Canvas draws by rectangles, up to 2500 at a time."
+    "text": "JavaScript: classes, async and await, generators, modules import and export from the files of the project, Promise, Map, Set, RegExp, Date, Proxy, BigInt, timers, fetch, localStorage (until the player leaves the server), the DOM with events, Range, TreeWalker, MutationObserver, IntersectionObserver, ResizeObserver, element.animate, FormData, canvas 2d, Path2D."
+   },
+   {
+    "type": "code",
+    "text": "<video src=\"123456\" controls autoplay muted></video>      <!-- the number of a video of Roblox -->\n<audio src=\"123456\" controls></audio>                     <!-- the number or the name of a sound of the game -->\n<img src=\"icon.svg\">  <img src=\"123456\">                  <!-- a file of the project or the number of a picture -->\n<svg viewBox=\"0 0 10 10\"><circle cx=\"5\" cy=\"5\" r=\"4\" fill=\"red\"/></svg>\n<iframe src=\"other.html\"></iframe>                        <!-- a file of the project or srcdoc -->",
+    "language": "html"
+   },
+   {
+    "type": "text",
+    "text": "It is not a browser: the engine of the game draws the page with elements of Roblox. So there is no WebGL, WebSocket, Worker and no libraries of other sites, text does not flow round a float, <a> leads only to a #place of the same page. An iframe does not show sites of the internet. Video, sound and pictures go only by a number of Roblox, an address of .mp4 or .png does not fit. The pixels of a canvas cannot be read, clip cuts by a rectangle, a conic gradient of a canvas is drawn as a linear one."
    },
    {
     "type": "text",

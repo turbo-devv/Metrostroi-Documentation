@@ -1,0 +1,53 @@
+{
+ "format": 1,
+ "version": "8105d9810bad",
+ "updated": "2026-12-31",
+ "id": "camera-and-effects",
+ "number": 28,
+ "title": {
+  "ru": "Камера и эффекты экрана",
+  "en": "The camera and effects of the screen"
+ },
+ "blocks": {
+  "ru": [
+   {
+    "type": "text",
+    "text": "На клиенте. После остановки скрипта камера и экран становятся обычными."
+   },
+   {
+    "type": "code",
+    "text": "camera.follow(train, Vector3.new(0, 10, 25))\ncamera.orbit(pos, 20, 30, 6)                    -- radius, degrees a second, height\ncamera.path({ a, b, c }, 8, pos)                -- through the places, looks at pos\ncamera.move(CFrame.new(0, 50, 0), 2, \"sine\")    camera.set(cf)    camera.look(from, at)\ncamera.shake(1, 0.5)    camera.fov(40, 1)    camera.fov(nil)    camera.reset()\n\neffects.fade(Color3.new(0, 0, 0), 1)    effects.fade(nil, 1)\neffects.blur(20, 0.5)    effects.flash(colors.red)    effects.bars(true, 1)\neffects.color({ saturation = -1, contrast = 0.2 }, 2)\neffects.bloom(1)    effects.sunRays(0.2)    effects.focus(30)    effects.clear()",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "shake, fade, blur и остальное с сервера, для одного игрока или для всех (nil). Команды камеры, кроме shake и fov, идут через fx.camera:"
+   },
+   {
+    "type": "code",
+    "text": "fx.shake(player, 1, 0.5)\nfx.fade(nil, Color3.new(0, 0, 0), 1)\nfx.camera(player, \"orbit\", player, 20, 30, 6)",
+    "language": "lua"
+   }
+  ],
+  "en": [
+   {
+    "type": "text",
+    "text": "On a client. When the script stops, the camera and the screen are as usual again."
+   },
+   {
+    "type": "code",
+    "text": "camera.follow(train, Vector3.new(0, 10, 25))\ncamera.orbit(pos, 20, 30, 6)                    -- radius, degrees a second, height\ncamera.path({ a, b, c }, 8, pos)                -- through the places, looks at pos\ncamera.move(CFrame.new(0, 50, 0), 2, \"sine\")    camera.set(cf)    camera.look(from, at)\ncamera.shake(1, 0.5)    camera.fov(40, 1)    camera.fov(nil)    camera.reset()\n\neffects.fade(Color3.new(0, 0, 0), 1)    effects.fade(nil, 1)\neffects.blur(20, 0.5)    effects.flash(colors.red)    effects.bars(true, 1)\neffects.color({ saturation = -1, contrast = 0.2 }, 2)\neffects.bloom(1)    effects.sunRays(0.2)    effects.focus(30)    effects.clear()",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "shake, fade, blur and the rest from the server, for one player or for all (nil). What the camera does, but for shake and fov, goes through fx.camera:"
+   },
+   {
+    "type": "code",
+    "text": "fx.shake(player, 1, 0.5)\nfx.fade(nil, Color3.new(0, 0, 0), 1)\nfx.camera(player, \"orbit\", player, 20, 30, 6)",
+    "language": "lua"
+   }
+  ]
+ }
+}

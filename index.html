@@ -83,6 +83,7 @@ article img { display: block; width: 100%; height: auto; border-radius: 4px; mar
 <div id="scrim"></div>
 <nav aria-label="Contents"><ul>
 <li><a href="#the-start"><span lang="ru">Начало</span><span lang="en">The start</span></a></li>
+<li><a href="#files-and-folders"><span lang="ru">Файлы и папки проекта</span><span lang="en">Files and folders of a project</span></a></li>
 <li><a href="#the-language"><span lang="ru">Язык</span><span lang="en">The language</span></a></li>
 <li><a href="#unlike-gmod"><span lang="ru">Отличия от GMod</span><span lang="en">Unlike GMod</span></a></li>
 <li><a href="#hooks-and-timers"><span lang="ru">Хуки и таймеры</span><span lang="en">Hooks and timers</span></a></li>
@@ -105,6 +106,12 @@ article img { display: block; width: 100%; height: auto; border-radius: 4px; mar
 <li><a href="#the-internet"><span lang="ru">Интернет</span><span lang="en">The internet</span></a></li>
 <li><a href="#sound"><span lang="ru">Звук</span><span lang="en">Sound</span></a></li>
 <li><a href="#workshop"><span lang="ru">Воркшоп</span><span lang="en">The Workshop</span></a></li>
+<li><a href="#things-by-id"><span lang="ru">Меши, модели, видео и звуки по ID</span><span lang="en">Meshes, models, video and sounds by ID</span></a></li>
+<li><a href="#light-particles-people"><span lang="ru">Свет, частицы, лучи, люди</span><span lang="en">Light, particles, beams, people</span></a></li>
+<li><a href="#ready-windows"><span lang="ru">Готовые окна, меню и голосования</span><span lang="en">Ready windows, menus and votes</span></a></li>
+<li><a href="#camera-and-effects"><span lang="ru">Камера и эффекты экрана</span><span lang="en">The camera and effects of the screen</span></a></li>
+<li><a href="#points-teams-rounds"><span lang="ru">Очки, статистика, команды, раунды</span><span lang="en">Points, statistics, teams, rounds</span></a></li>
+<li><a href="#lua-library"><span lang="ru">Библиотека Lua</span><span lang="en">The Lua library</span></a></li>
 <li><a href="#limits"><span lang="ru">Пределы</span><span lang="en">Limits</span></a></li>
 <li class="gap"><a href="#examples"><span lang="ru">Примеры</span><span lang="en">Examples</span></a></li>
 <li><a href="#api">JSON API</a></li>
@@ -147,6 +154,31 @@ win:button({ text = <i class="s">"OK"</i>, position = { <i class="n">10</i>, <i 
 <i class="k">end</i> })</code></pre></div>
 <p>The server gets it so: net.on("pressed", function(player, n) ... end). The first value is always the player.</p>
 <p>After a stop all the script has made is gone: windows, things, its trains, the switches, signals and weather it changed.</p></div></section>
+<section id="files-and-folders" class="card"><div lang="ru"><h2><a href="#files-and-folders">Файлы и папки проекта</a></h2><p>Проект раскладывается по папкам. При создании файла выбирается окончание: .lua, .html, .css, .js, .json, .txt или .md. Папка пишется в имени: web/style.css.</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>server/main.lua        client/main.lua        shared/util.lua
+web/index.html         web/style.css          web/app.js
+data/prices.json       server/secret.json     README.md
+
+<i class="k">local</i> util = require(<i class="s">"../shared/util"</i>)            <i class="c">-- from the file that asks; "/shared/util" from the top</i>
+<i class="k">local</i> prices = files.json(<i class="s">"/data/prices.json"</i>)
+<i class="k">local</i> text = files.read(<i class="s">"/README.md"</i>)
+<i class="k">for</i> _, name <i class="k">in</i> files.list(<i class="s">"data"</i>) <i class="k">do</i> print(name, files.size(<i class="s">"/"</i> .. name)) <i class="k">end</i>
+print(files.exists(<i class="s">"/data/x.json"</i>), #files.lines(<i class="s">"/README.md"</i>))</code></pre></div>
+<p>Где работает .lua, решает первая папка: server, client или shared. Файлы из server/ игрокам не отправляются, даже .json.</p>
+<p>Редактор раскрашивает все эти языки и сразу подчёркивает ошибку с номером строки.</p>
+<p>Страница находит свои файлы как обычный сайт: в web/index.html хватит href="style.css" и src="app.js". fetch("/data/prices.json") читает файл проекта.</p></div><div lang="en"><h2><a href="#files-and-folders">Files and folders of a project</a></h2><p>A project is laid out in folders. The ending is picked when a file is made: .lua, .html, .css, .js, .json, .txt or .md. The folder is written in the name: web/style.css.</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>server/main.lua        client/main.lua        shared/util.lua
+web/index.html         web/style.css          web/app.js
+data/prices.json       server/secret.json     README.md
+
+<i class="k">local</i> util = require(<i class="s">"../shared/util"</i>)            <i class="c">-- from the file that asks; "/shared/util" from the top</i>
+<i class="k">local</i> prices = files.json(<i class="s">"/data/prices.json"</i>)
+<i class="k">local</i> text = files.read(<i class="s">"/README.md"</i>)
+<i class="k">for</i> _, name <i class="k">in</i> files.list(<i class="s">"data"</i>) <i class="k">do</i> print(name, files.size(<i class="s">"/"</i> .. name)) <i class="k">end</i>
+print(files.exists(<i class="s">"/data/x.json"</i>), #files.lines(<i class="s">"/README.md"</i>))</code></pre></div>
+<p>The first folder decides where a .lua file works: server, client or shared. Files of server/ are not sent to the players, a .json too.</p>
+<p>The editor colours all these languages and marks a mistake with the number of its line at once.</p>
+<p>A page finds its files as a usual site does: in web/index.html href="style.css" and src="app.js" are enough. fetch("/data/prices.json") reads a file of the project.</p></div></section>
 <section id="the-language" class="card"><div lang="ru"><h2><a href="#the-language">Язык</a></h2><p>Это Lua с дополнениями Luau: таблицы, метатаблицы, замыкания, корутины, string, table, math, bit32, utf8, buffer, os.time, os.date, os.clock, json.encode, json.decode, +=, continue, `строка {значение}`. Ожидание: task.wait(с), task.spawn, task.delay, task.cancel. Свои события: Signal.new(), у него connect, once, wait, fire.</p>
 <p>Значения Roblox: Vector2, Vector3, CFrame, Color3, UDim2, Enum, Random. Обращения к game, Instance и сервисам Roblox нет: вместо них объекты из этой справки. typeof(x) даёт "Train", "Player", "Station", "Signal", "Switch", "Part".</p>
 <p>Расстояния в мире в студах: map.meter студов в метре.</p></div><div lang="en"><h2><a href="#the-language">The language</a></h2><p>It is Lua with the additions of Luau: tables, metatables, closures, coroutines, string, table, math, bit32, utf8, buffer, os.time, os.date, os.clock, json.encode, json.decode, +=, continue, `text {value}`. Waiting: task.wait(s), task.spawn, task.delay, task.cancel. Events of your own: Signal.new() with connect, once, wait, fire.</p>
@@ -394,9 +426,15 @@ b.addEventListener(<i class="s">'click'</i>, <i class="k">async</i> () =&gt; {
 });
 net.on(<i class="s">'news'</i>, text =&gt; alert(text));
 console.log(lua.trains.list().length);      <i class="c">// the whole client API of Lua: lua.name</i></code></pre></div>
-<p>HTML: заголовки, абзацы, списки, таблицы, формы и все поля, select, details, dialog, progress, canvas, картинки. CSS: селекторы, каскад, переменные, calc, flex, grid, таблицы, position, скругления, тени, градиенты, прозрачность, transform, transition, @keyframes, @media, :hover, ::before.</p>
-<p>JavaScript: классы, стрелочные функции, async и await, генераторы, деструктуризация, модули import и export из файлов проекта, Promise, Map, Set, JSON, RegExp, Date, Proxy, таймеры, requestAnimationFrame, fetch, localStorage (до выхода игрока с сервера), DOM с событиями, FormData, canvas 2d.</p>
-<p>Это не браузер, а свой движок игры. Нет: SVG, видео, iframe, WebGL, библиотек с чужих сайтов, float с обтеканием. Ссылка &lt;a&gt; ведёт только на #место той же страницы. Картинки только по номеру ассета Roblox: &lt;img src="rbxassetid://123"&gt;. Canvas рисует фигуры прямоугольниками, до 2500 на кадр.</p>
+<p>HTML разбирается по правилам браузеров: незакрытые теги, таблицы, сущности. Есть заголовки, списки, таблицы, формы со всеми полями, select, details, dialog, popover, progress, template, canvas, картинки, SVG, video, audio, iframe, свои элементы (customElements) с shadow DOM.</p>
+<p>CSS: селекторы, каскад, переменные, calc, flex, grid, position, скругления, тени, градиенты (linear, radial, conic), transform, transition, @keyframes, @media, :hover, ::before.</p>
+<p>JavaScript: классы, async и await, генераторы, модули import и export из файлов проекта, Promise, Map, Set, RegExp, Date, Proxy, BigInt, таймеры, fetch, localStorage (до выхода игрока с сервера), DOM с событиями, Range, TreeWalker, MutationObserver, IntersectionObserver, ResizeObserver, element.animate, FormData, canvas 2d, Path2D.</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="k">&lt;video</i> src=<i class="s">"123456"</i> controls autoplay muted<i class="k">&gt;</i><i class="k">&lt;/video</i><i class="k">&gt;</i>      <i class="c">&lt;!-- the number of a video of Roblox --&gt;</i>
+<i class="k">&lt;audio</i> src=<i class="s">"123456"</i> controls<i class="k">&gt;</i><i class="k">&lt;/audio</i><i class="k">&gt;</i>                     <i class="c">&lt;!-- the number or the name of a sound of the game --&gt;</i>
+<i class="k">&lt;img</i> src=<i class="s">"icon.svg"</i><i class="k">&gt;</i>  <i class="k">&lt;img</i> src=<i class="s">"123456"</i><i class="k">&gt;</i>                  <i class="c">&lt;!-- a file of the project or the number of a picture --&gt;</i>
+<i class="k">&lt;svg</i> viewBox=<i class="s">"0 0 10 10"</i><i class="k">&gt;</i><i class="k">&lt;circle</i> cx=<i class="s">"5"</i> cy=<i class="s">"5"</i> r=<i class="s">"4"</i> fill=<i class="s">"red"</i><i class="k">/&gt;</i><i class="k">&lt;/svg</i><i class="k">&gt;</i>
+<i class="k">&lt;iframe</i> src=<i class="s">"other.html"</i><i class="k">&gt;</i><i class="k">&lt;/iframe</i><i class="k">&gt;</i>                        <i class="c">&lt;!-- a file of the project or srcdoc --&gt;</i></code></pre></div>
+<p>Это не браузер: страницу рисует движок игры из элементов Roblox. Поэтому нет WebGL, WebSocket, Worker и библиотек с чужих сайтов, float не обтекает текст, &lt;a&gt; ведёт только на #место той же страницы. iframe не показывает сайты из интернета. Видео, звук и картинки только по номеру Roblox, адрес .mp4 или .png не подойдёт. В canvas нельзя прочитать пиксели, clip обрезает по прямоугольнику, конический градиент рисуется линейным.</p>
 <p>fetch("data.json") читает файл проекта. fetch("https://...") идёт через сервер и работает, когда сайт разрешён владельцем и серверный скрипт сказал http.pages(true) или http.pages(function(player, request) return true end). До 10 запросов в минуту на игрока, ответ до 50 КБ.</p>
 <p>Шрифты: font-family принимает все шрифты Roblox, подробно в разделе «Шрифты».</p>
 <p>Пределы: 8 страниц на проект, 2500 элементов на странице, время и память общие с клиентским скриптом. Текст, которого нет в файлах проекта, показывается после фильтра Roblox.</p></div><div lang="en"><h2><a href="#html-css-javascript">HTML, CSS, JavaScript</a></h2><p>An interface can be a usual web page. Files of the project ending in .html, .css and .js are the page, the styles and the script, .json and .txt are data. If the project has index.html and no "client" files, the page opens by itself.</p>
@@ -426,9 +464,15 @@ b.addEventListener(<i class="s">'click'</i>, <i class="k">async</i> () =&gt; {
 });
 net.on(<i class="s">'news'</i>, text =&gt; alert(text));
 console.log(lua.trains.list().length);      <i class="c">// the whole client API of Lua: lua.name</i></code></pre></div>
-<p>HTML: headings, paragraphs, lists, tables, forms and all fields, select, details, dialog, progress, canvas, images. CSS: selectors, the cascade, variables, calc, flex, grid, tables, position, round corners, shadows, gradients, opacity, transform, transition, @keyframes, @media, :hover, ::before.</p>
-<p>JavaScript: classes, arrow functions, async and await, generators, destructuring, modules with import and export from the files of the project, Promise, Map, Set, JSON, RegExp, Date, Proxy, timers, requestAnimationFrame, fetch, localStorage (until the player leaves the server), the DOM with events, FormData, canvas 2d.</p>
-<p>This is not a browser but an engine of the game. There is no SVG, video, iframe, WebGL, libraries from other sites, text around a float. A link &lt;a&gt; leads only to a #place of the same page. Images only by the number of a Roblox asset: &lt;img src="rbxassetid://123"&gt;. Canvas draws by rectangles, up to 2500 at a time.</p>
+<p>HTML is read by the rules of browsers: tags left open, tables, entities. There are headings, lists, tables, forms with all the fields, select, details, dialog, popover, progress, template, canvas, pictures, SVG, video, audio, iframe, elements of your own (customElements) with shadow DOM.</p>
+<p>CSS: selectors, the cascade, variables, calc, flex, grid, position, round corners, shadows, gradients (linear, radial, conic), transform, transition, @keyframes, @media, :hover, ::before.</p>
+<p>JavaScript: classes, async and await, generators, modules import and export from the files of the project, Promise, Map, Set, RegExp, Date, Proxy, BigInt, timers, fetch, localStorage (until the player leaves the server), the DOM with events, Range, TreeWalker, MutationObserver, IntersectionObserver, ResizeObserver, element.animate, FormData, canvas 2d, Path2D.</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="k">&lt;video</i> src=<i class="s">"123456"</i> controls autoplay muted<i class="k">&gt;</i><i class="k">&lt;/video</i><i class="k">&gt;</i>      <i class="c">&lt;!-- the number of a video of Roblox --&gt;</i>
+<i class="k">&lt;audio</i> src=<i class="s">"123456"</i> controls<i class="k">&gt;</i><i class="k">&lt;/audio</i><i class="k">&gt;</i>                     <i class="c">&lt;!-- the number or the name of a sound of the game --&gt;</i>
+<i class="k">&lt;img</i> src=<i class="s">"icon.svg"</i><i class="k">&gt;</i>  <i class="k">&lt;img</i> src=<i class="s">"123456"</i><i class="k">&gt;</i>                  <i class="c">&lt;!-- a file of the project or the number of a picture --&gt;</i>
+<i class="k">&lt;svg</i> viewBox=<i class="s">"0 0 10 10"</i><i class="k">&gt;</i><i class="k">&lt;circle</i> cx=<i class="s">"5"</i> cy=<i class="s">"5"</i> r=<i class="s">"4"</i> fill=<i class="s">"red"</i><i class="k">/&gt;</i><i class="k">&lt;/svg</i><i class="k">&gt;</i>
+<i class="k">&lt;iframe</i> src=<i class="s">"other.html"</i><i class="k">&gt;</i><i class="k">&lt;/iframe</i><i class="k">&gt;</i>                        <i class="c">&lt;!-- a file of the project or srcdoc --&gt;</i></code></pre></div>
+<p>It is not a browser: the engine of the game draws the page with elements of Roblox. So there is no WebGL, WebSocket, Worker and no libraries of other sites, text does not flow round a float, &lt;a&gt; leads only to a #place of the same page. An iframe does not show sites of the internet. Video, sound and pictures go only by a number of Roblox, an address of .mp4 or .png does not fit. The pixels of a canvas cannot be read, clip cuts by a rectangle, a conic gradient of a canvas is drawn as a linear one.</p>
 <p>fetch("data.json") reads a file of the project. fetch("https://...") goes through the server and works when the owner allowed the site and the server script said http.pages(true) or http.pages(function(player, request) return true end). Up to 10 requests a minute for a player, an answer up to 50 KB.</p>
 <p>Fonts: font-family takes every font of Roblox, see the part "Fonts".</p>
 <p>Limits: 8 pages for a project, 2500 elements on a page, time and memory are shared with the client script. A text that is not in the files of the project is shown after the filter of Roblox.</p></div></section>
@@ -777,10 +821,10 @@ http.Fetch(<i class="s">"https://api.site.com/a"</i>, <i class="k">function</i>(
 <p>Also: http.post(address, body), http.Post(address, fields, success, failure), HTTP(table), http.encode(string), http.allowed(address).</p>
 <p>Limits: 30 requests a minute for a project, 120 for the server, 4 at once, 100000 characters to send, 500000 to get, 15 s to wait. IP addresses, other ports, local names and sites of Roblox are closed. Code from the internet must not run: a project with the internet has no loadstring.</p>
 <p>Do not send personal data of the players or their chat to sites. Keys belong in a server file: players do not get it, but all who have the right to scripts see it. Check what comes: a site can send anything.</p></div></section>
-<section id="sound" class="card"><div lang="ru"><h2><a href="#sound">Звук</a></h2><p>Звуки только из игры. sound.list("часть имени") покажет имена.</p>
+<section id="sound" class="card"><div lang="ru"><h2><a href="#sound">Звук</a></h2><p>Имя звука игры или номер звука Roblox. sound.list("часть имени") покажет имена игры.</p>
 <div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>print(table.concat(sound.list(<i class="s">"door"</i>), <i class="s">"\n"</i>))
 sound.play(sound.list(<i class="s">"door"</i>)[<i class="n">1</i>], <i class="n">1</i>)              <i class="c">-- to all; on a client to him alone</i>
-sound.play(sound.list(<i class="s">"door"</i>)[<i class="n">1</i>], <i class="n">1</i>, player)      <i class="c">-- server: to one player</i></code></pre></div></div><div lang="en"><h2><a href="#sound">Sound</a></h2><p>Only sounds of the game. sound.list("part of a name") tells the names.</p>
+sound.play(sound.list(<i class="s">"door"</i>)[<i class="n">1</i>], <i class="n">1</i>, player)      <i class="c">-- server: to one player</i></code></pre></div></div><div lang="en"><h2><a href="#sound">Sound</a></h2><p>The name of a sound of the game or the number of a Roblox sound. sound.list("part of a name") tells the names of the game.</p>
 <div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>print(table.concat(sound.list(<i class="s">"door"</i>), <i class="s">"\n"</i>))
 sound.play(sound.list(<i class="s">"door"</i>)[<i class="n">1</i>], <i class="n">1</i>)              <i class="c">-- to all; on a client to him alone</i>
 sound.play(sound.list(<i class="s">"door"</i>)[<i class="n">1</i>], <i class="n">1</i>, player)      <i class="c">-- server: to one player</i></code></pre></div></div></section>
@@ -817,6 +861,286 @@ sound.play(sound.list(<i class="s">"door"</i>)[<i class="n">1</i>], <i class="n"
 <p>To be approved sooner: describe what it does and which sites it talks to, do not hide code, do not take the work of others without permission, put everything one may want to change into settings.json. Sign-ins, passwords and selling for money will not pass.</p>
 <p>Servers. The owner may name co-owners (up to 5) in the window of the server, the tab Roles. A co-owner governs scripts, maps, roles and players as the owner does. They cannot delete or hand over the server or name other co-owners. Give it only to those you trust completely: a script governs the whole server. Sub-servers (#2, #3 and on, up to 9) live under one name, each with the common settings or its own and with its own password.</p>
 <p>A server can have an icon and up to 5 covers: the number of a Roblox picture or a link to it, in the window of the server. The first cover is seen in the list of servers. Only the owner can delete a server, by typing its name.</p></div></section>
+<section id="things-by-id" class="card"><div lang="ru"><h2><a href="#things-by-id">Меши, модели, видео и звуки по ID</a></h2><p>Номер берётся из ссылки на ассет Roblox. Подходит число, "123" и "rbxassetid://123".</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="k">local</i> m = world.mesh({ mesh = <i class="n">123456</i>, texture = <i class="n">654321</i>, position = pos, scale = <i class="n">2</i> })
+<i class="k">local</i> house = world.prefab({ model = <i class="n">123456</i>, position = pos, prompt = <i class="s">"Open"</i> })
+house.loaded:connect(<i class="k">function</i>() print(<i class="s">"ready"</i>) <i class="k">end</i>)
+house.failed:connect(<i class="k">function</i>() print(<i class="s">"no such model"</i>) <i class="k">end</i>)
+<i class="k">local</i> tv = world.screen({ video = <i class="n">123456</i>, position = pos, size = Vector3.new(<i class="n">16</i>, <i class="n">9</i>, <i class="n">0.2</i>) })
+<i class="k">local</i> s = world.sound({ sound = <i class="n">123456</i>, position = pos, effect = <i class="s">"tunnel"</i>, near = <i class="n">20</i> })
+s:play()
+print(assets.info(<i class="n">123456</i>).name)</code></pre></div>
+<p>world.mesh: mesh, texture, size (или 0: свой размер), scale, color, material, reflect, alpha, collide, exact (столкновения по форме, а не по коробке), shadow, light, prompt, outline.</p>
+<p>world.prefab: целая модель, номер в model. Скрипты из неё удаляются, остаются детали, картинки, свет, частицы. До 3000 деталей в модели, до 30 разных моделей на сервере. Загружает её сервер, на клиенте доступны только уже загруженные.</p>
+<p>world.screen: image или video, playing, loop, volume, bright, fit ("fit", "crop", "stretch"), distance; play() и stop().</p>
+<p>world.sound: sound принимает имя звука игры или номер. effect: "tunnel", "hall", "radio", "far", "echo".</p>
+<p>События loaded, failed и ended видит клиентский скрипт. На сервере работают loaded и failed у prefab.</p>
+<p>На клиенте assets.preload({ 1, 2, 3 }, function(done, all) end) загружает заранее и возвращает номера, которые не загрузились.</p>
+<p>Чужие меши, модели и видео Roblox отдаёт не всегда: ассет должен быть открытым, или автор должен дать доступ этой игре. Если ассет закрыт, придёт failed или на месте предмета ничего не появится.</p></div><div lang="en"><h2><a href="#things-by-id">Meshes, models, video and sounds by ID</a></h2><p>The number is in the link of a Roblox asset. A number, "123" and "rbxassetid://123" all fit.</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="k">local</i> m = world.mesh({ mesh = <i class="n">123456</i>, texture = <i class="n">654321</i>, position = pos, scale = <i class="n">2</i> })
+<i class="k">local</i> house = world.prefab({ model = <i class="n">123456</i>, position = pos, prompt = <i class="s">"Open"</i> })
+house.loaded:connect(<i class="k">function</i>() print(<i class="s">"ready"</i>) <i class="k">end</i>)
+house.failed:connect(<i class="k">function</i>() print(<i class="s">"no such model"</i>) <i class="k">end</i>)
+<i class="k">local</i> tv = world.screen({ video = <i class="n">123456</i>, position = pos, size = Vector3.new(<i class="n">16</i>, <i class="n">9</i>, <i class="n">0.2</i>) })
+<i class="k">local</i> s = world.sound({ sound = <i class="n">123456</i>, position = pos, effect = <i class="s">"tunnel"</i>, near = <i class="n">20</i> })
+s:play()
+print(assets.info(<i class="n">123456</i>).name)</code></pre></div>
+<p>world.mesh: mesh, texture, size (or 0: its own size), scale, color, material, reflect, alpha, collide, exact (collisions by the shape, not by the box), shadow, light, prompt, outline.</p>
+<p>world.prefab: a whole model, its number in model. Its scripts are removed; parts, pictures, lights and particles stay. Up to 3000 parts in a model, up to 30 different models on a server. The server loads it, a client can only use those loaded already.</p>
+<p>world.screen: image or video, playing, loop, volume, bright, fit ("fit", "crop", "stretch"), distance; play() and stop().</p>
+<p>world.sound: sound takes the name of a sound of the game or a number. effect: "tunnel", "hall", "radio", "far", "echo".</p>
+<p>The events loaded, failed and ended are seen by a client script. On the server loaded and failed work for a prefab.</p>
+<p>On a client assets.preload({ 1, 2, 3 }, function(done, all) end) loads ahead and returns the numbers that did not load.</p>
+<p>Roblox does not always give meshes, models and videos of other people: the asset must be open, or its author must let this game use it. When it is closed, failed comes or nothing appears.</p></div></section>
+<section id="light-particles-people" class="card"><div lang="ru"><h2><a href="#light-particles-people">Свет, частицы, лучи, люди</a></h2><div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>world.light({ type = <i class="s">"spot"</i>, position = pos, range = <i class="n">40</i>, angle = <i class="n">70</i>, face = <i class="s">"Bottom"</i> })
+<i class="k">local</i> smoke = world.particles({ position = pos, rate = <i class="n">30</i>, size = <i class="n">2</i>, size2 = <i class="n">6</i>, color = Color3.new(<i class="n">0.6</i>, <i class="n">0.6</i>, <i class="n">0.6</i>) })
+smoke:burst(<i class="n">50</i>)
+world.beam({ position = a, to = b, width = <i class="n">0.2</i>, sag = <i class="n">3</i> })
+world.trail({ train = <i class="n">5</i>, car = <i class="n">1</i>, width = <i class="n">2</i> })
+world.outline({ player = player.id, color = colors.red, through = <i class="k">true</i> })
+part:animate({ size = Vector3.new(<i class="n">8</i>, <i class="n">1</i>, <i class="n">8</i>), alpha = <i class="n">0.5</i> }, <i class="n">2</i>, <i class="s">"bounce"</i>)
+part:move(pos, <i class="n">3</i>, <i class="s">"sineInOut"</i>)</code></pre></div>
+<p>Свет: type ("point", "spot", "surface"), range, angle, color, power, shadow, face.</p>
+<p>Частицы: image, area, rate, life, speed, spread, size и size2 (в начале и в конце), color и color2, alpha и alpha2, gravity, drag, spin, glow, face, on.</p>
+<p>Луч: to, width, width2, color, alpha, image, tile, speed, sag (провис провода), glow. След: width, life, color, alpha, image, glow, on.</p>
+<p>Все они, как и детали, ездят с поездом (train, car) и ходят с игроком (player, bone).</p>
+<p>Движения для move и animate: linear, sine, quad, cubic, quart, quint, expo, circ, back, bounce, elastic, с окончанием In, Out или InOut.</p>
+<p>Человек (сервер):</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="k">local</i> n = npc({ position = pos, name = <i class="s">"Guard"</i>, look = <i class="n">1</i>, prompt = <i class="s">"Talk"</i> })
+n.used:connect(<i class="k">function</i>(player) n:face(player) n:pose(<i class="s">"wave"</i>) n:say(<i class="s">"Hello"</i>) <i class="k">end</i>)
+n:patrol({ a, b, c }, <i class="n">2</i>)          <i class="c">-- or n:walk({ a, b }), n:go(pos), n:follow(player), n:stop()</i></code></pre></div>
+<p>look: номер игрока Roblox, чей вид взять, 0: простой. shirt, pants, skin, scale. pose: "wave", "sit", "dance", "point", "cheer", "laugh" или номер анимации. n:go обходит стены. Без ходьбы и речи хватит world.npc({ ... }), он есть и на клиенте.</p>
+<p>world.path(откуда, куда) даёт список точек пути, world.ground(место): пол под ним, world.sees(a, b): нет ли преграды, world.clear() убирает все предметы скрипта.</p></div><div lang="en"><h2><a href="#light-particles-people">Light, particles, beams, people</a></h2><div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>world.light({ type = <i class="s">"spot"</i>, position = pos, range = <i class="n">40</i>, angle = <i class="n">70</i>, face = <i class="s">"Bottom"</i> })
+<i class="k">local</i> smoke = world.particles({ position = pos, rate = <i class="n">30</i>, size = <i class="n">2</i>, size2 = <i class="n">6</i>, color = Color3.new(<i class="n">0.6</i>, <i class="n">0.6</i>, <i class="n">0.6</i>) })
+smoke:burst(<i class="n">50</i>)
+world.beam({ position = a, to = b, width = <i class="n">0.2</i>, sag = <i class="n">3</i> })
+world.trail({ train = <i class="n">5</i>, car = <i class="n">1</i>, width = <i class="n">2</i> })
+world.outline({ player = player.id, color = colors.red, through = <i class="k">true</i> })
+part:animate({ size = Vector3.new(<i class="n">8</i>, <i class="n">1</i>, <i class="n">8</i>), alpha = <i class="n">0.5</i> }, <i class="n">2</i>, <i class="s">"bounce"</i>)
+part:move(pos, <i class="n">3</i>, <i class="s">"sineInOut"</i>)</code></pre></div>
+<p>Light: type ("point", "spot", "surface"), range, angle, color, power, shadow, face.</p>
+<p>Particles: image, area, rate, life, speed, spread, size and size2 (at the start and at the end), color and color2, alpha and alpha2, gravity, drag, spin, glow, face, on.</p>
+<p>Beam: to, width, width2, color, alpha, image, tile, speed, sag (how a wire hangs), glow. Trail: width, life, color, alpha, image, glow, on.</p>
+<p>All of them ride with a train (train, car) and walk with a player (player, bone), as parts do.</p>
+<p>Easings for move and animate: linear, sine, quad, cubic, quart, quint, expo, circ, back, bounce, elastic, with In, Out or InOut at the end.</p>
+<p>A person (server):</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="k">local</i> n = npc({ position = pos, name = <i class="s">"Guard"</i>, look = <i class="n">1</i>, prompt = <i class="s">"Talk"</i> })
+n.used:connect(<i class="k">function</i>(player) n:face(player) n:pose(<i class="s">"wave"</i>) n:say(<i class="s">"Hello"</i>) <i class="k">end</i>)
+n:patrol({ a, b, c }, <i class="n">2</i>)          <i class="c">-- or n:walk({ a, b }), n:go(pos), n:follow(player), n:stop()</i></code></pre></div>
+<p>look: the number of the Roblox player whose looks to take, 0: a plain one. shirt, pants, skin, scale. pose: "wave", "sit", "dance", "point", "cheer", "laugh" or the number of an animation. n:go walks round the walls. Without walking and talking world.npc({ ... }) is enough, a client has it too.</p>
+<p>world.path(from, to) gives a list of points of the way, world.ground(place): the floor under it, world.sees(a, b): nothing stands between, world.clear() removes all the things of the script.</p></div></section>
+<section id="ready-windows" class="card"><div lang="ru"><h2><a href="#ready-windows">Готовые окна, меню и голосования</a></h2><p>Клиентский скрипт для этого не нужен. ui.confirm, ui.menu, ui.ask, ui.form и vote ждут ответа и возвращают nil, если игрок закрыл окно или время вышло.</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="c">-- server</i>
+ui.notify(player, <i class="s">"Hello"</i>, { title = <i class="s">"News"</i>, seconds = <i class="n">5</i> })     <i class="c">-- nil instead of player: to all</i>
+ui.banner(<i class="k">nil</i>, <i class="s">"Start!"</i>, { seconds = <i class="n">3</i> })
+ui.hud(player, <i class="s">"score"</i>, <i class="s">"Score: 5"</i>, { corner = <i class="s">"topRight"</i> })    <i class="c">-- nil text removes it</i>
+ui.progress(player, <i class="s">"work"</i>, <i class="n">0.4</i>, <i class="s">"Repair"</i>)
+ui.board(<i class="k">nil</i>, <i class="s">"top"</i>, { title = <i class="s">"Top"</i>, columns = { <i class="s">"Name"</i>, <i class="s">"km"</i> }, rows = { { <i class="s">"Ann"</i>, <i class="n">12</i> } } })
+<i class="k">if</i> ui.confirm(player, <i class="s">"Begin?"</i>) <i class="k">then</i>
+    <i class="k">local</i> what = ui.menu(player, <i class="s">"What?"</i>, { <i class="s">"Tea"</i>, <i class="s">"Coffee"</i> })
+    <i class="k">local</i> name = ui.ask(player, <i class="s">"Name?"</i>)
+    <i class="k">local</i> form = ui.form(player, <i class="s">"Order"</i>, {
+        { key = <i class="s">"n"</i>, text = <i class="s">"Count"</i>, kind = <i class="s">"number"</i>, min = <i class="n">1</i>, max = <i class="n">10</i> },
+        { key = <i class="s">"hot"</i>, text = <i class="s">"Hot"</i>, kind = <i class="s">"check"</i>, value = <i class="k">true</i> },
+    })
+<i class="k">end</i>
+<i class="k">local</i> winner, counts = vote({ question = <i class="s">"Next?"</i>, options = { <i class="s">"A"</i>, <i class="s">"B"</i> }, seconds = <i class="n">20</i> })</code></pre></div>
+<p>corner: topLeft, top, topRight, left, right, bottomLeft, bottom, bottomRight. ui.clear(player) убирает всё.</p>
+<p>На клиенте те же функции без игрока, и ещё детали окон:</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="c">-- client</i>
+<i class="k">local</i> w = gui.window({ title = <i class="s">"Panel"</i>, size = UDim2.fromOffset(<i class="n">400</i>, <i class="n">300</i>) })
+ui.tabs(w, {
+    { <i class="s">"List"</i>, <i class="k">function</i>(p) ui.table(p, { <i class="s">"Name"</i>, <i class="s">"km"</i> }, { { <i class="s">"Ann"</i>, <i class="n">5</i> }, { <i class="s">"Bob"</i>, <i class="n">9</i> } }) <i class="k">end</i> },
+    { <i class="s">"Settings"</i>, <i class="k">function</i>(p)
+        ui.slider(p, { text = <i class="s">"Volume"</i>, min = <i class="n">0</i>, max = <i class="n">10</i>, step = <i class="n">1</i>, changed = print })
+        ui.check(p, <i class="s">"Signals"</i>, <i class="k">true</i>, print)
+        ui.select(p, { <i class="s">"One"</i>, <i class="s">"Two"</i> }, <i class="s">"One"</i>, print)
+        ui.number(p, <i class="s">"Cars"</i>, <i class="n">5</i>, { min = <i class="n">1</i>, max = <i class="n">8</i> })
+        ui.chart(p, { <i class="n">3</i>, <i class="n">5</i>, <i class="n">2</i>, <i class="n">8</i> }, { line = <i class="k">true</i> })
+    <i class="k">end</i> },
+})</code></pre></div>
+<p>Ещё ui.button, ui.label, ui.input, ui.bar, ui.line (строка).</p></div><div lang="en"><h2><a href="#ready-windows">Ready windows, menus and votes</a></h2><p>No client script is needed for them. ui.confirm, ui.menu, ui.ask, ui.form and vote wait for the answer and return nil when the player closed the window or the time is over.</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="c">-- server</i>
+ui.notify(player, <i class="s">"Hello"</i>, { title = <i class="s">"News"</i>, seconds = <i class="n">5</i> })     <i class="c">-- nil instead of player: to all</i>
+ui.banner(<i class="k">nil</i>, <i class="s">"Start!"</i>, { seconds = <i class="n">3</i> })
+ui.hud(player, <i class="s">"score"</i>, <i class="s">"Score: 5"</i>, { corner = <i class="s">"topRight"</i> })    <i class="c">-- nil text removes it</i>
+ui.progress(player, <i class="s">"work"</i>, <i class="n">0.4</i>, <i class="s">"Repair"</i>)
+ui.board(<i class="k">nil</i>, <i class="s">"top"</i>, { title = <i class="s">"Top"</i>, columns = { <i class="s">"Name"</i>, <i class="s">"km"</i> }, rows = { { <i class="s">"Ann"</i>, <i class="n">12</i> } } })
+<i class="k">if</i> ui.confirm(player, <i class="s">"Begin?"</i>) <i class="k">then</i>
+    <i class="k">local</i> what = ui.menu(player, <i class="s">"What?"</i>, { <i class="s">"Tea"</i>, <i class="s">"Coffee"</i> })
+    <i class="k">local</i> name = ui.ask(player, <i class="s">"Name?"</i>)
+    <i class="k">local</i> form = ui.form(player, <i class="s">"Order"</i>, {
+        { key = <i class="s">"n"</i>, text = <i class="s">"Count"</i>, kind = <i class="s">"number"</i>, min = <i class="n">1</i>, max = <i class="n">10</i> },
+        { key = <i class="s">"hot"</i>, text = <i class="s">"Hot"</i>, kind = <i class="s">"check"</i>, value = <i class="k">true</i> },
+    })
+<i class="k">end</i>
+<i class="k">local</i> winner, counts = vote({ question = <i class="s">"Next?"</i>, options = { <i class="s">"A"</i>, <i class="s">"B"</i> }, seconds = <i class="n">20</i> })</code></pre></div>
+<p>corner: topLeft, top, topRight, left, right, bottomLeft, bottom, bottomRight. ui.clear(player) removes all of it.</p>
+<p>A client has the same functions without the player, and pieces of windows too:</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="c">-- client</i>
+<i class="k">local</i> w = gui.window({ title = <i class="s">"Panel"</i>, size = UDim2.fromOffset(<i class="n">400</i>, <i class="n">300</i>) })
+ui.tabs(w, {
+    { <i class="s">"List"</i>, <i class="k">function</i>(p) ui.table(p, { <i class="s">"Name"</i>, <i class="s">"km"</i> }, { { <i class="s">"Ann"</i>, <i class="n">5</i> }, { <i class="s">"Bob"</i>, <i class="n">9</i> } }) <i class="k">end</i> },
+    { <i class="s">"Settings"</i>, <i class="k">function</i>(p)
+        ui.slider(p, { text = <i class="s">"Volume"</i>, min = <i class="n">0</i>, max = <i class="n">10</i>, step = <i class="n">1</i>, changed = print })
+        ui.check(p, <i class="s">"Signals"</i>, <i class="k">true</i>, print)
+        ui.select(p, { <i class="s">"One"</i>, <i class="s">"Two"</i> }, <i class="s">"One"</i>, print)
+        ui.number(p, <i class="s">"Cars"</i>, <i class="n">5</i>, { min = <i class="n">1</i>, max = <i class="n">8</i> })
+        ui.chart(p, { <i class="n">3</i>, <i class="n">5</i>, <i class="n">2</i>, <i class="n">8</i> }, { line = <i class="k">true</i> })
+    <i class="k">end</i> },
+})</code></pre></div>
+<p>Also ui.button, ui.label, ui.input, ui.bar, ui.line (a row).</p></div></section>
+<section id="camera-and-effects" class="card"><div lang="ru"><h2><a href="#camera-and-effects">Камера и эффекты экрана</a></h2><p>На клиенте. После остановки скрипта камера и экран становятся обычными.</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>camera.follow(train, Vector3.new(<i class="n">0</i>, <i class="n">10</i>, <i class="n">25</i>))
+camera.orbit(pos, <i class="n">20</i>, <i class="n">30</i>, <i class="n">6</i>)                    <i class="c">-- radius, degrees a second, height</i>
+camera.path({ a, b, c }, <i class="n">8</i>, pos)                <i class="c">-- through the places, looks at pos</i>
+camera.move(CFrame.new(<i class="n">0</i>, <i class="n">50</i>, <i class="n">0</i>), <i class="n">2</i>, <i class="s">"sine"</i>)    camera.set(cf)    camera.look(from, at)
+camera.shake(<i class="n">1</i>, <i class="n">0.5</i>)    camera.fov(<i class="n">40</i>, <i class="n">1</i>)    camera.fov(<i class="k">nil</i>)    camera.reset()
+
+effects.fade(Color3.new(<i class="n">0</i>, <i class="n">0</i>, <i class="n">0</i>), <i class="n">1</i>)    effects.fade(<i class="k">nil</i>, <i class="n">1</i>)
+effects.blur(<i class="n">20</i>, <i class="n">0.5</i>)    effects.flash(colors.red)    effects.bars(<i class="k">true</i>, <i class="n">1</i>)
+effects.color({ saturation = -<i class="n">1</i>, contrast = <i class="n">0.2</i> }, <i class="n">2</i>)
+effects.bloom(<i class="n">1</i>)    effects.sunRays(<i class="n">0.2</i>)    effects.focus(<i class="n">30</i>)    effects.clear()</code></pre></div>
+<p>shake, fade, blur и остальное с сервера, для одного игрока или для всех (nil). Команды камеры, кроме shake и fov, идут через fx.camera:</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>fx.shake(player, <i class="n">1</i>, <i class="n">0.5</i>)
+fx.fade(<i class="k">nil</i>, Color3.new(<i class="n">0</i>, <i class="n">0</i>, <i class="n">0</i>), <i class="n">1</i>)
+fx.camera(player, <i class="s">"orbit"</i>, player, <i class="n">20</i>, <i class="n">30</i>, <i class="n">6</i>)</code></pre></div></div><div lang="en"><h2><a href="#camera-and-effects">The camera and effects of the screen</a></h2><p>On a client. When the script stops, the camera and the screen are as usual again.</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>camera.follow(train, Vector3.new(<i class="n">0</i>, <i class="n">10</i>, <i class="n">25</i>))
+camera.orbit(pos, <i class="n">20</i>, <i class="n">30</i>, <i class="n">6</i>)                    <i class="c">-- radius, degrees a second, height</i>
+camera.path({ a, b, c }, <i class="n">8</i>, pos)                <i class="c">-- through the places, looks at pos</i>
+camera.move(CFrame.new(<i class="n">0</i>, <i class="n">50</i>, <i class="n">0</i>), <i class="n">2</i>, <i class="s">"sine"</i>)    camera.set(cf)    camera.look(from, at)
+camera.shake(<i class="n">1</i>, <i class="n">0.5</i>)    camera.fov(<i class="n">40</i>, <i class="n">1</i>)    camera.fov(<i class="k">nil</i>)    camera.reset()
+
+effects.fade(Color3.new(<i class="n">0</i>, <i class="n">0</i>, <i class="n">0</i>), <i class="n">1</i>)    effects.fade(<i class="k">nil</i>, <i class="n">1</i>)
+effects.blur(<i class="n">20</i>, <i class="n">0.5</i>)    effects.flash(colors.red)    effects.bars(<i class="k">true</i>, <i class="n">1</i>)
+effects.color({ saturation = -<i class="n">1</i>, contrast = <i class="n">0.2</i> }, <i class="n">2</i>)
+effects.bloom(<i class="n">1</i>)    effects.sunRays(<i class="n">0.2</i>)    effects.focus(<i class="n">30</i>)    effects.clear()</code></pre></div>
+<p>shake, fade, blur and the rest from the server, for one player or for all (nil). What the camera does, but for shake and fov, goes through fx.camera:</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>fx.shake(player, <i class="n">1</i>, <i class="n">0.5</i>)
+fx.fade(<i class="k">nil</i>, Color3.new(<i class="n">0</i>, <i class="n">0</i>, <i class="n">0</i>), <i class="n">1</i>)
+fx.camera(player, <i class="s">"orbit"</i>, player, <i class="n">20</i>, <i class="n">30</i>, <i class="n">6</i>)</code></pre></div></div></section>
+<section id="points-teams-rounds" class="card"><div lang="ru"><h2><a href="#points-teams-rounds">Очки, статистика, команды, раунды</a></h2><p>На сервере. Очки, статистика, предметы и роли хранятся между заходами. Очки нельзя купить за Robux.</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>economy.add(player, <i class="n">50</i>)    economy.take(player, <i class="n">20</i>)    economy.pay(a, b, <i class="n">10</i>)
+print(economy.get(player), economy.top(<i class="n">10</i>)[<i class="n">1</i>].name)
+
+stats.add(player, <i class="s">"km"</i>, <i class="n">5</i>)    stats.best(player, <i class="s">"speed"</i>, <i class="n">78</i>)    stats.top(<i class="s">"km"</i>, <i class="n">10</i>)
+
+inventory.define(<i class="s">"tea"</i>, { name = <i class="s">"Tea"</i>, max = <i class="n">5</i>, use = <i class="k">function</i>(player) player.health = <i class="n">100</i> <i class="k">end</i> })
+inventory.add(player, <i class="s">"tea"</i>, <i class="n">2</i>)    inventory.open(player)
+
+teams.create({ id = <i class="s">"red"</i>, name = <i class="s">"Red"</i>, color = colors.red, max = <i class="n">10</i> })
+teams.join(player, <i class="s">"red"</i>)    teams.balance()    teams.tell(<i class="s">"red"</i>, <i class="s">"Go!"</i>)
+
+roles.give(player, <i class="s">"inspector"</i>)    roles.has(player, <i class="s">"inspector"</i>)
+
+rounds({ players = <i class="n">2</i>, wait = <i class="n">10</i>, length = <i class="n">120</i>,
+    start = <i class="k">function</i>(r) ui.banner(<i class="k">nil</i>, <i class="s">"Round "</i> .. r.number) <i class="k">end</i>,
+    tick = <i class="k">function</i>(left, r) ui.hud(<i class="k">nil</i>, <i class="s">"t"</i>, string.time(left)) <i class="k">end</i>,
+    stop = <i class="k">function</i>(r, why) print(why) <i class="k">end</i> })
+
+bus.on(<i class="s">"sold"</i>, <i class="k">function</i>(project, what) <i class="k">end</i>)     <i class="c">-- other projects of the server</i>
+bus.emit(<i class="s">"sold"</i>, <i class="s">"tea"</i>)</code></pre></div>
+<p>Статистика записывается раз в минуту и при выходе игрока. Ещё: players.near(место, радиус), players.nearest, players.random, players.count, players.byRank, trains.near, trains.count.</p></div><div lang="en"><h2><a href="#points-teams-rounds">Points, statistics, teams, rounds</a></h2><p>On the server. Points, statistics, items and roles are kept between visits. Points cannot be bought for Robux.</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>economy.add(player, <i class="n">50</i>)    economy.take(player, <i class="n">20</i>)    economy.pay(a, b, <i class="n">10</i>)
+print(economy.get(player), economy.top(<i class="n">10</i>)[<i class="n">1</i>].name)
+
+stats.add(player, <i class="s">"km"</i>, <i class="n">5</i>)    stats.best(player, <i class="s">"speed"</i>, <i class="n">78</i>)    stats.top(<i class="s">"km"</i>, <i class="n">10</i>)
+
+inventory.define(<i class="s">"tea"</i>, { name = <i class="s">"Tea"</i>, max = <i class="n">5</i>, use = <i class="k">function</i>(player) player.health = <i class="n">100</i> <i class="k">end</i> })
+inventory.add(player, <i class="s">"tea"</i>, <i class="n">2</i>)    inventory.open(player)
+
+teams.create({ id = <i class="s">"red"</i>, name = <i class="s">"Red"</i>, color = colors.red, max = <i class="n">10</i> })
+teams.join(player, <i class="s">"red"</i>)    teams.balance()    teams.tell(<i class="s">"red"</i>, <i class="s">"Go!"</i>)
+
+roles.give(player, <i class="s">"inspector"</i>)    roles.has(player, <i class="s">"inspector"</i>)
+
+rounds({ players = <i class="n">2</i>, wait = <i class="n">10</i>, length = <i class="n">120</i>,
+    start = <i class="k">function</i>(r) ui.banner(<i class="k">nil</i>, <i class="s">"Round "</i> .. r.number) <i class="k">end</i>,
+    tick = <i class="k">function</i>(left, r) ui.hud(<i class="k">nil</i>, <i class="s">"t"</i>, string.time(left)) <i class="k">end</i>,
+    stop = <i class="k">function</i>(r, why) print(why) <i class="k">end</i> })
+
+bus.on(<i class="s">"sold"</i>, <i class="k">function</i>(project, what) <i class="k">end</i>)     <i class="c">-- other projects of the server</i>
+bus.emit(<i class="s">"sold"</i>, <i class="s">"tea"</i>)</code></pre></div>
+<p>Statistics are written once a minute and when a player leaves. Also: players.near(place, radius), players.nearest, players.random, players.count, players.byRank, trains.near, trains.count.</p></div></section>
+<section id="lua-library" class="card"><div lang="ru"><h2><a href="#lua-library">Библиотека Lua</a></h2><p>Работает на сервере и на клиенте, подключать ничего не нужно.</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>(<i class="s">"привет"</i>):capitalize()    (<i class="s">"a b"</i>):words()    (<i class="s">"x"</i>):padStart(<i class="n">3</i>, <i class="s">"0"</i>)    (<i class="s">"hi {name}"</i>):fill({ name = <i class="s">"Ann"</i> })
+string.comma(<i class="n">12345</i>)    string.time(<i class="n">3700</i>)    string.plural(<i class="n">5</i>, <i class="s">"поезд"</i>, <i class="s">"поезда"</i>, <i class="s">"поездов"</i>)    (<i class="s">"a.b"</i>):replace(<i class="s">"."</i>, <i class="s">"-"</i>)
+
+table.map(t, f)    table.filter(t, f)    table.reduce(t, f)    table.sortBy(t, <i class="s">"km"</i>, <i class="k">true</i>)    table.groupBy(t, <i class="s">"line"</i>)
+table.copy(t)    table.merge(a, b)    table.keys(t)    table.random(t)    table.shuffle(t)    table.chunk(t, <i class="n">5</i>)
+
+math.lerp(a, b, t)    math.remap(v, <i class="n">0</i>, <i class="n">10</i>, <i class="n">0</i>, <i class="n">100</i>)    math.approach(v, to, <i class="n">1</i>)    math.snap(v, <i class="n">5</i>)    math.fix(v, <i class="n">2</i>)
+
+<i class="k">local</i> Car = class(<i class="s">"Car"</i>)
+<i class="k">function</i> Car:init(n) self.n = n <i class="k">end</i>
+<i class="k">local</i> Bus = class(<i class="s">"Bus"</i>, Car)
+print(Bus(<i class="n">5</i>).n)
+
+<i class="k">local</i> m = fsm({ first = <i class="s">"red"</i>, states = { red = { after = { <i class="n">5</i>, <i class="s">"green"</i> } }, green = { enter = <i class="k">function</i>() print(<i class="s">"go"</i>) <i class="k">end</i> } } })
+<i class="k">if</i> cooldown(<i class="s">"shoot"</i>, <i class="n">2</i>, player) <i class="k">then</i> <i class="k">end</i>
+schedule.every(<i class="s">"5m"</i>, f)    schedule.daily(<i class="s">"19:00"</i>, f)    schedule.cron(<i class="s">"*/10 * * * *"</i>, f)    schedule.gameTime(<i class="s">"08:00"</i>, f)
+date.format(<i class="s">"DD.MM.YYYY hh:mm"</i>)    date.ago(t)
+i18n.add(<i class="s">"ru"</i>, { hi = <i class="s">"Привет, {name}"</i> })    i18n.t(<i class="s">"hi"</i>, { name = <i class="s">"Ann"</i> }, player)
+rand.weighted({ gold = <i class="n">1</i>, wood = <i class="n">9</i> })    rand.dice(<i class="s">"2d6"</i>)    noise.fractal(x, y)
+vec.spline(points, <i class="n">0.5</i>)    vec.circle(pos, <i class="n">10</i>, <i class="n">8</i>)    vec.along(points, <i class="n">25</i>)
+codec.toBase64(s)    codec.fromCsv(s)    codec.markdown(s)    codec.toQuery({ a = <i class="n">1</i> })
+schema.check(v, { name = <i class="s">"string"</i>, age = <i class="s">"integer?"</i> })
+tween(<i class="n">0</i>, <i class="n">100</i>, <i class="n">2</i>, <i class="s">"sine"</i>, <i class="k">function</i>(v) <i class="k">end</i>)
+fn.retry(<i class="n">3</i>, <i class="n">1</i>, f)    fn.debounce(f, <i class="n">0.5</i>)    fn.all({ f, g })    fn.timeout(<i class="n">5</i>, f)</code></pre></div>
+<p>Функции u... и capitalize, title понимают русские буквы. Имена из Garry's Mod тоже есть: string.Explode, string.Comma, table.HasValue, table.Copy, math.Clamp, math.Approach и другие.</p>
+<p>Все имена:</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>string: trim trimStart trimEnd startsWith endsWith contains count replace padStart padEnd lines words truncate wrap
+    chars ulen usub uupper ulower capitalize title snake kebab camel slug translit fill isBlank isNumber escapeHtml
+    escapePattern comma short time plural distance
+table: map filter reduce each keys values count isEmpty any all first has keyOf sum max min reverse slice append merge
+    copy equal defaults unique groupBy sortBy flat chunk zip range invert pick omit shuffle random removeValue pairs
+math: lerp unlerp remap approach snap wrap between fix smooth near dist angle angleDiff average median deviation gcd
+    lcm isPrime factorial rand tau e
+rand: chance int float pick weighted sample dice normal color id uuid point
+vec: flat dist dist2 dir angle rotate circle grid bezier spline length along nearest inBox inPolygon look compass
+colors: red green blue ... hex toHex hsv mix light dark bright on gradient rainbow
+codec: Base64 Hex Url Query Csv Ini (to... <i class="k">and</i> from...), crc32 hash markdown
+fn: once debounce throttle memo retry compose bind time all race timeout
+also: Queue Stack Set Heap Cache Grid enum store log test ease</code></pre></div></div><div lang="en"><h2><a href="#lua-library">The Lua library</a></h2><p>It works on the server and on a client, nothing has to be loaded.</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>(<i class="s">"привет"</i>):capitalize()    (<i class="s">"a b"</i>):words()    (<i class="s">"x"</i>):padStart(<i class="n">3</i>, <i class="s">"0"</i>)    (<i class="s">"hi {name}"</i>):fill({ name = <i class="s">"Ann"</i> })
+string.comma(<i class="n">12345</i>)    string.time(<i class="n">3700</i>)    string.plural(<i class="n">5</i>, <i class="s">"поезд"</i>, <i class="s">"поезда"</i>, <i class="s">"поездов"</i>)    (<i class="s">"a.b"</i>):replace(<i class="s">"."</i>, <i class="s">"-"</i>)
+
+table.map(t, f)    table.filter(t, f)    table.reduce(t, f)    table.sortBy(t, <i class="s">"km"</i>, <i class="k">true</i>)    table.groupBy(t, <i class="s">"line"</i>)
+table.copy(t)    table.merge(a, b)    table.keys(t)    table.random(t)    table.shuffle(t)    table.chunk(t, <i class="n">5</i>)
+
+math.lerp(a, b, t)    math.remap(v, <i class="n">0</i>, <i class="n">10</i>, <i class="n">0</i>, <i class="n">100</i>)    math.approach(v, to, <i class="n">1</i>)    math.snap(v, <i class="n">5</i>)    math.fix(v, <i class="n">2</i>)
+
+<i class="k">local</i> Car = class(<i class="s">"Car"</i>)
+<i class="k">function</i> Car:init(n) self.n = n <i class="k">end</i>
+<i class="k">local</i> Bus = class(<i class="s">"Bus"</i>, Car)
+print(Bus(<i class="n">5</i>).n)
+
+<i class="k">local</i> m = fsm({ first = <i class="s">"red"</i>, states = { red = { after = { <i class="n">5</i>, <i class="s">"green"</i> } }, green = { enter = <i class="k">function</i>() print(<i class="s">"go"</i>) <i class="k">end</i> } } })
+<i class="k">if</i> cooldown(<i class="s">"shoot"</i>, <i class="n">2</i>, player) <i class="k">then</i> <i class="k">end</i>
+schedule.every(<i class="s">"5m"</i>, f)    schedule.daily(<i class="s">"19:00"</i>, f)    schedule.cron(<i class="s">"*/10 * * * *"</i>, f)    schedule.gameTime(<i class="s">"08:00"</i>, f)
+date.format(<i class="s">"DD.MM.YYYY hh:mm"</i>)    date.ago(t)
+i18n.add(<i class="s">"ru"</i>, { hi = <i class="s">"Привет, {name}"</i> })    i18n.t(<i class="s">"hi"</i>, { name = <i class="s">"Ann"</i> }, player)
+rand.weighted({ gold = <i class="n">1</i>, wood = <i class="n">9</i> })    rand.dice(<i class="s">"2d6"</i>)    noise.fractal(x, y)
+vec.spline(points, <i class="n">0.5</i>)    vec.circle(pos, <i class="n">10</i>, <i class="n">8</i>)    vec.along(points, <i class="n">25</i>)
+codec.toBase64(s)    codec.fromCsv(s)    codec.markdown(s)    codec.toQuery({ a = <i class="n">1</i> })
+schema.check(v, { name = <i class="s">"string"</i>, age = <i class="s">"integer?"</i> })
+tween(<i class="n">0</i>, <i class="n">100</i>, <i class="n">2</i>, <i class="s">"sine"</i>, <i class="k">function</i>(v) <i class="k">end</i>)
+fn.retry(<i class="n">3</i>, <i class="n">1</i>, f)    fn.debounce(f, <i class="n">0.5</i>)    fn.all({ f, g })    fn.timeout(<i class="n">5</i>, f)</code></pre></div>
+<p>The functions u... and capitalize, title understand Russian letters. The names of Garry's Mod are here too: string.Explode, string.Comma, table.HasValue, table.Copy, math.Clamp, math.Approach and others.</p>
+<p>All the names:</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>string: trim trimStart trimEnd startsWith endsWith contains count replace padStart padEnd lines words truncate wrap
+    chars ulen usub uupper ulower capitalize title snake kebab camel slug translit fill isBlank isNumber escapeHtml
+    escapePattern comma short time plural distance
+table: map filter reduce each keys values count isEmpty any all first has keyOf sum max min reverse slice append merge
+    copy equal defaults unique groupBy sortBy flat chunk zip range invert pick omit shuffle random removeValue pairs
+math: lerp unlerp remap approach snap wrap between fix smooth near dist angle angleDiff average median deviation gcd
+    lcm isPrime factorial rand tau e
+rand: chance int float pick weighted sample dice normal color id uuid point
+vec: flat dist dist2 dir angle rotate circle grid bezier spline length along nearest inBox inPolygon look compass
+colors: red green blue ... hex toHex hsv mix light dark bright on gradient rainbow
+codec: Base64 Hex Url Query Csv Ini (to... <i class="k">and</i> from...), crc32 hash markdown
+fn: once debounce throttle memo retry compose bind time all race timeout
+also: Queue Stack Set Heap Cache Grid enum store log test ease</code></pre></div></div></section>
 <section id="limits" class="card"><div lang="ru"><h2><a href="#limits">Пределы</a></h2><p>До 30 проектов по 40 файлов, 8 работают сразу. Скрипты вместе получают 4 мс каждого кадра сервера и 3 мс у игрока: долгий цикл не вешает игру, а идёт медленнее. Память проекта 150 МБ на сервере, 80 МБ на клиенте, при превышении он останавливается. До 1500 потоков, строка до миллиона знаков.</p>
 <p>Писать и запускать скрипты может владелец и те, кому он дал право «скрипты». Давайте его только тем, кому доверяете: скрипт управляет всем сервером. Игроки видят, что на сервере есть скрипты, чьи они, с какими сайтами говорят, и могут скрыть их окна у себя.</p>
 <p>Нельзя просить пароли и личные данные, изображать окна Roblox, продавать что-либо за деньги, показывать запрещённое правилами Roblox: отвечает тот, кто запустил скрипт.</p></div><div lang="en"><h2><a href="#limits">Limits</a></h2><p>Up to 30 projects of 40 files, 8 run at once. All scripts together get 4 ms of every frame of the server and 3 ms on a client: a long loop does not hang the game, it goes slower. The memory of a project is 150 MB on the server, 80 MB on a client, above that it is stopped. Up to 1500 threads, a string up to a million characters.</p>
@@ -2376,7 +2700,7 @@ const docs = await r.json();
 for (const s of docs.sections) console.log(s.id, s.title.ru, s.ru.length);</code></pre></div>
 <p><span lang="ru">Поле version меняется вместе с содержанием. Поле format сменится, только если изменится устройство JSON.</span><span lang="en">The field version changes with the contents. The field format changes only if the structure of the JSON does.</span></p>
 </section>
-<footer class="dim" style="padding: 8px 24px"><p><span lang="ru">Обновлено</span><span lang="en">Updated</span> 2026-12-31, 6bb6c116c2cc</p></footer>
+<footer class="dim" style="padding: 8px 24px"><p><span lang="ru">Обновлено</span><span lang="en">Updated</span> 2026-12-31, 8105d9810bad</p></footer>
 </main>
 </div>
 <div id="snack" role="status"></div>

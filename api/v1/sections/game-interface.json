@@ -1,9 +1,9 @@
 {
  "format": 1,
- "version": "6bb6c116c2cc",
+ "version": "8105d9810bad",
  "updated": "2026-12-31",
  "id": "game-interface",
- "number": 13,
+ "number": 14,
  "title": {
   "ru": "Интерфейс игры",
   "en": "The interface of the game"
