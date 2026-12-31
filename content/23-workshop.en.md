@@ -18,8 +18,19 @@ Pictures are given by a number: Roblox does not let a game upload files. Upload 
 
 Who may install it: everybody, only chosen players (up to 50), by a password or by a one-time code. A code works once and is shown only when it is made. This can be changed without a new review.
 
+Versions. You give the number yourself: 1.0, 1.1, 2.0. A new script or a new map inside the work needs a number higher than the one before, and you can write what is new in it. The name, the description and the pictures change without a new number. Servers do not update by themselves: the owner sees the mark "There is 1.1" and updates when they want. An older version can be chosen too, the latest 15 are kept.
+
+The author can ban or delete an older version on the page of the work:
+
+- a ban: it cannot be installed any more, but it works on where it is installed
+- deleting: within about a minute it stops on every server, and the owner has to update to the newest one or remove it
+
+The newest version can be neither banned nor deleted: release a new one or delete the work.
+
 Limits: 20 works for an author, at most 5 waiting for the review at once, up to 30 unused codes.
 
 To be approved sooner: describe what it does and which sites it talks to, do not hide code, do not take the work of others without permission, put everything one may want to change into settings.json. Sign-ins, passwords and selling for money will not pass.
 
 Servers. The owner may name co-owners (up to 5) in the window of the server, the tab Roles. A co-owner governs scripts, maps, roles and players as the owner does. They cannot delete or hand over the server or name other co-owners. Give it only to those you trust completely: a script governs the whole server. Sub-servers (#2, #3 and on, up to 9) live under one name, each with the common settings or its own and with its own password.
+
+A server can have an icon and up to 5 covers: the number of a Roblox picture or a link to it, in the window of the server. The first cover is seen in the list of servers. Only the owner can delete a server, by typing its name.
