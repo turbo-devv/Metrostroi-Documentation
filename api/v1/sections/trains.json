@@ -1,6 +1,6 @@
 {
  "format": 1,
- "version": "8105d9810bad",
+ "version": "efca39a3207d",
  "updated": "2026-12-31",
  "id": "trains",
  "number": 6,
@@ -33,7 +33,7 @@
    },
    {
     "type": "text",
-    "text": "Действия (сервер): t:start() включает всё на пульте, t:stop(), t:push(км/ч), t:control(орган, значение): controller, reverser, brake, battery, horn, vigilance, resetRelay; t:press(кнопка, с), t:openDoors(\"left\"), t:closeDoors(), t:go() отправить автопилот, t:announce(\"arrival\"), t:say(текст), t:riders(), t:derail(), t:rerail(), t:makeTimetable(до станции), t:nextStation() даёт станцию и метры до неё по рельсам, t:distanceTo(станция или точка) метры по прямой, t:remove(). Многие возвращают true или false и причину."
+    "text": "Действия (сервер): t:start() включает всё на пульте, t:stop(), t:push(км/ч), t:control(орган, значение): controller, reverser, brake, battery, horn, vigilance, resetRelay; t:press(кнопка, с), t:openDoors(\"left\"), t:closeDoors() (двери слушаются только включённого поезда с реверсором не в 0: t:start(), потом t:control(\"reverser\", 1); стороны считаются от занятой кабины), t:go() отправить автопилот, t:announce(\"arrival\"), t:say(текст), t:riders(), t:derail(), t:rerail(), t:makeTimetable(до станции), t:nextStation() даёт станцию и метры до неё по рельсам, t:distanceTo(станция или точка) метры по прямой, t:remove(). Многие возвращают true или false и причину."
    },
    {
     "type": "text",
@@ -64,7 +64,7 @@
    },
    {
     "type": "text",
-    "text": "Actions (server): t:start() switches the desk on, t:stop(), t:push(km/h), t:control(what, value): controller, reverser, brake, battery, horn, vigilance, resetRelay; t:press(button, s), t:openDoors(\"left\"), t:closeDoors(), t:go() sends the autopilot off, t:announce(\"arrival\"), t:say(text), t:riders(), t:derail(), t:rerail(), t:makeTimetable(to station), t:nextStation() gives the station and the metres to it along the rails, t:distanceTo(station or point) the metres in a straight line, t:remove(). Many give true or false and the reason."
+    "text": "Actions (server): t:start() switches the desk on, t:stop(), t:push(km/h), t:control(what, value): controller, reverser, brake, battery, horn, vigilance, resetRelay; t:press(button, s), t:openDoors(\"left\"), t:closeDoors() (the doors obey only a train that is on and has its reverser out of 0: t:start(), then t:control(\"reverser\", 1); the sides are those of the cab in use), t:go() sends the autopilot off, t:announce(\"arrival\"), t:say(text), t:riders(), t:derail(), t:rerail(), t:makeTimetable(to station), t:nextStation() gives the station and the metres to it along the rails, t:distanceTo(station or point) the metres in a straight line, t:remove(). Many give true or false and the reason."
    },
    {
     "type": "text",
