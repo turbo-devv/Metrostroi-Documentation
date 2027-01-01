@@ -1,6 +1,6 @@
 {
  "format": 1,
- "version": "25e7d18e7cd2",
+ "version": "db118d1a4c72",
  "updated": "2026-12-31",
  "id": "trains",
  "number": 6,
@@ -12,7 +12,7 @@
   "ru": [
    {
     "type": "text",
-    "text": "trains.list(), trains.get(номер), trains.types(). Поставить (сервер, до 12 на проект):"
+    "text": "trains.list(), trains.get(номер), trains.types(). Что можно выбрать у поезда этого типа: trains.options(тип), список { key, name, values }, первое значение обычное. Поставить (сервер, до 12 на проект):"
    },
    {
     "type": "code",
@@ -25,7 +25,7 @@
    },
    {
     "type": "text",
-    "text": "Читать: id, type, name, exists, owner, driver, speed (км/ч), position, cframe, cars, cab, derailed, doorsLeft, doorsRight, doorsOpen, passengers, station, platform, direction, signal, signalDistance (м), signalRed, limit, controller, reverser, brake, route, sign, autopilot, traffic, timetable."
+    "text": "Читать: id, type, name, exists, owner, driver, speed (км/ч), position, cframe, cars, cab, derailed, doorsLeft, doorsRight, doorsOpen, passengers, station, platform, direction, stopOffset (м от головы до знака остановки: больше 0, он впереди, меньше 0, поезд его проехал), signal, signalDistance (м), signalRed, limit, controller, reverser, brake, route, sign, autopilot, traffic, timetable."
    },
    {
     "type": "text",
@@ -43,7 +43,7 @@
   "en": [
    {
     "type": "text",
-    "text": "trains.list(), trains.get(id), trains.types(). To place one (server, up to 12 for a project):"
+    "text": "trains.list(), trains.get(id), trains.types(). What can be chosen for a train of a type: trains.options(type), a list of { key, name, values }, the first value is the usual one. To place one (server, up to 12 for a project):"
    },
    {
     "type": "code",
@@ -56,7 +56,7 @@
    },
    {
     "type": "text",
-    "text": "To read: id, type, name, exists, owner, driver, speed (km/h), position, cframe, cars, cab, derailed, doorsLeft, doorsRight, doorsOpen, passengers, station, platform, direction, signal, signalDistance (m), signalRed, limit, controller, reverser, brake, route, sign, autopilot, traffic, timetable."
+    "text": "To read: id, type, name, exists, owner, driver, speed (km/h), position, cframe, cars, cab, derailed, doorsLeft, doorsRight, doorsOpen, passengers, station, platform, direction, stopOffset (m from the head to the stopping mark: above 0 it is ahead, below 0 the train went past it), signal, signalDistance (m), signalRed, limit, controller, reverser, brake, route, sign, autopilot, traffic, timetable."
    },
    {
     "type": "text",

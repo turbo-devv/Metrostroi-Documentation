@@ -17,3 +17,8 @@ Elements: frame, text, button, image, imageButton, input, scroll. Properties: si
 Events: clicked, pressed, released, moved, entered, left, changed, submitted, focused, unfocused, closed. Methods: e:set(table), e:tween({ position = ... }, 0.3, "back"), e:find(name), e:clear(), e:destroy(), e:focus(); a window has open, close, toggle.
 
 A phone: screen.phone, screen.size. Take sizes from screen.size, buttons no lower than 36.
+
+A card is a short message at the side, with or without buttons. The cards of different scripts do not cover each other. time: after how many seconds it goes by itself, without it the card waits for an answer. keep = true on a button: do not close it after the press. closed: a function for when the card is gone.
+
+    gui.card({ title = "Order No. 5", text = "Hold for 40 s", time = 20, color = Color3.fromRGB(255, 183, 77),
+        buttons = { { text = "OK", clicked = function() net.send("ok") end } } })

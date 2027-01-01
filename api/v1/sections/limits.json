@@ -1,6 +1,6 @@
 {
  "format": 1,
- "version": "25e7d18e7cd2",
+ "version": "db118d1a4c72",
  "updated": "2026-12-31",
  "id": "limits",
  "number": 32,
@@ -12,7 +12,7 @@
   "ru": [
    {
     "type": "text",
-    "text": "До 30 проектов по 40 файлов, 8 работают сразу. Скрипты вместе получают 4 мс каждого кадра сервера и 3 мс у игрока: долгий цикл не вешает игру, а идёт медленнее. Память проекта 150 МБ на сервере, 80 МБ на клиенте, при превышении он останавливается. До 1500 потоков, строка до миллиона знаков."
+    "text": "До 50 проектов по 40 файлов, работать могут все 50 сразу. Скрипты вместе получают 4 мс каждого кадра сервера и 3 мс у игрока: долгий цикл не вешает игру, а идёт медленнее. Память проекта 150 МБ на сервере, 80 МБ на клиенте, всех проектов вместе 1200 МБ и 400 МБ, при превышении проект останавливается. До 1500 потоков, строка до миллиона знаков."
    },
    {
     "type": "text",
@@ -26,7 +26,7 @@
   "en": [
    {
     "type": "text",
-    "text": "Up to 30 projects of 40 files, 8 run at once. All scripts together get 4 ms of every frame of the server and 3 ms on a client: a long loop does not hang the game, it goes slower. The memory of a project is 150 MB on the server, 80 MB on a client, above that it is stopped. Up to 1500 threads, a string up to a million characters."
+    "text": "Up to 50 projects of 40 files, all 50 may run at once. All scripts together get 4 ms of every frame of the server and 3 ms on a client: a long loop does not hang the game, it goes slower. The memory of a project is 150 MB on the server, 80 MB on a client, all projects together 1200 MB and 400 MB; what goes above is stopped. Up to 1500 threads, a string up to a million characters."
    },
    {
     "type": "text",

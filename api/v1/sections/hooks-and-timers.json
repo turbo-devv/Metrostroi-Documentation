@@ -1,6 +1,6 @@
 {
  "format": 1,
- "version": "25e7d18e7cd2",
+ "version": "db118d1a4c72",
  "updated": "2026-12-31",
  "id": "hooks-and-timers",
  "number": 5,
@@ -25,6 +25,14 @@
    {
     "type": "text",
     "text": "Запрещающие хуки: верните false, и действие не произойдёт. CanSpawnTrain(игрок, тип, вагонов), CanDrive(игрок, поезд), CanSwitch(игрок, стрелка, на отклонение). Отвечать надо сразу, без ожиданий."
+   },
+   {
+    "type": "text",
+    "text": "CanSetTrain(игрок, тип, ключ, значение, название): настройка состава, когда его ставят и когда владелец меняет её потом. Ключ из trains.options(тип), или \"paint\" (цвет кузова), или \"mode\" (значение 1: готов к езде). На false берётся первое незапрещённое значение."
+   },
+   {
+    "type": "text",
+    "text": "CanJoinMap(игрок, карта): игрок заходит на другую карту сервера. Спрашивают только скрипты открытых сейчас карт, поэтому при первом входе ответить может быть некому: проверьте карту сами после входа и вызовите p:toMenu(). Карты сервера: map.list(), список { id, name }; map.id это карта, на которой работает скрипт."
    },
    {
     "type": "code",
@@ -57,6 +65,14 @@
    {
     "type": "text",
     "text": "Hooks that forbid: return false and it does not happen. CanSpawnTrain(player, type, cars), CanDrive(player, train), CanSwitch(player, switch, diverging). They must answer at once, without waiting."
+   },
+   {
+    "type": "text",
+    "text": "CanSetTrain(player, type, key, value, name): a setting of a train, when it is placed and when the owner changes it later. key is one of trains.options(type), or \"paint\" (the colour of the body), or \"mode\" (value 1: ready to go). On false the first value that is not forbidden goes instead."
+   },
+   {
+    "type": "text",
+    "text": "CanJoinMap(player, map): a player enters another map of the server. Only scripts of maps that are open now are asked, so on the first entry nobody may answer: check the map yourself after the entry and use p:toMenu(). The maps of the server: map.list(), a list of { id, name }; map.id is the one the script runs on."
    },
    {
     "type": "code",

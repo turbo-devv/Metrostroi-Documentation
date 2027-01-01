@@ -17,3 +17,8 @@
 События: clicked, pressed, released, moved, entered, left, changed, submitted, focused, unfocused, closed. Методы: e:set(таблица), e:tween({ position = ... }, 0.3, "back"), e:find(имя), e:clear(), e:destroy(), e:focus(); у окна open, close, toggle.
 
 Телефон: screen.phone, screen.size. Размеры берите от screen.size, кнопки не ниже 36.
+
+Карточка: короткое сообщение сбоку, с кнопками или без. Карточки разных скриптов не ложатся друг на друга. time: через сколько секунд уйдёт сама, без него ждёт ответа. keep = true у кнопки: не закрывать после нажатия. closed: функция, когда карточка ушла.
+
+    gui.card({ title = "Order No. 5", text = "Hold for 40 s", time = 20, color = Color3.fromRGB(255, 183, 77),
+        buttons = { { text = "OK", clicked = function() net.send("ok") end } } })

@@ -1,6 +1,6 @@
 {
  "format": 1,
- "version": "25e7d18e7cd2",
+ "version": "db118d1a4c72",
  "updated": "2026-12-31",
  "id": "game-interface",
  "number": 14,
@@ -52,6 +52,28 @@
    },
    {
     "type": "text",
+    "text": "Общий вид для дополнений. Одно дополнение задаёт цвета, шрифт и углы, остальные читают их и перекрашиваются сами:"
+   },
+   {
+    "type": "code",
+    "text": "-- client: задать (последний вызов главный; nil вернёт как было, при остановке скрипта это делается само)\ninterface.theme({\n    accent = Color3.fromHex(\"#E53935\"), back = Color3.fromHex(\"#16191E\"), text = Color3.new(1, 1, 1),\n    font = Enum.Font.Oswald, corner = 14, transparency = 0.1,\n    moving = false,       -- true: игрок сейчас расставляет панели, дайте ему двигать ваши\n})\n\n-- client: прочитать в своём дополнении\nlocal function paint()\n    local t = interface.theme()          -- nil: вид никто не задал, рисуйте как обычно\n    panel.color = t and t.back or Color3.fromRGB(163, 162, 165)\nend\npaint()\ninterface.themed:connect(paint)",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "Любое поле можно не писать, поэтому проверяйте его перед чтением. Карточки gui.card берут этот вид сами. Так работают «Новый интерфейс» и все дополнения Metrostroi Roblox."
+   },
+   {
+    "type": "text",
+    "text": "Кнопка вашего дополнения в общем списке (клавиша F7, на телефоне кнопка «Дополнения»), чтобы не занимать экран и клавиши:"
+   },
+   {
+    "type": "code",
+    "text": "local b = interface.action(\"Shop\", function() win:toggle() end)\nb:remove()",
+    "language": "lua"
+   },
+   {
+    "type": "text",
     "text": "Из JavaScript то же самое: lua.interface.hide(\"hud\")."
    },
    {
@@ -98,6 +120,28 @@
    {
     "type": "code",
     "text": "interface.style(\"settings\", {\n    back = Color3.fromRGB(30, 32, 36), button = Color3.fromRGB(60, 64, 70),\n    text = Color3.fromRGB(240, 240, 240), border = Color3.fromRGB(20, 20, 20),\n    font = Enum.Font.Oswald, corner = 6, transparency = 0.1,\n})\ninterface.style(\"settings\", nil)      -- as it was",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "A common look for the addons. One addon sets the colours, the font and the corners, the others read them and repaint themselves:"
+   },
+   {
+    "type": "code",
+    "text": "-- client: set it (the last call wins; nil gives it back, the end of the script does it by itself)\ninterface.theme({\n    accent = Color3.fromHex(\"#E53935\"), back = Color3.fromHex(\"#16191E\"), text = Color3.new(1, 1, 1),\n    font = Enum.Font.Oswald, corner = 14, transparency = 0.1,\n    moving = false,       -- true: the player is arranging the panels now, let him move yours\n})\n\n-- client: read it in your addon\nlocal function paint()\n    local t = interface.theme()          -- nil: nobody set a look, draw as usual\n    panel.color = t and t.back or Color3.fromRGB(163, 162, 165)\nend\npaint()\ninterface.themed:connect(paint)",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "Any field may be left out, so check it before you read it. The cards gui.card take this look by themselves. This is how \"New interface\" and all the addons of Metrostroi Roblox work."
+   },
+   {
+    "type": "text",
+    "text": "A button of your addon in the common list (the key F7, on a phone the button \"Addons\"), so that it takes no room on the screen and no keys:"
+   },
+   {
+    "type": "code",
+    "text": "local b = interface.action(\"Shop\", function() win:toggle() end)\nb:remove()",
     "language": "lua"
    },
    {

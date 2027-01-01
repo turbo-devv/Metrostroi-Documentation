@@ -1,6 +1,6 @@
 {
  "format": 1,
- "version": "25e7d18e7cd2",
+ "version": "db118d1a4c72",
  "updated": "2026-12-31",
  "id": "windows",
  "number": 12,
@@ -30,6 +30,15 @@
    {
     "type": "text",
     "text": "Телефон: screen.phone, screen.size. Размеры берите от screen.size, кнопки не ниже 36."
+   },
+   {
+    "type": "text",
+    "text": "Карточка: короткое сообщение сбоку, с кнопками или без. Карточки разных скриптов не ложатся друг на друга. time: через сколько секунд уйдёт сама, без него ждёт ответа. keep = true у кнопки: не закрывать после нажатия. closed: функция, когда карточка ушла."
+   },
+   {
+    "type": "code",
+    "text": "gui.card({ title = \"Order No. 5\", text = \"Hold for 40 s\", time = 20, color = Color3.fromRGB(255, 183, 77),\n    buttons = { { text = \"OK\", clicked = function() net.send(\"ok\") end } } })",
+    "language": "lua"
    }
   ],
   "en": [
@@ -53,6 +62,15 @@
    {
     "type": "text",
     "text": "A phone: screen.phone, screen.size. Take sizes from screen.size, buttons no lower than 36."
+   },
+   {
+    "type": "text",
+    "text": "A card is a short message at the side, with or without buttons. The cards of different scripts do not cover each other. time: after how many seconds it goes by itself, without it the card waits for an answer. keep = true on a button: do not close it after the press. closed: a function for when the card is gone."
+   },
+   {
+    "type": "code",
+    "text": "gui.card({ title = \"Order No. 5\", text = \"Hold for 40 s\", time = 20, color = Color3.fromRGB(255, 183, 77),\n    buttons = { { text = \"OK\", clicked = function() net.send(\"ok\") end } } })",
+    "language": "lua"
    }
   ]
  }
