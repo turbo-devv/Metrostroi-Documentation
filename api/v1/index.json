@@ -1,6 +1,6 @@
 {
  "format": 1,
- "version": "efca39a3207d",
+ "version": "25e7d18e7cd2",
  "updated": "2026-12-31",
  "name": "Metrostroi Documentation",
  "url": "https://turbo-devv.github.io/Metrostroi-Documentation/",
@@ -284,6 +284,15 @@
    },
    "url": "https://turbo-devv.github.io/Metrostroi-Documentation/api/v1/sections/lua-library.json",
    "page": "https://turbo-devv.github.io/Metrostroi-Documentation/#lua-library"
+  },
+  {
+   "id": "console",
+   "title": {
+    "ru": "Консоль",
+    "en": "The console"
+   },
+   "url": "https://turbo-devv.github.io/Metrostroi-Documentation/api/v1/sections/console.json",
+   "page": "https://turbo-devv.github.io/Metrostroi-Documentation/#console"
   },
   {
    "id": "limits",

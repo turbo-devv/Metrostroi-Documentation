@@ -112,6 +112,7 @@ article img { display: block; width: 100%; height: auto; border-radius: 4px; mar
 <li><a href="#camera-and-effects"><span lang="ru">Камера и эффекты экрана</span><span lang="en">The camera and effects of the screen</span></a></li>
 <li><a href="#points-teams-rounds"><span lang="ru">Очки, статистика, команды, раунды</span><span lang="en">Points, statistics, teams, rounds</span></a></li>
 <li><a href="#lua-library"><span lang="ru">Библиотека Lua</span><span lang="en">The Lua library</span></a></li>
+<li><a href="#console"><span lang="ru">Консоль</span><span lang="en">The console</span></a></li>
 <li><a href="#limits"><span lang="ru">Пределы</span><span lang="en">Limits</span></a></li>
 <li class="gap"><a href="#examples"><span lang="ru">Примеры</span><span lang="en">Examples</span></a></li>
 <li><a href="#api">JSON API</a></li>
@@ -1141,6 +1142,67 @@ colors: red green blue ... hex toHex hsv mix light dark bright on gradient rainb
 codec: Base64 Hex Url Query Csv Ini (to... <i class="k">and</i> from...), crc32 hash markdown
 fn: once debounce throttle memo retry compose bind time all race timeout
 also: Queue Stack Set Heap Cache Grid enum store log test ease</code></pre></div></div></section>
+<section id="console" class="card"><div lang="ru"><h2><a href="#console">Консоль</a></h2><p>Открывается клавишей F6 или кнопкой в углу. Регистр не важен нигде: SOPEN pr2, !Weather ДОЖДЬ, Ban vasya. Восклицательный знак можно не ставить. Большая часть команд работает и в чате, там знак нужен: !slap vasya.</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>help                       <i class="c">-- команды, help slap: что делает одна</i>
+find погода                <i class="c">-- искать среди команд, настроек и имён GMod</i>
+time <i class="n">7</i>; weather clear      <i class="c">-- несколько подряд</i>
+alias утро <i class="s">"time 7; weather clear"</i>
+bind k <i class="s">"stationlight"</i>      <i class="c">-- команда на клавишу</i>
+toggle metro_mirrors       <i class="c">-- переключить настройку</i>
+cvarlist metro_            <i class="c">-- настройки и их значения</i></code></pre></div>
+<p>Tab перебирает подсказки, Shift+Tab назад, стрелки вверх и вниз листают историю. Подсказываются игроки, станции, светофоры, стрелки, карты, клавиши. Свои команды (alias) и клавиши (bind) запоминаются за игроком, вместе до 1600 знаков.</p>
+<p>Кого назвать: часть имени, me (себя), * (всех), @ (на кого смотрите), несколько через запятую. Для kick, ban и goto только один игрок.</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>slap vasya <i class="n">10</i>              <i class="c">-- шлепок с уроном</i>
+jail vasya,petya <i class="n">60</i>        <i class="c">-- в клетку на минуту</i>
+bring *                    <i class="c">-- всех к себе</i>
+ulx ban vasya <i class="n">30</i> мешает    <i class="c">-- имена ULX тоже работают, у ulx ban время в минутах, у ban в часах</i></code></pre></div>
+<p>Консоль: clear, help, find, cmdlist, cvarlist, differences, echo, history, filter, condump, alias, unalias, bind, unbind, unbindall, exec, wait, toggle, incrementvar, reset.</p>
+<p>Себе: noclip, kill, firstperson, thirdperson, freecam, flashlight, act, getpos, setpos, setang, trace, play, stopsound, say, return, signaltp, station, map, maps, disconnect, quit.</p>
+<p>Окна: spawnmenu, mytrains, adminpanel, settings, teleports, controls, binds, disp, scripts.</p>
+<p>Игроки, по правам: goto, bring, send, teleport, freeze, jail, unjail, jailtp, slap, whip, slay, sslay, ignite, unignite, unigniteall, hp, god, ungod, cloak, uncloak, ragdoll, unragdoll, blind, unblind, mute, unmute, gag, ungag, enter, exitcab, kick, kickid, ban, banid, unban, votekick, voteban, votemap, cexec, asay, psay, trainfun.</p>
+<p>Поезда: train, trainstart, trainstop, undo, cleanup, rerail, fail, metrostroi_disablears, metrostroi_electric, metrostroi_track_arstest, metrostroi_track_main, metrostroi_track_alt, metrostroi_pos_info, metrostroi_time, metrostroi_train_count.</p>
+<p>Сервер: status, users, ping, volts, stationlight, tunnellight, weather, time, gravity, maxtrains, maxwagons, idle, spawndelay, removeall, rerailall, resetall, bringall, playsound, shutdown yes.</p>
+<p>Настройки игры стали переменными: metro_mirrors 0, metro_weather Дождь. Без значения команда показывает, что стоит сейчас. Имена модов тоже работают: metrostroi_disablehud, metrostroi_screenshotmode, hideothertrains, cl_drawhud, cl_showpos, fov_desired, sensitivity, volume, pp_bloom, pp_colormod, pp_dof, pp_toytown, pp_sunbeams, pp_blur.</p>
+<p>Lua из консоли, на частном сервере у тех, кому разрешены скрипты:</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>luarun print(#players.list())
+luarun x = <i class="n">5</i>               <i class="c">-- глобальные переменные живут до luarun off</i>
+luarun =x * <i class="n">2</i>              <i class="c">-- показать значение</i>
+luarun_cl print(<i class="s">"всем"</i>)    <i class="c">-- у игроков</i>
+luarun off                 <i class="c">-- убрать всё, что сделано</i>
+script_start Мой проект</code></pre></div>
+<p>lua_run, lua_run_cl и lua_openscript это то же самое. Доступно ровно то, что описано на этой странице, как в обычном скрипте.</p>
+<p>Когда команды GMod здесь быть не может, консоль говорит почему. Нет оружия и предметов (give, gm_spawn, physgun), настроек движка Source (mat_, r_, snd_, net_, sv_cheats), скорости времени, файлов cfg, записи demo, подключения по адресу, правки путей (для неё редактор карт), номеров вагонов, рации.</p>
+<p>Скрипт сервера добавляет команды через concommand.Add, они появляются в подсказках вместе с описанием. Если имя совпало с командой игры, работает команда скрипта. Команды alias, bind, clear, help, find и disconnect занять нельзя.</p></div><div lang="en"><h2><a href="#console">The console</a></h2><p>F6 or the button in the corner opens it. Case never matters: SOPEN pr2, !Weather RAIN, Ban vasya. The exclamation mark may be left out. Most of the commands work in the chat too, there it is needed: !slap vasya.</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>help                       <i class="c">-- the commands, help slap: what one does</i>
+find weather               <i class="c">-- search the commands, settings and names of GMod</i>
+time <i class="n">7</i>; weather clear      <i class="c">-- several in a row</i>
+alias morning <i class="s">"time 7; weather clear"</i>
+bind k <i class="s">"stationlight"</i>      <i class="c">-- a command on a key</i>
+toggle metro_mirrors       <i class="c">-- switch a setting</i>
+cvarlist metro_            <i class="c">-- the settings and their values</i></code></pre></div>
+<p>Tab goes over the suggestions, Shift+Tab back, the arrows up and down go through the history. Players, stations, signals, switches, maps and keys are suggested. One's own commands (alias) and keys (bind) are kept for the player, up to 1600 characters together.</p>
+<p>Whom to name: a part of a name, me, * (everybody), @ (the one you look at), several with commas. For kick, ban and goto one player only.</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>slap vasya <i class="n">10</i>              <i class="c">-- a slap with damage</i>
+jail vasya,petya <i class="n">60</i>        <i class="c">-- into a cage for a minute</i>
+bring *                    <i class="c">-- everybody here</i>
+ulx ban vasya <i class="n">30</i> rude      <i class="c">-- the names of ULX work too, ulx ban takes minutes, ban takes hours</i></code></pre></div>
+<p>The console: clear, help, find, cmdlist, cvarlist, differences, echo, history, filter, condump, alias, unalias, bind, unbind, unbindall, exec, wait, toggle, incrementvar, reset.</p>
+<p>Oneself: noclip, kill, firstperson, thirdperson, freecam, flashlight, act, getpos, setpos, setang, trace, play, stopsound, say, return, signaltp, station, map, maps, disconnect, quit.</p>
+<p>Windows: spawnmenu, mytrains, adminpanel, settings, teleports, controls, binds, disp, scripts.</p>
+<p>Players, by the rights: goto, bring, send, teleport, freeze, jail, unjail, jailtp, slap, whip, slay, sslay, ignite, unignite, unigniteall, hp, god, ungod, cloak, uncloak, ragdoll, unragdoll, blind, unblind, mute, unmute, gag, ungag, enter, exitcab, kick, kickid, ban, banid, unban, votekick, voteban, votemap, cexec, asay, psay, trainfun.</p>
+<p>Trains: train, trainstart, trainstop, undo, cleanup, rerail, fail, metrostroi_disablears, metrostroi_electric, metrostroi_track_arstest, metrostroi_track_main, metrostroi_track_alt, metrostroi_pos_info, metrostroi_time, metrostroi_train_count.</p>
+<p>The server: status, users, ping, volts, stationlight, tunnellight, weather, time, gravity, maxtrains, maxwagons, idle, spawndelay, removeall, rerailall, resetall, bringall, playsound, shutdown yes.</p>
+<p>The settings of the game are variables now: metro_mirrors 0, metro_weather 5. Without a value the command shows what is set. The names of the mods work too: metrostroi_disablehud, metrostroi_screenshotmode, hideothertrains, cl_drawhud, cl_showpos, fov_desired, sensitivity, volume, pp_bloom, pp_colormod, pp_dof, pp_toytown, pp_sunbeams, pp_blur.</p>
+<p>Lua from the console, on a private server for those who may use scripts:</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>luarun print(#players.list())
+luarun x = <i class="n">5</i>               <i class="c">-- global variables live until luarun off</i>
+luarun =x * <i class="n">2</i>              <i class="c">-- show a value</i>
+luarun_cl print(<i class="s">"to all"</i>)  <i class="c">-- at the players</i>
+luarun off                 <i class="c">-- take away all that was made</i>
+script_start My project</code></pre></div>
+<p>lua_run, lua_run_cl and lua_openscript are the same. Exactly what this page describes is there, as in any script.</p>
+<p>When a command of GMod cannot be here, the console says why. There are no weapons and props (give, gm_spawn, physgun), settings of the engine Source (mat_, r_, snd_, net_, sv_cheats), speed of time, cfg files, demo records, connecting by an address, editing of tracks (the map editor does that), numbers of cars, radio.</p>
+<p>A script of the server adds commands with concommand.Add, they are suggested with their help. When a name is that of a command of the game, the one of the script works. The names alias, bind, clear, help, find and disconnect cannot be taken.</p></div></section>
 <section id="limits" class="card"><div lang="ru"><h2><a href="#limits">Пределы</a></h2><p>До 30 проектов по 40 файлов, 8 работают сразу. Скрипты вместе получают 4 мс каждого кадра сервера и 3 мс у игрока: долгий цикл не вешает игру, а идёт медленнее. Память проекта 150 МБ на сервере, 80 МБ на клиенте, при превышении он останавливается. До 1500 потоков, строка до миллиона знаков.</p>
 <p>Писать и запускать скрипты может владелец и те, кому он дал право «скрипты». Давайте его только тем, кому доверяете: скрипт управляет всем сервером. Игроки видят, что на сервере есть скрипты, чьи они, с какими сайтами говорят, и могут скрыть их окна у себя.</p>
 <p>Нельзя просить пароли и личные данные, изображать окна Roblox, продавать что-либо за деньги, показывать запрещённое правилами Roblox: отвечает тот, кто запустил скрипт.</p></div><div lang="en"><h2><a href="#limits">Limits</a></h2><p>Up to 30 projects of 40 files, 8 run at once. All scripts together get 4 ms of every frame of the server and 3 ms on a client: a long loop does not hang the game, it goes slower. The memory of a project is 150 MB on the server, 80 MB on a client, above that it is stopped. Up to 1500 threads, a string up to a million characters.</p>
@@ -2700,7 +2762,7 @@ const docs = await r.json();
 for (const s of docs.sections) console.log(s.id, s.title.ru, s.ru.length);</code></pre></div>
 <p><span lang="ru">Поле version меняется вместе с содержанием. Поле format сменится, только если изменится устройство JSON.</span><span lang="en">The field version changes with the contents. The field format changes only if the structure of the JSON does.</span></p>
 </section>
-<footer class="dim" style="padding: 8px 24px"><p><span lang="ru">Обновлено</span><span lang="en">Updated</span> 2026-12-31, efca39a3207d</p></footer>
+<footer class="dim" style="padding: 8px 24px"><p><span lang="ru">Обновлено</span><span lang="en">Updated</span> 2026-12-31, 25e7d18e7cd2</p></footer>
 </main>
 </div>
 <div id="snack" role="status"></div>

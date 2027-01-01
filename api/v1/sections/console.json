@@ -1,0 +1,159 @@
+{
+ "format": 1,
+ "version": "25e7d18e7cd2",
+ "updated": "2026-12-31",
+ "id": "console",
+ "number": 31,
+ "title": {
+  "ru": "Консоль",
+  "en": "The console"
+ },
+ "blocks": {
+  "ru": [
+   {
+    "type": "text",
+    "text": "Открывается клавишей F6 или кнопкой в углу. Регистр не важен нигде: SOPEN pr2, !Weather ДОЖДЬ, Ban vasya. Восклицательный знак можно не ставить. Большая часть команд работает и в чате, там знак нужен: !slap vasya."
+   },
+   {
+    "type": "code",
+    "text": "help                       -- команды, help slap: что делает одна\nfind погода                -- искать среди команд, настроек и имён GMod\ntime 7; weather clear      -- несколько подряд\nalias утро \"time 7; weather clear\"\nbind k \"stationlight\"      -- команда на клавишу\ntoggle metro_mirrors       -- переключить настройку\ncvarlist metro_            -- настройки и их значения",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "Tab перебирает подсказки, Shift+Tab назад, стрелки вверх и вниз листают историю. Подсказываются игроки, станции, светофоры, стрелки, карты, клавиши. Свои команды (alias) и клавиши (bind) запоминаются за игроком, вместе до 1600 знаков."
+   },
+   {
+    "type": "text",
+    "text": "Кого назвать: часть имени, me (себя), * (всех), @ (на кого смотрите), несколько через запятую. Для kick, ban и goto только один игрок."
+   },
+   {
+    "type": "code",
+    "text": "slap vasya 10              -- шлепок с уроном\njail vasya,petya 60        -- в клетку на минуту\nbring *                    -- всех к себе\nulx ban vasya 30 мешает    -- имена ULX тоже работают, у ulx ban время в минутах, у ban в часах",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "Консоль: clear, help, find, cmdlist, cvarlist, differences, echo, history, filter, condump, alias, unalias, bind, unbind, unbindall, exec, wait, toggle, incrementvar, reset."
+   },
+   {
+    "type": "text",
+    "text": "Себе: noclip, kill, firstperson, thirdperson, freecam, flashlight, act, getpos, setpos, setang, trace, play, stopsound, say, return, signaltp, station, map, maps, disconnect, quit."
+   },
+   {
+    "type": "text",
+    "text": "Окна: spawnmenu, mytrains, adminpanel, settings, teleports, controls, binds, disp, scripts."
+   },
+   {
+    "type": "text",
+    "text": "Игроки, по правам: goto, bring, send, teleport, freeze, jail, unjail, jailtp, slap, whip, slay, sslay, ignite, unignite, unigniteall, hp, god, ungod, cloak, uncloak, ragdoll, unragdoll, blind, unblind, mute, unmute, gag, ungag, enter, exitcab, kick, kickid, ban, banid, unban, votekick, voteban, votemap, cexec, asay, psay, trainfun."
+   },
+   {
+    "type": "text",
+    "text": "Поезда: train, trainstart, trainstop, undo, cleanup, rerail, fail, metrostroi_disablears, metrostroi_electric, metrostroi_track_arstest, metrostroi_track_main, metrostroi_track_alt, metrostroi_pos_info, metrostroi_time, metrostroi_train_count."
+   },
+   {
+    "type": "text",
+    "text": "Сервер: status, users, ping, volts, stationlight, tunnellight, weather, time, gravity, maxtrains, maxwagons, idle, spawndelay, removeall, rerailall, resetall, bringall, playsound, shutdown yes."
+   },
+   {
+    "type": "text",
+    "text": "Настройки игры стали переменными: metro_mirrors 0, metro_weather Дождь. Без значения команда показывает, что стоит сейчас. Имена модов тоже работают: metrostroi_disablehud, metrostroi_screenshotmode, hideothertrains, cl_drawhud, cl_showpos, fov_desired, sensitivity, volume, pp_bloom, pp_colormod, pp_dof, pp_toytown, pp_sunbeams, pp_blur."
+   },
+   {
+    "type": "text",
+    "text": "Lua из консоли, на частном сервере у тех, кому разрешены скрипты:"
+   },
+   {
+    "type": "code",
+    "text": "luarun print(#players.list())\nluarun x = 5               -- глобальные переменные живут до luarun off\nluarun =x * 2              -- показать значение\nluarun_cl print(\"всем\")    -- у игроков\nluarun off                 -- убрать всё, что сделано\nscript_start Мой проект",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "lua_run, lua_run_cl и lua_openscript это то же самое. Доступно ровно то, что описано на этой странице, как в обычном скрипте."
+   },
+   {
+    "type": "text",
+    "text": "Когда команды GMod здесь быть не может, консоль говорит почему. Нет оружия и предметов (give, gm_spawn, physgun), настроек движка Source (mat_, r_, snd_, net_, sv_cheats), скорости времени, файлов cfg, записи demo, подключения по адресу, правки путей (для неё редактор карт), номеров вагонов, рации."
+   },
+   {
+    "type": "text",
+    "text": "Скрипт сервера добавляет команды через concommand.Add, они появляются в подсказках вместе с описанием. Если имя совпало с командой игры, работает команда скрипта. Команды alias, bind, clear, help, find и disconnect занять нельзя."
+   }
+  ],
+  "en": [
+   {
+    "type": "text",
+    "text": "F6 or the button in the corner opens it. Case never matters: SOPEN pr2, !Weather RAIN, Ban vasya. The exclamation mark may be left out. Most of the commands work in the chat too, there it is needed: !slap vasya."
+   },
+   {
+    "type": "code",
+    "text": "help                       -- the commands, help slap: what one does\nfind weather               -- search the commands, settings and names of GMod\ntime 7; weather clear      -- several in a row\nalias morning \"time 7; weather clear\"\nbind k \"stationlight\"      -- a command on a key\ntoggle metro_mirrors       -- switch a setting\ncvarlist metro_            -- the settings and their values",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "Tab goes over the suggestions, Shift+Tab back, the arrows up and down go through the history. Players, stations, signals, switches, maps and keys are suggested. One's own commands (alias) and keys (bind) are kept for the player, up to 1600 characters together."
+   },
+   {
+    "type": "text",
+    "text": "Whom to name: a part of a name, me, * (everybody), @ (the one you look at), several with commas. For kick, ban and goto one player only."
+   },
+   {
+    "type": "code",
+    "text": "slap vasya 10              -- a slap with damage\njail vasya,petya 60        -- into a cage for a minute\nbring *                    -- everybody here\nulx ban vasya 30 rude      -- the names of ULX work too, ulx ban takes minutes, ban takes hours",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "The console: clear, help, find, cmdlist, cvarlist, differences, echo, history, filter, condump, alias, unalias, bind, unbind, unbindall, exec, wait, toggle, incrementvar, reset."
+   },
+   {
+    "type": "text",
+    "text": "Oneself: noclip, kill, firstperson, thirdperson, freecam, flashlight, act, getpos, setpos, setang, trace, play, stopsound, say, return, signaltp, station, map, maps, disconnect, quit."
+   },
+   {
+    "type": "text",
+    "text": "Windows: spawnmenu, mytrains, adminpanel, settings, teleports, controls, binds, disp, scripts."
+   },
+   {
+    "type": "text",
+    "text": "Players, by the rights: goto, bring, send, teleport, freeze, jail, unjail, jailtp, slap, whip, slay, sslay, ignite, unignite, unigniteall, hp, god, ungod, cloak, uncloak, ragdoll, unragdoll, blind, unblind, mute, unmute, gag, ungag, enter, exitcab, kick, kickid, ban, banid, unban, votekick, voteban, votemap, cexec, asay, psay, trainfun."
+   },
+   {
+    "type": "text",
+    "text": "Trains: train, trainstart, trainstop, undo, cleanup, rerail, fail, metrostroi_disablears, metrostroi_electric, metrostroi_track_arstest, metrostroi_track_main, metrostroi_track_alt, metrostroi_pos_info, metrostroi_time, metrostroi_train_count."
+   },
+   {
+    "type": "text",
+    "text": "The server: status, users, ping, volts, stationlight, tunnellight, weather, time, gravity, maxtrains, maxwagons, idle, spawndelay, removeall, rerailall, resetall, bringall, playsound, shutdown yes."
+   },
+   {
+    "type": "text",
+    "text": "The settings of the game are variables now: metro_mirrors 0, metro_weather 5. Without a value the command shows what is set. The names of the mods work too: metrostroi_disablehud, metrostroi_screenshotmode, hideothertrains, cl_drawhud, cl_showpos, fov_desired, sensitivity, volume, pp_bloom, pp_colormod, pp_dof, pp_toytown, pp_sunbeams, pp_blur."
+   },
+   {
+    "type": "text",
+    "text": "Lua from the console, on a private server for those who may use scripts:"
+   },
+   {
+    "type": "code",
+    "text": "luarun print(#players.list())\nluarun x = 5               -- global variables live until luarun off\nluarun =x * 2              -- show a value\nluarun_cl print(\"to all\")  -- at the players\nluarun off                 -- take away all that was made\nscript_start My project",
+    "language": "lua"
+   },
+   {
+    "type": "text",
+    "text": "lua_run, lua_run_cl and lua_openscript are the same. Exactly what this page describes is there, as in any script."
+   },
+   {
+    "type": "text",
+    "text": "When a command of GMod cannot be here, the console says why. There are no weapons and props (give, gm_spawn, physgun), settings of the engine Source (mat_, r_, snd_, net_, sv_cheats), speed of time, cfg files, demo records, connecting by an address, editing of tracks (the map editor does that), numbers of cars, radio."
+   },
+   {
+    "type": "text",
+    "text": "A script of the server adds commands with concommand.Add, they are suggested with their help. When a name is that of a command of the game, the one of the script works. The names alias, bind, clear, help, find and disconnect cannot be taken."
+   }
+  ]
+ }
+}
