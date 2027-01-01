@@ -1,7 +1,7 @@
 {
  "format": 1,
- "version": "db118d1a4c72",
- "updated": "2026-12-31",
+ "version": "1d7628270754",
+ "updated": "2027-01-01",
  "id": "game-interface",
  "number": 14,
  "title": {
@@ -62,6 +62,15 @@
    {
     "type": "text",
     "text": "Любое поле можно не писать, поэтому проверяйте его перед чтением. Карточки gui.card берут этот вид сами. Так работают «Новый интерфейс» и все дополнения Metrostroi Roblox."
+   },
+   {
+    "type": "text",
+    "text": "Своя строка в углу, среди FPS и скорости (до пяти на скрипт; уходит сама, когда скрипт остановлен):"
+   },
+   {
+    "type": "code",
+    "text": "interface.line(\"informer\", \"Автоинформатор: включён\")\ninterface.line(\"informer\", nil)       -- убрать\ninterface.lines()                     -- строки всех скриптов, если вы спрятали hud и рисуете своё",
+    "language": "lua"
    },
    {
     "type": "text",
@@ -134,6 +143,15 @@
    {
     "type": "text",
     "text": "Any field may be left out, so check it before you read it. The cards gui.card take this look by themselves. This is how \"New interface\" and all the addons of Metrostroi Roblox work."
+   },
+   {
+    "type": "text",
+    "text": "A line of your own in the corner, among the FPS and the speed (up to five for a script; it goes by itself when the script is stopped):"
+   },
+   {
+    "type": "code",
+    "text": "interface.line(\"informer\", \"Informer: on\")\ninterface.line(\"informer\", nil)       -- take it away\ninterface.lines()                     -- the lines of all the scripts, if you hid hud and draw your own",
+    "language": "lua"
    },
    {
     "type": "text",

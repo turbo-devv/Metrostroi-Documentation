@@ -1,7 +1,7 @@
 {
  "format": 1,
- "version": "db118d1a4c72",
- "updated": "2026-12-31",
+ "version": "1d7628270754",
+ "updated": "2027-01-01",
  "id": "hooks-and-timers",
  "number": 5,
  "title": {
@@ -16,7 +16,7 @@
    },
    {
     "type": "text",
-    "text": "Сервер: Think(с), ShutDown, PlayerInitialSpawn(игрок), PlayerDisconnected, PlayerSpawn, PlayerDeath, PlayerSay(игрок, текст), TrainAdded(поезд), TrainRemoved, TrainArrived(поезд, станция, сторона), TrainDeparted(поезд, станция), TrainDoorsOpened(поезд, сторона), TrainDoorsClosed, TrainSignalPassed(поезд, сигнал, красный), TrainDriverChanged(поезд, новый, прежний), TrainDerailed, TrainStarted, TrainStopped."
+    "text": "Сервер: Think(с), ShutDown, PlayerInitialSpawn(игрок), PlayerDisconnected, PlayerSpawn, PlayerDeath, PlayerSay(игрок, текст), TrainAdded(поезд), TrainRemoved, TrainArrived(поезд, станция, сторона), TrainDeparted(поезд, станция), TrainDoorsOpened(поезд, сторона), TrainDoorsClosing (двери начали закрываться), TrainDoorsClosed (закрылись), TrainArriving(поезд, станция) (голова поезда въехала на платформу, поезд ещё едет), TrainSignalPassed(поезд, сигнал, красный), TrainDriverChanged(поезд, новый, прежний), TrainDerailed, TrainStarted, TrainStopped."
    },
    {
     "type": "text",
@@ -25,6 +25,10 @@
    {
     "type": "text",
     "text": "Запрещающие хуки: верните false, и действие не произойдёт. CanSpawnTrain(игрок, тип, вагонов), CanDrive(игрок, поезд), CanSwitch(игрок, стрелка, на отклонение). Отвечать надо сразу, без ожиданий."
+   },
+   {
+    "type": "text",
+    "text": "CanUseInformer(игрок, поезд): машинист нажал кнопку информатора (клавиши I и «-» или кнопка в кабине). На false запись не играет, а что сказать игроку, решает ваш скрипт."
    },
    {
     "type": "text",
@@ -56,7 +60,7 @@
    },
    {
     "type": "text",
-    "text": "Server: Think(s), ShutDown, PlayerInitialSpawn(player), PlayerDisconnected, PlayerSpawn, PlayerDeath, PlayerSay(player, text), TrainAdded(train), TrainRemoved, TrainArrived(train, station, side), TrainDeparted(train, station), TrainDoorsOpened(train, side), TrainDoorsClosed, TrainSignalPassed(train, signal, red), TrainDriverChanged(train, new, old), TrainDerailed, TrainStarted, TrainStopped."
+    "text": "Server: Think(s), ShutDown, PlayerInitialSpawn(player), PlayerDisconnected, PlayerSpawn, PlayerDeath, PlayerSay(player, text), TrainAdded(train), TrainRemoved, TrainArrived(train, station, side), TrainDeparted(train, station), TrainDoorsOpened(train, side), TrainDoorsClosing (the doors begin to close), TrainDoorsClosed (they are shut), TrainArriving(train, station) (the head has come onto the platform, the train still moves), TrainSignalPassed(train, signal, red), TrainDriverChanged(train, new, old), TrainDerailed, TrainStarted, TrainStopped."
    },
    {
     "type": "text",
@@ -65,6 +69,10 @@
    {
     "type": "text",
     "text": "Hooks that forbid: return false and it does not happen. CanSpawnTrain(player, type, cars), CanDrive(player, train), CanSwitch(player, switch, diverging). They must answer at once, without waiting."
+   },
+   {
+    "type": "text",
+    "text": "CanUseInformer(player, train): the driver pressed a button of the informer (the keys I and \"-\" or a button of the cab). On false the record does not play; what to tell the player is up to your script."
    },
    {
     "type": "text",

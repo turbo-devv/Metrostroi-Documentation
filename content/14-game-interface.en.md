@@ -58,6 +58,12 @@ A common look for the addons. One addon sets the colours, the font and the corne
 
 Any field may be left out, so check it before you read it. The cards gui.card take this look by themselves. This is how "New interface" and all the addons of Metrostroi Roblox work.
 
+A line of your own in the corner, among the FPS and the speed (up to five for a script; it goes by itself when the script is stopped):
+
+    interface.line("informer", "Informer: on")
+    interface.line("informer", nil)       -- take it away
+    interface.lines()                     -- the lines of all the scripts, if you hid hud and draw your own
+
 A button of your addon in the common list (the key F7, on a phone the button "Addons"), so that it takes no room on the screen and no keys:
 
     local b = interface.action("Shop", function() win:toggle() end)

@@ -1,7 +1,7 @@
 {
  "format": 1,
- "version": "db118d1a4c72",
- "updated": "2026-12-31",
+ "version": "1d7628270754",
+ "updated": "2027-01-01",
  "id": "trains",
  "number": 6,
  "title": {
@@ -25,7 +25,7 @@
    },
    {
     "type": "text",
-    "text": "Читать: id, type, name, exists, owner, driver, speed (км/ч), position, cframe, cars, cab, derailed, doorsLeft, doorsRight, doorsOpen, passengers, station, platform, direction, stopOffset (м от головы до знака остановки: больше 0, он впереди, меньше 0, поезд его проехал), signal, signalDistance (м), signalRed, limit, controller, reverser, brake, route, sign, autopilot, traffic, timetable."
+    "text": "Читать: id, type, name, exists, owner, driver, speed (км/ч), position, cframe, cars, cab, derailed, doorsLeft, doorsRight, doorsOpen, passengers, station, platform, direction, stopOffset (м от головы до знака остановки: больше 0, он впереди, меньше 0, поезд его проехал), signal, signalDistance (м), signalRed, limit, controller, reverser, brake, route, sign, autopilot, traffic, timetable, announced (что информатор уже сказал у этой платформы: \"arrival\", \"departure\" или nil), departure (когда поезду отправляться, пока он стоит с открытыми дверями: { time, left (с), by = \"timetable\" по расписанию или \"interval\" по интервалу от прошлого поезда, last = конечная }, иначе nil)."
    },
    {
     "type": "text",
@@ -33,11 +33,11 @@
    },
    {
     "type": "text",
-    "text": "Действия (сервер): t:start() включает всё на пульте, t:stop(), t:push(км/ч), t:control(орган, значение): controller, reverser, brake, battery, horn, vigilance, resetRelay; t:press(кнопка, с), t:openDoors(\"left\"), t:closeDoors() (двери слушаются только включённого поезда с реверсором не в 0: t:start(), потом t:control(\"reverser\", 1); стороны считаются от занятой кабины), t:go() отправить автопилот, t:announce(\"arrival\"), t:say(текст), t:riders(), t:derail(), t:rerail(), t:makeTimetable(до станции), t:nextStation() даёт станцию и метры до неё по рельсам, t:distanceTo(станция или точка) метры по прямой, t:remove(). Многие возвращают true или false и причину."
+    "text": "Действия (сервер): t:start() включает всё на пульте, t:stop(), t:push(км/ч), t:control(орган, значение): controller, reverser, brake, battery, horn, vigilance, resetRelay; t:press(кнопка, с), t:openDoors(\"left\"), t:closeDoors() (двери слушаются только включённого поезда с реверсором не в 0: t:start(), потом t:control(\"reverser\", 1); стороны считаются от занятой кабины), t:go() отправить автопилот, t:announce(\"arrival\") или t:announce(\"departure\") (у платформы информатор сначала встаёт на ту станцию, где поезд; если сказать нечего, вернёт false, причину и её вид: \"end\" конечная, \"busy\" ещё звучит прошлое, \"line\" и \"way\" информатор настроен на другую линию или направление), t:say(текст), t:riders(), t:derail(), t:rerail(), t:makeTimetable(до станции), t:nextStation() даёт станцию и метры до неё по рельсам, t:distanceTo(станция или точка) метры по прямой, t:remove(). Многие возвращают true или false и причину."
    },
    {
     "type": "text",
-    "text": "События: trains.added, removed, arrived, departed, doorsOpened, doorsClosed, signalPassed, driverChanged, derailed, started, stopped. У каждого :connect(функция)."
+    "text": "События: trains.added, removed, arrived, departed, doorsOpened, doorsClosing, doorsClosed, arriving, signalPassed, driverChanged, derailed, started, stopped. У каждого :connect(функция)."
    }
   ],
   "en": [
@@ -56,7 +56,7 @@
    },
    {
     "type": "text",
-    "text": "To read: id, type, name, exists, owner, driver, speed (km/h), position, cframe, cars, cab, derailed, doorsLeft, doorsRight, doorsOpen, passengers, station, platform, direction, stopOffset (m from the head to the stopping mark: above 0 it is ahead, below 0 the train went past it), signal, signalDistance (m), signalRed, limit, controller, reverser, brake, route, sign, autopilot, traffic, timetable."
+    "text": "To read: id, type, name, exists, owner, driver, speed (km/h), position, cframe, cars, cab, derailed, doorsLeft, doorsRight, doorsOpen, passengers, station, platform, direction, stopOffset (m from the head to the stopping mark: above 0 it is ahead, below 0 the train went past it), signal, signalDistance (m), signalRed, limit, controller, reverser, brake, route, sign, autopilot, traffic, timetable, announced (what the informer has already said at this platform: \"arrival\", \"departure\" or nil), departure (when the train is to leave, while it stands with its doors opened: { time, left (s), by = \"timetable\" or \"interval\" since the last train, last = the last station }, otherwise nil)."
    },
    {
     "type": "text",
@@ -64,11 +64,11 @@
    },
    {
     "type": "text",
-    "text": "Actions (server): t:start() switches the desk on, t:stop(), t:push(km/h), t:control(what, value): controller, reverser, brake, battery, horn, vigilance, resetRelay; t:press(button, s), t:openDoors(\"left\"), t:closeDoors() (the doors obey only a train that is on and has its reverser out of 0: t:start(), then t:control(\"reverser\", 1); the sides are those of the cab in use), t:go() sends the autopilot off, t:announce(\"arrival\"), t:say(text), t:riders(), t:derail(), t:rerail(), t:makeTimetable(to station), t:nextStation() gives the station and the metres to it along the rails, t:distanceTo(station or point) the metres in a straight line, t:remove(). Many give true or false and the reason."
+    "text": "Actions (server): t:start() switches the desk on, t:stop(), t:push(km/h), t:control(what, value): controller, reverser, brake, battery, horn, vigilance, resetRelay; t:press(button, s), t:openDoors(\"left\"), t:closeDoors() (the doors obey only a train that is on and has its reverser out of 0: t:start(), then t:control(\"reverser\", 1); the sides are those of the cab in use), t:go() sends the autopilot off, t:announce(\"arrival\") or t:announce(\"departure\") (at a platform the informer is first set to the station the train is at; with nothing to say it gives false, the reason and its kind: \"end\" the last station, \"busy\" the previous one still plays, \"line\" and \"way\" the informer is set to another line or direction), t:say(text), t:riders(), t:derail(), t:rerail(), t:makeTimetable(to station), t:nextStation() gives the station and the metres to it along the rails, t:distanceTo(station or point) the metres in a straight line, t:remove(). Many give true or false and the reason."
    },
    {
     "type": "text",
-    "text": "Events: trains.added, removed, arrived, departed, doorsOpened, doorsClosed, signalPassed, driverChanged, derailed, started, stopped. Each has :connect(function)."
+    "text": "Events: trains.added, removed, arrived, departed, doorsOpened, doorsClosing, doorsClosed, arriving, signalPassed, driverChanged, derailed, started, stopped. Each has :connect(function)."
    }
   ]
  }

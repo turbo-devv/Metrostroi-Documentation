@@ -1,7 +1,7 @@
 local settings = data.get("settings", { on = true, minutes = 5, text = "Уважаемые пассажиры, не забывайте свои вещи" })
 
 -- 1. Объявления в поездах
-trains.arrived:connect(function(train, station)
+trains.arriving:connect(function(train, station)   -- поезд въезжает на платформу
     if settings.on and not train.traffic then
         local ok = train:announce("arrival")
         if not ok then            -- у этого состава нет информатора: текстом
@@ -9,12 +9,11 @@ trains.arrived:connect(function(train, station)
         end
     end
 end)
-trains.departed:connect(function(train, station)
-    if not settings.on or train.traffic then
+trains.doorsClosing:connect(function(train)         -- двери начали закрываться
+    if not settings.on or train.traffic or not train.station then
         return
     end
-    task.wait(4)
-    if train.exists and not train:announce("departure") then
+    if not train:announce("departure") then
         local n = train:nextStation()
         if n then
             train:say("Следующая станция: " .. n.name)
