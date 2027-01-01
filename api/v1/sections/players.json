@@ -1,6 +1,6 @@
 {
  "format": 1,
- "version": "efca39a3207d",
+ "version": "3a9ce1be2fe4",
  "updated": "2026-12-31",
  "id": "players",
  "number": 9,
@@ -12,7 +12,7 @@
   "ru": [
    {
     "type": "text",
-    "text": "players.list(), players.get(имя или номер). Игрок: id, name, displayName, here, position, health, maxHealth, driving, train, trains, isOwner, rank, language, phone, item, items, vars (таблица для своих значений)."
+    "text": "players.list(), players.nameOf(номер) (имя того, кого сейчас нет, только на сервере, nil: Roblox не ответил), players.get(имя или номер). Игрок: id, name, displayName, here, position, health, maxHealth, driving, train, trains, isOwner, rank, language, phone, item, items, vars (таблица для своих значений)."
    },
    {
     "type": "text",
@@ -20,7 +20,7 @@
    },
    {
     "type": "text",
-    "text": "Действия: p:tell(текст), p:damage(n), p:teleport(станция, место, поезд или игрок), p:launch(Vector3), p:enterCab(поезд), p:exitCab(), p:respawn(), p:kick(причина), p:give(предмет), p:take(предмет), p:can(право). Права сервера: server.permissions(). Владельца выгнать нельзя."
+    "text": "Действия: p:tell(текст), p:damage(n), p:teleport(станция, место, поезд или игрок), p:launch(Vector3), p:enterCab(поезд), p:exitCab(), p:respawn(), p:kick(причина), p:toMenu() (с карты к списку карт, владельца нельзя), p:give(предмет), p:take(предмет), p:can(право). Права сервера: server.permissions(). Владельца выгнать нельзя."
    },
    {
     "type": "text",
@@ -35,7 +35,7 @@
   "en": [
    {
     "type": "text",
-    "text": "players.list(), players.get(name or id). A player: id, name, displayName, here, position, health, maxHealth, driving, train, trains, isOwner, rank, language, phone, item, items, vars (a table for values of yours)."
+    "text": "players.list(), players.nameOf(number) (the name of somebody who is not here now, on the server, nil when Roblox did not answer), players.get(name or id). A player: id, name, displayName, here, position, health, maxHealth, driving, train, trains, isOwner, rank, language, phone, item, items, vars (a table for values of yours)."
    },
    {
     "type": "text",
@@ -43,7 +43,7 @@
    },
    {
     "type": "text",
-    "text": "Actions: p:tell(text), p:damage(n), p:teleport(station, place, train or player), p:launch(Vector3), p:enterCab(train), p:exitCab(), p:respawn(), p:kick(reason), p:give(item), p:take(item), p:can(right). The rights of the server: server.permissions(). The owner cannot be kicked."
+    "text": "Actions: p:tell(text), p:damage(n), p:teleport(station, place, train or player), p:launch(Vector3), p:enterCab(train), p:exitCab(), p:respawn(), p:kick(reason), p:toMenu() (off the map, back to the list of maps; not the owner), p:give(item), p:take(item), p:can(right). The rights of the server: server.permissions(). The owner cannot be kicked."
    },
    {
     "type": "text",

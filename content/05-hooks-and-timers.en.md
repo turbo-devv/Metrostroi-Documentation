@@ -8,6 +8,10 @@ Client: Think(s), HUDPaint(s), KeyPress(key, place), KeyRelease, StateChanged(na
 
 Hooks that forbid: return false and it does not happen. CanSpawnTrain(player, type, cars), CanDrive(player, train), CanSwitch(player, switch, diverging). They must answer at once, without waiting.
 
+CanSetTrain(player, type, key, value, name): a setting of a train, when it is placed and when the owner changes it later. key is one of trains.options(type), or "paint" (the colour of the body), or "mode" (value 1: ready to go). On false the first value that is not forbidden goes instead.
+
+CanJoinMap(player, map): a player enters another map of the server. Only scripts of maps that are open now are asked, so on the first entry nobody may answer: check the map yourself after the entry and use p:toMenu(). The maps of the server: map.list(), a list of { id, name }; map.id is the one the script runs on.
+
     hook.Add("CanSpawnTrain", "rules", function(player, kind, cars)
         if cars > 5 and not player.isOwner then
             player:tell("5 cars at most")

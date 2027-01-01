@@ -1,6 +1,6 @@
 # Trains
 
-trains.list(), trains.get(id), trains.types(). To place one (server, up to 12 for a project):
+trains.list(), trains.get(id), trains.types(). What can be chosen for a train of a type: trains.options(type), a list of { key, name, values }, the first value is the usual one. To place one (server, up to 12 for a project):
 
     local t, why = trains.spawn({ type = "81-717", cars = 4, station = 1, platform = 1, autopilot = false })
     if not t then print(why) end   -- "taken", "too long", "no track here"

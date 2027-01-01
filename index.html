@@ -193,6 +193,8 @@ print(files.exists(<i class="s">"/data/x.json"</i>), #files.lines(<i class="s">"
 <p>Сервер: Think(с), ShutDown, PlayerInitialSpawn(игрок), PlayerDisconnected, PlayerSpawn, PlayerDeath, PlayerSay(игрок, текст), TrainAdded(поезд), TrainRemoved, TrainArrived(поезд, станция, сторона), TrainDeparted(поезд, станция), TrainDoorsOpened(поезд, сторона), TrainDoorsClosed, TrainSignalPassed(поезд, сигнал, красный), TrainDriverChanged(поезд, новый, прежний), TrainDerailed, TrainStarted, TrainStopped.</p>
 <p>Клиент: Think(с), HUDPaint(с), KeyPress(клавиша, место), KeyRelease, StateChanged(имя, значение), ScreenResized.</p>
 <p>Запрещающие хуки: верните false, и действие не произойдёт. CanSpawnTrain(игрок, тип, вагонов), CanDrive(игрок, поезд), CanSwitch(игрок, стрелка, на отклонение). Отвечать надо сразу, без ожиданий.</p>
+<p>CanSetTrain(игрок, тип, ключ, значение, название): настройка состава, когда его ставят и когда владелец меняет её потом. Ключ из trains.options(тип), или "paint" (цвет кузова), или "mode" (значение 1: готов к езде). На false берётся первое незапрещённое значение.</p>
+<p>CanJoinMap(игрок, карта): игрок заходит на другую карту сервера. Спрашивают только скрипты открытых сейчас карт, поэтому при первом входе ответить может быть некому: проверьте карту сами после входа и вызовите p:toMenu(). Карты сервера: map.list(), список { id, name }; map.id это карта, на которой работает скрипт.</p>
 <div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>hook.Add(<i class="s">"CanSpawnTrain"</i>, <i class="s">"rules"</i>, <i class="k">function</i>(player, kind, cars)
     <i class="k">if</i> cars &gt; <i class="n">5</i> <i class="k">and</i> <i class="k">not</i> player.isOwner <i class="k">then</i>
         player:tell(<i class="s">"5 cars at most"</i>)
@@ -207,6 +209,8 @@ timer.Pause(<i class="s">"check"</i>)  timer.UnPause(<i class="s">"check"</i>)  
 <p>Server: Think(s), ShutDown, PlayerInitialSpawn(player), PlayerDisconnected, PlayerSpawn, PlayerDeath, PlayerSay(player, text), TrainAdded(train), TrainRemoved, TrainArrived(train, station, side), TrainDeparted(train, station), TrainDoorsOpened(train, side), TrainDoorsClosed, TrainSignalPassed(train, signal, red), TrainDriverChanged(train, new, old), TrainDerailed, TrainStarted, TrainStopped.</p>
 <p>Client: Think(s), HUDPaint(s), KeyPress(key, place), KeyRelease, StateChanged(name, value), ScreenResized.</p>
 <p>Hooks that forbid: return false and it does not happen. CanSpawnTrain(player, type, cars), CanDrive(player, train), CanSwitch(player, switch, diverging). They must answer at once, without waiting.</p>
+<p>CanSetTrain(player, type, key, value, name): a setting of a train, when it is placed and when the owner changes it later. key is one of trains.options(type), or "paint" (the colour of the body), or "mode" (value 1: ready to go). On false the first value that is not forbidden goes instead.</p>
+<p>CanJoinMap(player, map): a player enters another map of the server. Only scripts of maps that are open now are asked, so on the first entry nobody may answer: check the map yourself after the entry and use p:toMenu(). The maps of the server: map.list(), a list of { id, name }; map.id is the one the script runs on.</p>
 <div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>hook.Add(<i class="s">"CanSpawnTrain"</i>, <i class="s">"rules"</i>, <i class="k">function</i>(player, kind, cars)
     <i class="k">if</i> cars &gt; <i class="n">5</i> <i class="k">and</i> <i class="k">not</i> player.isOwner <i class="k">then</i>
         player:tell(<i class="s">"5 cars at most"</i>)
@@ -218,18 +222,18 @@ timer.Pause(<i class="s">"check"</i>)  timer.UnPause(<i class="s">"check"</i>)  
 timer.Simple(<i class="n">2</i>, <i class="k">function</i>() print(<i class="s">"later"</i>) <i class="k">end</i>)
 timer.Adjust(<i class="s">"check"</i>, <i class="n">10</i>)
 timer.Pause(<i class="s">"check"</i>)  timer.UnPause(<i class="s">"check"</i>)  timer.Remove(<i class="s">"check"</i>)</code></pre></div></div></section>
-<section id="trains" class="card"><div lang="ru"><h2><a href="#trains">Поезда</a></h2><p>trains.list(), trains.get(номер), trains.types(). Поставить (сервер, до 12 на проект):</p>
+<section id="trains" class="card"><div lang="ru"><h2><a href="#trains">Поезда</a></h2><p>trains.list(), trains.get(номер), trains.types(). Что можно выбрать у поезда этого типа: trains.options(тип), список { key, name, values }, первое значение обычное. Поставить (сервер, до 12 на проект):</p>
 <div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="k">local</i> t, why = trains.spawn({ type = <i class="s">"81-717"</i>, cars = <i class="n">4</i>, station = <i class="n">1</i>, platform = <i class="n">1</i>, autopilot = <i class="k">false</i> })
 <i class="k">if</i> <i class="k">not</i> t <i class="k">then</i> print(why) <i class="k">end</i>   <i class="c">-- "taken", "too long", "no track here"</i></code></pre></div>
 <p>Вместо station можно position (Vector3 у рельсов) и facing. owner = игрок отдаёт поезд ему. cold = true ставит обесточенный.</p>
-<p>Читать: id, type, name, exists, owner, driver, speed (км/ч), position, cframe, cars, cab, derailed, doorsLeft, doorsRight, doorsOpen, passengers, station, platform, direction, signal, signalDistance (м), signalRed, limit, controller, reverser, brake, route, sign, autopilot, traffic, timetable.</p>
+<p>Читать: id, type, name, exists, owner, driver, speed (км/ч), position, cframe, cars, cab, derailed, doorsLeft, doorsRight, doorsOpen, passengers, station, platform, direction, stopOffset (м от головы до знака остановки: больше 0, он впереди, меньше 0, поезд его проехал), signal, signalDistance (м), signalRed, limit, controller, reverser, brake, route, sign, autopilot, traffic, timetable.</p>
 <p>Менять (сервер): route, sign, keep (не убирать без хозяина), autopilot (есть у 81-760 и других поездов, на которых ездит трафик; у 81-717 нет, там будет ошибка).</p>
 <p>Действия (сервер): t:start() включает всё на пульте, t:stop(), t:push(км/ч), t:control(орган, значение): controller, reverser, brake, battery, horn, vigilance, resetRelay; t:press(кнопка, с), t:openDoors("left"), t:closeDoors() (двери слушаются только включённого поезда с реверсором не в 0: t:start(), потом t:control("reverser", 1); стороны считаются от занятой кабины), t:go() отправить автопилот, t:announce("arrival"), t:say(текст), t:riders(), t:derail(), t:rerail(), t:makeTimetable(до станции), t:nextStation() даёт станцию и метры до неё по рельсам, t:distanceTo(станция или точка) метры по прямой, t:remove(). Многие возвращают true или false и причину.</p>
-<p>События: trains.added, removed, arrived, departed, doorsOpened, doorsClosed, signalPassed, driverChanged, derailed, started, stopped. У каждого :connect(функция).</p></div><div lang="en"><h2><a href="#trains">Trains</a></h2><p>trains.list(), trains.get(id), trains.types(). To place one (server, up to 12 for a project):</p>
+<p>События: trains.added, removed, arrived, departed, doorsOpened, doorsClosed, signalPassed, driverChanged, derailed, started, stopped. У каждого :connect(функция).</p></div><div lang="en"><h2><a href="#trains">Trains</a></h2><p>trains.list(), trains.get(id), trains.types(). What can be chosen for a train of a type: trains.options(type), a list of { key, name, values }, the first value is the usual one. To place one (server, up to 12 for a project):</p>
 <div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="k">local</i> t, why = trains.spawn({ type = <i class="s">"81-717"</i>, cars = <i class="n">4</i>, station = <i class="n">1</i>, platform = <i class="n">1</i>, autopilot = <i class="k">false</i> })
 <i class="k">if</i> <i class="k">not</i> t <i class="k">then</i> print(why) <i class="k">end</i>   <i class="c">-- "taken", "too long", "no track here"</i></code></pre></div>
 <p>Instead of station: position (a Vector3 near rails) and facing. owner = player gives it to him. cold = true places it without power.</p>
-<p>To read: id, type, name, exists, owner, driver, speed (km/h), position, cframe, cars, cab, derailed, doorsLeft, doorsRight, doorsOpen, passengers, station, platform, direction, signal, signalDistance (m), signalRed, limit, controller, reverser, brake, route, sign, autopilot, traffic, timetable.</p>
+<p>To read: id, type, name, exists, owner, driver, speed (km/h), position, cframe, cars, cab, derailed, doorsLeft, doorsRight, doorsOpen, passengers, station, platform, direction, stopOffset (m from the head to the stopping mark: above 0 it is ahead, below 0 the train went past it), signal, signalDistance (m), signalRed, limit, controller, reverser, brake, route, sign, autopilot, traffic, timetable.</p>
 <p>To set (server): route, sign, keep (stays without its owner), autopilot (the 81-760 and the other trains of the traffic have it; the 81-717 has none and gives an error).</p>
 <p>Actions (server): t:start() switches the desk on, t:stop(), t:push(km/h), t:control(what, value): controller, reverser, brake, battery, horn, vigilance, resetRelay; t:press(button, s), t:openDoors("left"), t:closeDoors() (the doors obey only a train that is on and has its reverser out of 0: t:start(), then t:control("reverser", 1); the sides are those of the cab in use), t:go() sends the autopilot off, t:announce("arrival"), t:say(text), t:riders(), t:derail(), t:rerail(), t:makeTimetable(to station), t:nextStation() gives the station and the metres to it along the rails, t:distanceTo(station or point) the metres in a straight line, t:remove(). Many give true or false and the reason.</p>
 <p>Events: trains.added, removed, arrived, departed, doorsOpened, doorsClosed, signalPassed, driverChanged, derailed, started, stopped. Each has :connect(function).</p></div></section>
@@ -265,9 +269,9 @@ weather.kind = <i class="s">"rain"</i>        <i class="c">-- weather.kinds: all
 power.rail = <i class="k">false</i>           <i class="c">-- power.stations, power.tunnels: lights</i>
 passengers.density = <i class="n">150</i>     <i class="c">-- percent; passengers.rush</i>
 timetable.interval = <i class="n">120</i>     <i class="c">-- seconds between trains</i></code></pre></div></div></section>
-<section id="players" class="card"><div lang="ru"><h2><a href="#players">Игроки</a></h2><p>players.list(), players.get(имя или номер). Игрок: id, name, displayName, here, position, health, maxHealth, driving, train, trains, isOwner, rank, language, phone, item, items, vars (таблица для своих значений).</p>
+<section id="players" class="card"><div lang="ru"><h2><a href="#players">Игроки</a></h2><p>players.list(), players.nameOf(номер) (имя того, кого сейчас нет, только на сервере, nil: Roblox не ответил), players.get(имя или номер). Игрок: id, name, displayName, here, position, health, maxHealth, driving, train, trains, isOwner, rank, language, phone, item, items, vars (таблица для своих значений).</p>
 <p>Менять (сервер): health, maxHealth, walkSpeed, jumpHeight, size (1: обычный размер, от 0.2 до 5), frozen, muted.</p>
-<p>Действия: p:tell(текст), p:damage(n), p:teleport(станция, место, поезд или игрок), p:launch(Vector3), p:enterCab(поезд), p:exitCab(), p:respawn(), p:kick(причина), p:give(предмет), p:take(предмет), p:can(право). Права сервера: server.permissions(). Владельца выгнать нельзя.</p>
+<p>Действия: p:tell(текст), p:damage(n), p:teleport(станция, место, поезд или игрок), p:launch(Vector3), p:enterCab(поезд), p:exitCab(), p:respawn(), p:kick(причина), p:toMenu() (с карты к списку карт, владельца нельзя), p:give(предмет), p:take(предмет), p:can(право). Права сервера: server.permissions(). Владельца выгнать нельзя.</p>
 <p>Свои роли удобно хранить в data:</p>
 <div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="k">local</i> roles = data.get(<i class="s">"roles"</i>, {})
 <i class="k">local</i> <i class="k">function</i> setRole(player, role)
@@ -278,9 +282,9 @@ hook.Add(<i class="s">"CanDrive"</i>, <i class="s">"roles"</i>, <i class="k">fun
     <i class="k">if</i> roles[tostring(player.id)] ~= <i class="s">"driver"</i> <i class="k">then</i>
         <i class="k">return</i> <i class="k">false</i>
     <i class="k">end</i>
-<i class="k">end</i>)</code></pre></div></div><div lang="en"><h2><a href="#players">Players</a></h2><p>players.list(), players.get(name or id). A player: id, name, displayName, here, position, health, maxHealth, driving, train, trains, isOwner, rank, language, phone, item, items, vars (a table for values of yours).</p>
+<i class="k">end</i>)</code></pre></div></div><div lang="en"><h2><a href="#players">Players</a></h2><p>players.list(), players.nameOf(number) (the name of somebody who is not here now, on the server, nil when Roblox did not answer), players.get(name or id). A player: id, name, displayName, here, position, health, maxHealth, driving, train, trains, isOwner, rank, language, phone, item, items, vars (a table for values of yours).</p>
 <p>To set (server): health, maxHealth, walkSpeed, jumpHeight, size (1 is usual, from 0.2 to 5), frozen, muted.</p>
-<p>Actions: p:tell(text), p:damage(n), p:teleport(station, place, train or player), p:launch(Vector3), p:enterCab(train), p:exitCab(), p:respawn(), p:kick(reason), p:give(item), p:take(item), p:can(right). The rights of the server: server.permissions(). The owner cannot be kicked.</p>
+<p>Actions: p:tell(text), p:damage(n), p:teleport(station, place, train or player), p:launch(Vector3), p:enterCab(train), p:exitCab(), p:respawn(), p:kick(reason), p:toMenu() (off the map, back to the list of maps; not the owner), p:give(item), p:take(item), p:can(right). The rights of the server: server.permissions(). The owner cannot be kicked.</p>
 <p>Roles of your own are kept in data:</p>
 <div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="k">local</i> roles = data.get(<i class="s">"roles"</i>, {})
 <i class="k">local</i> <i class="k">function</i> setRole(player, role)
@@ -386,7 +390,10 @@ win:button({ text = <i class="s">"Send"</i>, clicked = <i class="k">function</i>
 input:bind(<i class="s">"K"</i>, <i class="k">function</i>() win:toggle() <i class="k">end</i>)</code></pre></div>
 <p>Элементы: frame, text, button, image, imageButton, input, scroll. Свойства: size, position, anchor, visible, color, alpha, border, borderColor, corner, padding, layout, gap, cell, order, z, rotation, clip, autosize, aspect, name, text, textColor, textSize, textScaled, font, bold, align, valign, wrap, image (номер), imageColor, imageAlpha, fit, placeholder, value, multiline, maxLength, enabled.</p>
 <p>События: clicked, pressed, released, moved, entered, left, changed, submitted, focused, unfocused, closed. Методы: e:set(таблица), e:tween({ position = ... }, 0.3, "back"), e:find(имя), e:clear(), e:destroy(), e:focus(); у окна open, close, toggle.</p>
-<p>Телефон: screen.phone, screen.size. Размеры берите от screen.size, кнопки не ниже 36.</p></div><div lang="en"><h2><a href="#windows">Windows</a></h2><p>On the client only. gui.window makes a window with a title, it can be moved, the X always works. gui.screen() is the whole screen for things of your own.</p>
+<p>Телефон: screen.phone, screen.size. Размеры берите от screen.size, кнопки не ниже 36.</p>
+<p>Карточка: короткое сообщение сбоку, с кнопками или без. Карточки разных скриптов не ложатся друг на друга. time: через сколько секунд уйдёт сама, без него ждёт ответа. keep = true у кнопки: не закрывать после нажатия. closed: функция, когда карточка ушла.</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>gui.card({ title = <i class="s">"Order No. 5"</i>, text = <i class="s">"Hold for 40 s"</i>, time = <i class="n">20</i>, color = Color3.fromRGB(<i class="n">255</i>, <i class="n">183</i>, <i class="n">77</i>),
+    buttons = { { text = <i class="s">"OK"</i>, clicked = <i class="k">function</i>() net.send(<i class="s">"ok"</i>) <i class="k">end</i> } } })</code></pre></div></div><div lang="en"><h2><a href="#windows">Windows</a></h2><p>On the client only. gui.window makes a window with a title, it can be moved, the X always works. gui.screen() is the whole screen for things of your own.</p>
 <div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="k">local</i> win = gui.window({ title = <i class="s">"Shop"</i>, size = { <i class="n">300</i>, <i class="n">220</i> }, visible = <i class="k">false</i> })
 win.padding = <i class="n">8</i>
 win.layout = <i class="s">"list"</i>                      <i class="c">-- row, wrap, grid, none</i>
@@ -398,13 +405,17 @@ win:button({ text = <i class="s">"Send"</i>, clicked = <i class="k">function</i>
 input:bind(<i class="s">"K"</i>, <i class="k">function</i>() win:toggle() <i class="k">end</i>)</code></pre></div>
 <p>Elements: frame, text, button, image, imageButton, input, scroll. Properties: size, position, anchor, visible, color, alpha, border, borderColor, corner, padding, layout, gap, cell, order, z, rotation, clip, autosize, aspect, name, text, textColor, textSize, textScaled, font, bold, align, valign, wrap, image (a number), imageColor, imageAlpha, fit, placeholder, value, multiline, maxLength, enabled.</p>
 <p>Events: clicked, pressed, released, moved, entered, left, changed, submitted, focused, unfocused, closed. Methods: e:set(table), e:tween({ position = ... }, 0.3, "back"), e:find(name), e:clear(), e:destroy(), e:focus(); a window has open, close, toggle.</p>
-<p>A phone: screen.phone, screen.size. Take sizes from screen.size, buttons no lower than 36.</p></div></section>
+<p>A phone: screen.phone, screen.size. Take sizes from screen.size, buttons no lower than 36.</p>
+<p>A card is a short message at the side, with or without buttons. The cards of different scripts do not cover each other. time: after how many seconds it goes by itself, without it the card waits for an answer. keep = true on a button: do not close it after the press. closed: a function for when the card is gone.</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>gui.card({ title = <i class="s">"Order No. 5"</i>, text = <i class="s">"Hold for 40 s"</i>, time = <i class="n">20</i>, color = Color3.fromRGB(<i class="n">255</i>, <i class="n">183</i>, <i class="n">77</i>),
+    buttons = { { text = <i class="s">"OK"</i>, clicked = <i class="k">function</i>() net.send(<i class="s">"ok"</i>) <i class="k">end</i> } } })</code></pre></div></div></section>
 <section id="html-css-javascript" class="card"><div lang="ru"><h2><a href="#html-css-javascript">HTML, CSS, JavaScript</a></h2><p>Интерфейс можно сделать обычной веб-страницей. Файлы проекта с окончанием .html, .css и .js: страница, стили и скрипт, .json и .txt: данные. Если в проекте есть index.html и нет файлов «клиент», страница откроется сама.</p>
 <div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code>-- client
 local page = gui.html({
     file = <i class="s">"page.html"</i>,            -- or html = <i class="s">"&lt;h1&gt;...&lt;/h1&gt;"</i>, css = <i class="s">"..."</i>, js = <i class="s">"..."</i>
     title = <i class="s">"Trains"</i>, size = Vector2.new(500, 400),
     -- layer = true                -- over the whole screen, without a window
+    -- modal = true                -- with layer: the mouse is free while the page is seen, in a cab too; it stands over the pages <i class="k">of</i> other projects
     expose = { add = <i class="k">function</i>(a, b) <i class="k">return</i> a + b end },   -- add(1, 2) in JavaScript
     closed = <i class="k">function</i>() print(<i class="s">"closed"</i>) end,
 })
@@ -443,6 +454,7 @@ local page = gui.html({
     file = <i class="s">"page.html"</i>,            -- or html = <i class="s">"&lt;h1&gt;...&lt;/h1&gt;"</i>, css = <i class="s">"..."</i>, js = <i class="s">"..."</i>
     title = <i class="s">"Trains"</i>, size = Vector2.new(500, 400),
     -- layer = true                -- over the whole screen, without a window
+    -- modal = true                -- with layer: the mouse is free while the page is seen, in a cab too; it stands over the pages <i class="k">of</i> other projects
     expose = { add = <i class="k">function</i>(a, b) <i class="k">return</i> a + b end },   -- add(1, 2) in JavaScript
     closed = <i class="k">function</i>() print(<i class="s">"closed"</i>) end,
 })
@@ -506,6 +518,25 @@ interface.join(<i class="s">"mpl"</i>)                 <i class="c">-- не ча
     font = Enum.Font.Oswald, corner = <i class="n">6</i>, transparency = <i class="n">0.1</i>,
 })
 interface.style(<i class="s">"settings"</i>, <i class="k">nil</i>)      <i class="c">-- как было</i></code></pre></div>
+<p>Общий вид для дополнений. Одно дополнение задаёт цвета, шрифт и углы, остальные читают их и перекрашиваются сами:</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="c">-- client: задать (последний вызов главный; nil вернёт как было, при остановке скрипта это делается само)</i>
+interface.theme({
+    accent = Color3.fromHex(<i class="s">"#E53935"</i>), back = Color3.fromHex(<i class="s">"#16191E"</i>), text = Color3.new(<i class="n">1</i>, <i class="n">1</i>, <i class="n">1</i>),
+    font = Enum.Font.Oswald, corner = <i class="n">14</i>, transparency = <i class="n">0.1</i>,
+    moving = <i class="k">false</i>,       <i class="c">-- true: игрок сейчас расставляет панели, дайте ему двигать ваши</i>
+})
+
+<i class="c">-- client: прочитать в своём дополнении</i>
+<i class="k">local</i> <i class="k">function</i> paint()
+    <i class="k">local</i> t = interface.theme()          <i class="c">-- nil: вид никто не задал, рисуйте как обычно</i>
+    panel.color = t <i class="k">and</i> t.back <i class="k">or</i> Color3.fromRGB(<i class="n">163</i>, <i class="n">162</i>, <i class="n">165</i>)
+<i class="k">end</i>
+paint()
+interface.themed:connect(paint)</code></pre></div>
+<p>Любое поле можно не писать, поэтому проверяйте его перед чтением. Карточки gui.card берут этот вид сами. Так работают «Новый интерфейс» и все дополнения Metrostroi Roblox.</p>
+<p>Кнопка вашего дополнения в общем списке (клавиша F7, на телефоне кнопка «Дополнения»), чтобы не занимать экран и клавиши:</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="k">local</i> b = interface.action(<i class="s">"Shop"</i>, <i class="k">function</i>() win:toggle() <i class="k">end</i>)
+b:remove()</code></pre></div>
 <p>Из JavaScript то же самое: lua.interface.hide("hud").</p>
 <p>Спрятать нельзя: список запущенных скриптов (клавиша F7 или /scripts в чате), где игрок отключает окна скриптов и возвращает обычный интерфейс, редактор скриптов у тех, кому он разрешён, и окна самого Roblox. На телефоне не прячьте mobile, если не сделали свои кнопки: без них нельзя ходить.</p></div><div lang="en"><h2><a href="#game-interface">The interface of the game</a></h2><p>A client script can hide any part of the usual interface of the game, put its own in that place or repaint it. The game goes on working as before. When the script is stopped or the player presses "Hide the windows of the scripts", everything comes back by itself.</p>
 <div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="c">-- client</i>
@@ -537,6 +568,25 @@ interface.join(<i class="s">"mpl"</i>)                 <i class="c">-- at most o
     font = Enum.Font.Oswald, corner = <i class="n">6</i>, transparency = <i class="n">0.1</i>,
 })
 interface.style(<i class="s">"settings"</i>, <i class="k">nil</i>)      <i class="c">-- as it was</i></code></pre></div>
+<p>A common look for the addons. One addon sets the colours, the font and the corners, the others read them and repaint themselves:</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="c">-- client: set it (the last call wins; nil gives it back, the end of the script does it by itself)</i>
+interface.theme({
+    accent = Color3.fromHex(<i class="s">"#E53935"</i>), back = Color3.fromHex(<i class="s">"#16191E"</i>), text = Color3.new(<i class="n">1</i>, <i class="n">1</i>, <i class="n">1</i>),
+    font = Enum.Font.Oswald, corner = <i class="n">14</i>, transparency = <i class="n">0.1</i>,
+    moving = <i class="k">false</i>,       <i class="c">-- true: the player is arranging the panels now, let him move yours</i>
+})
+
+<i class="c">-- client: read it in your addon</i>
+<i class="k">local</i> <i class="k">function</i> paint()
+    <i class="k">local</i> t = interface.theme()          <i class="c">-- nil: nobody set a look, draw as usual</i>
+    panel.color = t <i class="k">and</i> t.back <i class="k">or</i> Color3.fromRGB(<i class="n">163</i>, <i class="n">162</i>, <i class="n">165</i>)
+<i class="k">end</i>
+paint()
+interface.themed:connect(paint)</code></pre></div>
+<p>Any field may be left out, so check it before you read it. The cards gui.card take this look by themselves. This is how "New interface" and all the addons of Metrostroi Roblox work.</p>
+<p>A button of your addon in the common list (the key F7, on a phone the button "Addons"), so that it takes no room on the screen and no keys:</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg></button><pre><code><i class="k">local</i> b = interface.action(<i class="s">"Shop"</i>, <i class="k">function</i>() win:toggle() <i class="k">end</i>)
+b:remove()</code></pre></div>
 <p>The same from JavaScript: lua.interface.hide("hud").</p>
 <p>What cannot be hidden: the list of the running scripts (the key F7 or /scripts in the chat), where a player switches their windows off and gets the usual interface back, the editor of the scripts for those who may use it, and the windows of Roblox itself. On a phone do not hide mobile unless you made buttons of your own: nobody can walk without them.</p></div></section>
 <section id="loading-screen" class="card"><div lang="ru"><h2><a href="#loading-screen">Экран загрузки</a></h2><p>Положите в проект файл loading.html и включите проекту «Автозапуск». Эта страница встанет на место чёрного экрана, пока у игрока загружается карта. Нужен хотя бы один сохранённый проект с таким файлом, если их несколько, берётся один.</p>
@@ -1141,9 +1191,9 @@ colors: red green blue ... hex toHex hsv mix light dark bright on gradient rainb
 codec: Base64 Hex Url Query Csv Ini (to... <i class="k">and</i> from...), crc32 hash markdown
 fn: once debounce throttle memo retry compose bind time all race timeout
 also: Queue Stack Set Heap Cache Grid enum store log test ease</code></pre></div></div></section>
-<section id="limits" class="card"><div lang="ru"><h2><a href="#limits">Пределы</a></h2><p>До 30 проектов по 40 файлов, 8 работают сразу. Скрипты вместе получают 4 мс каждого кадра сервера и 3 мс у игрока: долгий цикл не вешает игру, а идёт медленнее. Память проекта 150 МБ на сервере, 80 МБ на клиенте, при превышении он останавливается. До 1500 потоков, строка до миллиона знаков.</p>
+<section id="limits" class="card"><div lang="ru"><h2><a href="#limits">Пределы</a></h2><p>До 50 проектов по 40 файлов, работать могут все 50 сразу. Скрипты вместе получают 4 мс каждого кадра сервера и 3 мс у игрока: долгий цикл не вешает игру, а идёт медленнее. Память проекта 150 МБ на сервере, 80 МБ на клиенте, всех проектов вместе 1200 МБ и 400 МБ, при превышении проект останавливается. До 1500 потоков, строка до миллиона знаков.</p>
 <p>Писать и запускать скрипты может владелец и те, кому он дал право «скрипты». Давайте его только тем, кому доверяете: скрипт управляет всем сервером. Игроки видят, что на сервере есть скрипты, чьи они, с какими сайтами говорят, и могут скрыть их окна у себя.</p>
-<p>Нельзя просить пароли и личные данные, изображать окна Roblox, продавать что-либо за деньги, показывать запрещённое правилами Roblox: отвечает тот, кто запустил скрипт.</p></div><div lang="en"><h2><a href="#limits">Limits</a></h2><p>Up to 30 projects of 40 files, 8 run at once. All scripts together get 4 ms of every frame of the server and 3 ms on a client: a long loop does not hang the game, it goes slower. The memory of a project is 150 MB on the server, 80 MB on a client, above that it is stopped. Up to 1500 threads, a string up to a million characters.</p>
+<p>Нельзя просить пароли и личные данные, изображать окна Roblox, продавать что-либо за деньги, показывать запрещённое правилами Roblox: отвечает тот, кто запустил скрипт.</p></div><div lang="en"><h2><a href="#limits">Limits</a></h2><p>Up to 50 projects of 40 files, all 50 may run at once. All scripts together get 4 ms of every frame of the server and 3 ms on a client: a long loop does not hang the game, it goes slower. The memory of a project is 150 MB on the server, 80 MB on a client, all projects together 1200 MB and 400 MB; what goes above is stopped. Up to 1500 threads, a string up to a million characters.</p>
 <p>The owner writes and runs scripts and those he gave the right "scripts". Give it only to those you trust: a script governs the whole server. The players see that the server has scripts, whose they are, which sites they talk to, and can hide their windows.</p>
 <p>It is not allowed to ask for passwords and personal data, to imitate windows of Roblox, to sell anything for money, to show what the rules of Roblox forbid: the one who ran the script answers for it.</p></div></section>
 <section id="examples" class="card"><h2><a href="#examples"><span lang="ru">Примеры</span><span lang="en">Examples</span></a></h2>
@@ -2700,7 +2750,7 @@ const docs = await r.json();
 for (const s of docs.sections) console.log(s.id, s.title.ru, s.ru.length);</code></pre></div>
 <p><span lang="ru">Поле version меняется вместе с содержанием. Поле format сменится, только если изменится устройство JSON.</span><span lang="en">The field version changes with the contents. The field format changes only if the structure of the JSON does.</span></p>
 </section>
-<footer class="dim" style="padding: 8px 24px"><p><span lang="ru">Обновлено</span><span lang="en">Updated</span> 2026-12-31, efca39a3207d</p></footer>
+<footer class="dim" style="padding: 8px 24px"><p><span lang="ru">Обновлено</span><span lang="en">Updated</span> 2026-12-31, 3a9ce1be2fe4</p></footer>
 </main>
 </div>
 <div id="snack" role="status"></div>

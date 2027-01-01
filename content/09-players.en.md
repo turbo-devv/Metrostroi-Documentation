@@ -4,7 +4,7 @@ players.list(), players.nameOf(number) (the name of somebody who is not here now
 
 To set (server): health, maxHealth, walkSpeed, jumpHeight, size (1 is usual, from 0.2 to 5), frozen, muted.
 
-Actions: p:tell(text), p:damage(n), p:teleport(station, place, train or player), p:launch(Vector3), p:enterCab(train), p:exitCab(), p:respawn(), p:kick(reason), p:give(item), p:take(item), p:can(right). The rights of the server: server.permissions(). The owner cannot be kicked.
+Actions: p:tell(text), p:damage(n), p:teleport(station, place, train or player), p:launch(Vector3), p:enterCab(train), p:exitCab(), p:respawn(), p:kick(reason), p:toMenu() (off the map, back to the list of maps; not the owner), p:give(item), p:take(item), p:can(right). The rights of the server: server.permissions(). The owner cannot be kicked.
 
 Roles of your own are kept in data:
 

@@ -7,6 +7,7 @@
         file = "page.html",            -- or html = "<h1>...</h1>", css = "...", js = "..."
         title = "Trains", size = Vector2.new(500, 400),
         -- layer = true                -- over the whole screen, without a window
+        -- modal = true                -- with layer: the mouse is free while the page is seen, in a cab too; it stands over the pages of other projects
         expose = { add = function(a, b) return a + b end },   -- add(1, 2) in JavaScript
         closed = function() print("closed") end,
     })

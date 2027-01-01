@@ -1,6 +1,6 @@
 # Поезда
 
-trains.list(), trains.get(номер), trains.types(). Поставить (сервер, до 12 на проект):
+trains.list(), trains.get(номер), trains.types(). Что можно выбрать у поезда этого типа: trains.options(тип), список { key, name, values }, первое значение обычное. Поставить (сервер, до 12 на проект):
 
     local t, why = trains.spawn({ type = "81-717", cars = 4, station = 1, platform = 1, autopilot = false })
     if not t then print(why) end   -- "taken", "too long", "no track here"
